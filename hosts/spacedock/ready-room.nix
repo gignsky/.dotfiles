@@ -192,6 +192,8 @@ in
       "ready-room/annex-key".owner = "ready-room";
       "ready-room/annex-key-rw".owner = "ready-room";
       "ready-room/door-passphrase".owner = "ready-room";
+      "ready-room/column-and-coin-key".owner = "ready-room";
+      "ready-room/column-and-coin-write-key".owner = "ready-room";
     }
     # One read-only deploy key per allowed repository, for the Computer's clone.
     // lib.mapAttrs' (
@@ -217,6 +219,11 @@ in
       # The allowed repositories follow, each with its own read key.
       clones = {
         annex.url = "git@github.com:gignsky/annex.git";
+        column-and-coin = {
+          url = "git@github.com:gignsky/column-and-coin.git";
+          sshKeyFile = config.sops.secrets."ready-room/column-and-coin-key".path;
+          sshWriteKeyFile = config.sops.secrets."ready-room/column-and-coin-write-key".path;
+        };
       }
       // lib.mapAttrs (name: r: {
         inherit (r) url;
