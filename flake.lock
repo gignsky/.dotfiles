@@ -1439,8 +1439,8 @@
         "roll-flow-0_2_17": "roll-flow-0_2_17_2",
         "roll-flow-0_2_18": "roll-flow-0_2_18_2",
         "roll-flow-0_2_19": "roll-flow-0_2_19_2",
-        "roll-flow-0_2_20": "roll-flow-0_2_20",
-        "roll-flow-0_2_21": "roll-flow-0_2_21",
+        "roll-flow-0_2_20": "roll-flow-0_2_20_2",
+        "roll-flow-0_2_21": "roll-flow-0_2_21_2",
         "roll-flow-0_2_5": "roll-flow-0_2_5_2",
         "roll-flow-0_2_6-dev": "roll-flow-0_2_6-dev_2",
         "roll-flow-0_2_7": "roll-flow-0_2_7_2",
@@ -1606,6 +1606,8 @@
         "roll-flow-0_2_17": "roll-flow-0_2_17",
         "roll-flow-0_2_18": "roll-flow-0_2_18",
         "roll-flow-0_2_19": "roll-flow-0_2_19",
+        "roll-flow-0_2_20": "roll-flow-0_2_20",
+        "roll-flow-0_2_21": "roll-flow-0_2_21",
         "roll-flow-0_2_5": "roll-flow-0_2_5",
         "roll-flow-0_2_6-dev": "roll-flow-0_2_6-dev",
         "roll-flow-0_2_7": "roll-flow-0_2_7",
@@ -1614,11 +1616,11 @@
         "roll-flow-0_2_9-dev": "roll-flow-0_2_9-dev"
       },
       "locked": {
-        "lastModified": 1794947490,
-        "narHash": "sha256-i7ujfHwuOLQO5IBxCpWscCXo45lZykOPPbUQSfqNtDc=",
+        "lastModified": 1796073255,
+        "narHash": "sha256-WLg6ldsSpY9yqwfA1TDvumYwiorMt2b43zwtMIj1PyQ=",
         "ref": "gigos-2605",
-        "rev": "d40c0663a4cecb810b88a61067b74834f3b25f12",
-        "revCount": 360,
+        "rev": "339bbd15906eb860d583a0a9f7bc37b0599cd525",
+        "revCount": 371,
         "type": "git",
         "url": "https://github.com/gignsky/gigpkgs"
       },
@@ -1971,11 +1973,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794370376,
-        "narHash": "sha256-IqiqF53/i+77pa3XW6p7QlNVTjtXTgh0yvzcPO5AF98=",
+        "lastModified": 1795482441,
+        "narHash": "sha256-7RUYmbZS4dLgX4c0iwEwK3lNtIOp2jw/rpQsn23u5d8=",
         "owner": "gignsky",
         "repo": "roll-flow",
-        "rev": "e64d7471a583b2a0743e51040462c85f8a975acb",
+        "rev": "3cdd833f156d8c47474ff9b6b5f195c79763cb30",
         "type": "github"
       },
       "original": {
@@ -2704,6 +2706,32 @@
     "roll-flow-0_2_20": {
       "inputs": {
         "nixpkgs": [
+          "nixpkgs",
+          "nixpkgs-unstable"
+        ],
+        "pre-commit-hooks": [
+          "nixpkgs",
+          "pre-commit-hooks"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795197898,
+        "narHash": "sha256-5gWYGh9dFEmHEko67kNruIktZbcAYEzj2o5ZmGHv4sI=",
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "4584c087d9cc36d38e058dca0b5d274c9ffa79dd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "4584c087d9cc36d38e058dca0b5d274c9ffa79dd",
+        "type": "github"
+      }
+    },
+    "roll-flow-0_2_20_2": {
+      "inputs": {
+        "nixpkgs": [
           "nixpkgs-unstable",
           "nixpkgs-unstable"
         ],
@@ -2728,6 +2756,32 @@
       }
     },
     "roll-flow-0_2_21": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs",
+          "nixpkgs-unstable"
+        ],
+        "pre-commit-hooks": [
+          "nixpkgs",
+          "pre-commit-hooks"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795482441,
+        "narHash": "sha256-7RUYmbZS4dLgX4c0iwEwK3lNtIOp2jw/rpQsn23u5d8=",
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "3cdd833f156d8c47474ff9b6b5f195c79763cb30",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "3cdd833f156d8c47474ff9b6b5f195c79763cb30",
+        "type": "github"
+      }
+    },
+    "roll-flow-0_2_21_2": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs-unstable",
