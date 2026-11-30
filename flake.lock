@@ -1963,11 +1963,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1794467953,
-        "narHash": "sha256-GBQTM7EPQYR3BHGSmR07CozjhRpBKwqrXcnpOkoqr/U=",
+        "lastModified": 1796081307,
+        "narHash": "sha256-cr5l2Tm14O/lTOqOCrrEuBuerXZfa5hfQRK74Wc+9OY=",
         "owner": "gignsky",
         "repo": "ripae",
-        "rev": "99fafa2ba9ccf5abbc67878958f3f5e382b038f8",
+        "rev": "af307658595690ecbe8b3bbf52845edad7478fc1",
         "type": "github"
       },
       "original": {
