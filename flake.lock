@@ -3463,11 +3463,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796068514,
-        "narHash": "sha256-vci/EAmI2R6H11pKL6lYSFgWkpTdqlIPaOh4UsQ5Ptw=",
+        "lastModified": 1796077839,
+        "narHash": "sha256-1M2fgI8I+UifPrvBX9KKTKodK+L5jVNCgNkMaUa1haA=",
         "owner": "gignsky",
         "repo": "scribbydascribe",
-        "rev": "03a5d3aa04b46c3f30e1e68fb4d070bfdd099d07",
+        "rev": "f7b90b9b96d47595520f02e7e8b68faf895cee0e",
         "type": "github"
       },
       "original": {
