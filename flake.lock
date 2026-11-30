@@ -1439,6 +1439,8 @@
         "roll-flow-0_2_17": "roll-flow-0_2_17_2",
         "roll-flow-0_2_18": "roll-flow-0_2_18_2",
         "roll-flow-0_2_19": "roll-flow-0_2_19_2",
+        "roll-flow-0_2_20": "roll-flow-0_2_20",
+        "roll-flow-0_2_21": "roll-flow-0_2_21",
         "roll-flow-0_2_5": "roll-flow-0_2_5_2",
         "roll-flow-0_2_6-dev": "roll-flow-0_2_6-dev_2",
         "roll-flow-0_2_7": "roll-flow-0_2_7_2",
@@ -1447,11 +1449,11 @@
         "roll-flow-0_2_9-dev": "roll-flow-0_2_9-dev_2"
       },
       "locked": {
-        "lastModified": 1794947516,
-        "narHash": "sha256-vPV9VWEnz+g1lSABeUs92ENdcxjLQsfn/3rVwCHtO3A=",
+        "lastModified": 1796073286,
+        "narHash": "sha256-Mm/blmFV5bMi8AMMZq6w0iqwJRz4BR+RKaJOexK1xUM=",
         "ref": "gigos-unstable",
-        "rev": "b252bb9c8db539a378205c5c6017cc0da6e3bb4e",
-        "revCount": 360,
+        "rev": "80d90436efac314e33045875167143c353ea4d30",
+        "revCount": 371,
         "type": "git",
         "url": "https://github.com/gignsky/gigpkgs"
       },
@@ -2699,6 +2701,58 @@
         "type": "github"
       }
     },
+    "roll-flow-0_2_20": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs-unstable",
+          "nixpkgs-unstable"
+        ],
+        "pre-commit-hooks": [
+          "nixpkgs-unstable",
+          "pre-commit-hooks"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795197898,
+        "narHash": "sha256-5gWYGh9dFEmHEko67kNruIktZbcAYEzj2o5ZmGHv4sI=",
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "4584c087d9cc36d38e058dca0b5d274c9ffa79dd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "4584c087d9cc36d38e058dca0b5d274c9ffa79dd",
+        "type": "github"
+      }
+    },
+    "roll-flow-0_2_21": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs-unstable",
+          "nixpkgs-unstable"
+        ],
+        "pre-commit-hooks": [
+          "nixpkgs-unstable",
+          "pre-commit-hooks"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795482441,
+        "narHash": "sha256-7RUYmbZS4dLgX4c0iwEwK3lNtIOp2jw/rpQsn23u5d8=",
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "3cdd833f156d8c47474ff9b6b5f195c79763cb30",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "3cdd833f156d8c47474ff9b6b5f195c79763cb30",
+        "type": "github"
+      }
+    },
     "roll-flow-0_2_5": {
       "inputs": {
         "nixpkgs": [
@@ -3191,11 +3245,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794370376,
-        "narHash": "sha256-IqiqF53/i+77pa3XW6p7QlNVTjtXTgh0yvzcPO5AF98=",
+        "lastModified": 1795482441,
+        "narHash": "sha256-7RUYmbZS4dLgX4c0iwEwK3lNtIOp2jw/rpQsn23u5d8=",
         "owner": "gignsky",
         "repo": "roll-flow",
-        "rev": "e64d7471a583b2a0743e51040462c85f8a975acb",
+        "rev": "3cdd833f156d8c47474ff9b6b5f195c79763cb30",
         "type": "github"
       },
       "original": {
