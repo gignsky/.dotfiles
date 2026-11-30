@@ -13,6 +13,7 @@
 # Read the log:  sudo tail -f /var/lib/ready-room-lilu/audit.jsonl | jq -c .
 {
   config,
+  inputs,
   lib,
   options,
   ...
@@ -31,6 +32,14 @@ let
   # The guests option arrives with the ready-room input that carries
   # nix/guest.nix; an older pin still evaluates, with Lilu off.
   liluOn = haveLiluSecrets && options.services.ready-room ? guests;
+
+  # The shared crew (ready-room roll/13-1130-shared-crew): her door gains
+  # hire, wake and crew, carried down a guest line to the Captain's core,
+  # which holds her hires to column-and-coin alone and leaves him a notice of
+  # each. The Captain's side is ready-room.nix (sharedCrewBlock); both wait on
+  # the same input.
+  liluCrewOn =
+    liluOn && builtins.pathExists "${inputs.ready-room}/crates/rr-core/src/guestline.rs";
 
   # Her mail, read-only: a Fastmail API token made in *her own* Fastmail
   # login (Settings, Privacy & Security, API tokens: "Read-only access"
@@ -94,6 +103,9 @@ in
     }
     // lib.optionalAttrs liluMailOn {
       mailTokenFile = secret "fastmail-token";
+    }
+    // lib.optionalAttrs liluCrewOn {
+      crew.enable = true;
     };
 
     # The door listens on loopback only; the world reaches it through the
