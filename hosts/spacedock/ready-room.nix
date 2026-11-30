@@ -164,7 +164,7 @@ let
   #     crew-claude-token:   <the token `claude setup-token` prints>
   #     crew-ready-room-key: <private half of a read-write deploy key on gignsky/ready-room>
   #     crew-dotfiles-key:   <private half of a read-write deploy key on gignsky/.dotfiles>
-  haveCrewSecrets = false;
+  haveCrewSecrets = true;
   # `services.ready-room.crew` is in the pinned input (ready-room v0.6.2);
   # the option check stays so an older pin still evaluates.
   crewOn = haveSecrets && haveCrewSecrets && options.services.ready-room ? crew;
