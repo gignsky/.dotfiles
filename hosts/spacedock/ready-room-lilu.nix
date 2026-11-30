@@ -38,8 +38,7 @@ let
   # which holds her hires to column-and-coin alone and leaves him a notice of
   # each. The Captain's side is ready-room.nix (sharedCrewBlock); both wait on
   # the same input.
-  liluCrewOn =
-    liluOn && builtins.pathExists "${inputs.ready-room}/crates/rr-core/src/guestline.rs";
+  liluCrewOn = liluOn && builtins.pathExists "${inputs.ready-room}/crates/rr-core/src/guestline.rs";
 
   # Her mail, read-only: a Fastmail API token made in *her own* Fastmail
   # login (Settings, Privacy & Security, API tokens: "Read-only access"

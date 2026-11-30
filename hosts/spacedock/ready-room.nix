@@ -138,9 +138,7 @@ let
   '';
 
   extraToml =
-    callsBlock
-    + sharedCrewBlock
-    + lib.concatStrings (lib.mapAttrsToList repoBlock indexedRepos);
+    callsBlock + sharedCrewBlock + lib.concatStrings (lib.mapAttrsToList repoBlock indexedRepos);
   configFile =
     if extraToml == "" then
       ./ready-room.toml
