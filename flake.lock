@@ -178,6 +178,21 @@
     },
     "crane_2": {
       "locked": {
+        "lastModified": 1794962885,
+        "narHash": "sha256-zrweT2tXbcWiJMACOhOr2eYFJKVa6g59ouRaZ3BS5Do=",
+        "owner": "ipetkov",
+        "repo": "crane",
+        "rev": "95e62def851e9d650f0eab63cb4f59a3306e20bd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ipetkov",
+        "repo": "crane",
+        "type": "github"
+      }
+    },
+    "crane_3": {
+      "locked": {
         "lastModified": 1793836618,
         "narHash": "sha256-TREenflwEjxOSq292FYwbc3kEm7TDRtXCZRNWEdjBmg=",
         "owner": "ipetkov",
@@ -191,7 +206,7 @@
         "type": "github"
       }
     },
-    "crane_3": {
+    "crane_4": {
       "locked": {
         "lastModified": 1745454774,
         "narHash": "sha256-oLvmxOnsEKGtwczxp/CwhrfmQUG2ym24OMWowcoRhH8=",
@@ -1134,10 +1149,10 @@
     "nix-secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1796070957,
-        "narHash": "sha256-d1SB1rdzZuOyO+og5PNweXxGl8dLBFfVywCRJ4ajQYk=",
+        "lastModified": 1796076316,
+        "narHash": "sha256-7dylwXU0N7ivon/EcBUsKzivoR4Nsa/xgWgPemuXv1g=",
         "ref": "main",
-        "rev": "9820b1dd481bd59eea19bb941c327fcd65ac9f02",
+        "rev": "079d6f7382c05fc2d3529874502d4b76adc5a7f8",
         "shallow": true,
         "type": "git",
         "url": "ssh://git@github.com/gignsky/nix-secrets.git"
@@ -1920,14 +1935,15 @@
     },
     "ready-room": {
       "inputs": {
+        "crane": "crane_2",
         "nixpkgs": "nixpkgs_8"
       },
       "locked": {
-        "lastModified": 1795483706,
-        "narHash": "sha256-zRVDpdlfYEWQ6dnF5+tTk8baQ2YZ0OsqDBHbm7x1yPs=",
+        "lastModified": 1796077030,
+        "narHash": "sha256-5v6j3rFz/vXJLViUw+9/r0PJAu87IliTSap1DgNyfX0=",
         "ref": "master",
-        "rev": "04aa145a2f4d6e1ed14d1d8b930718b256ba57b7",
-        "revCount": 69,
+        "rev": "5905a893d579e0aba66028685cf41cd4df507a28",
+        "revCount": 84,
         "type": "git",
         "url": "ssh://git@github.com/gignsky/ready-room.git"
       },
@@ -1939,7 +1955,7 @@
     },
     "ripae": {
       "inputs": {
-        "crane": "crane_2",
+        "crane": "crane_3",
         "flake-utils": "flake-utils_9",
         "nixpkgs": [
           "nixpkgs"
@@ -3376,7 +3392,7 @@
     },
     "rust-flake": {
       "inputs": {
-        "crane": "crane_3",
+        "crane": "crane_4",
         "nixpkgs": [
           "wrapd",
           "nixpkgs"
