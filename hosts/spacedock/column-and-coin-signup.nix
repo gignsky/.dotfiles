@@ -59,7 +59,10 @@ in
     ownerNotify = sender;
   };
 
-  sops.secrets = lib.optionalAttrs mailReady {
+  sops.secrets = {
+    "cc-signup/edge-token".restartUnits = [ "cc-signup.service" ];
+  }
+  // lib.optionalAttrs mailReady {
     "column-and-coin/smtp-password" = {
       restartUnits = [ "cc-signup.service" ];
     };
