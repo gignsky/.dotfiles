@@ -48,3 +48,9 @@ crew = "crew quarters/"
 # The repositories the crew are allowed (allowedRepos in ready-room.nix) are
 # indexed too: ready-room.nix appends a [[repos]] block for each below this
 # line, read-only, from that one list. Do not add them here by hand.
+
+[[repos]]
+name = "ready-room"
+path = "/var/lib/ready-room/clones/ready-room"
+pull = true
+law = "CLAUDE.md"
