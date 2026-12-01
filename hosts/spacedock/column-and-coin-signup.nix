@@ -43,6 +43,12 @@ in
 
   services.cc-signup = {
     enable = true;
+    contactTo = [
+      "Maxwell <maxwell@countthecoin.us>"
+      "Lilu <lilu@countthecoin.com>"
+    ];
+    edge.url = "https://countthecoin.us";
+    edge.tokenFile = config.sops.secrets."cc-signup/edge-token".path;
     listen = "127.0.0.1:${toString port}";
   }
   // lib.optionalAttrs mailReady {
