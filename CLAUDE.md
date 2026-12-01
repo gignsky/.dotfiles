@@ -104,6 +104,21 @@ Never merge directly to `main`. Always flow through `rolling`. See `docs/guides/
 
 Spacedock serves a signed Harmonia binary cache on the LAN (`modules/nixos/binary-cache/`, values in `vars/binary-cache.nix`). All other hosts use it as an extra substituter. It is filled by a nightly builder, a 5-minute roll-flow branch watcher, `just cache-push` (run automatically after rebuild/home/build and the `test-rebuild`/`test-home` verify gates), and — once `pushPublicKey` is set in `vars/binary-cache.nix` — a post-build hook on every client that uploads everything it builds. See `docs/guides/BINARY-CACHE.md`.
 
+## Container Versioning (required for every new container)
+
+Every service container in `containers/services/` must be versioned, never `:latest`:
+
+1. **Upstream repo**: one manifest (`package.json` / `Cargo.toml`) is the single source of truth. The flake reads it (`lib.importJSON` / `lib.importTOML`) and uses it as both the package `version` and the `dockerTools.buildLayeredImage` `tag`. No hardcoded tag strings.
+2. **Upstream repo**: add a `.roll-flow.toml` with `version_gate = true`, `tag_on_promote = true`, `push_tag = true`, `dev_versions = true`, `version_manifest = "auto"`, so `rf` bumps/gates/tags the version, plus a `scripts/check-changelog.sh` gate in both `roll_to_rolling_gates` and `rolling_to_main_gates` that fails unless `CHANGELOG.md` has an entry for the manifest version (copy it from `~/local_repos/scribbydascribe` or `~/local_repos/ripae`). Copy `~/local_repos/christina-website` (npm) or `~/local_repos/kottonmouth` as a template.
+3. **Here**: take the tag from the image, never type it:
+   ```nix
+   image = "${imageFile.imageName}:${imageFile.imageTag}";
+   ```
+   so a version bump upstream can't leave the unit pointing at a stale image in podman's store.
+4. Document the convention in the upstream repo's CLAUDE.md (a "Versioning" section).
+
+Reference implementations: `scribbydascribe.nix`, `ripae.nix`, `kottonmouth/kottonmouth-keeper.nix`, `christina/christina-keeper.nix`. `avec-moi-app.nix` is deliberately left on its literal `avecmoi:latest` tag (not a model for new containers).
+
 ## Secrets Management
 
 Secrets live in a separate private repo (`~/nix-secrets/`) managed with SOPS + age keys. The `nix-secrets` flake input is a shallow SSH clone. Use `just sops` to edit secrets, `just rekey` to rotate keys. The `just dont-fuck-my-build` step (run before every rebuild) updates the nix-secrets flake lock.

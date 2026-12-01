@@ -30,6 +30,14 @@ systemd-managed OCI containers via `virtualisation.oci-containers`.
   27016 (game) + 8766 (Steam). Password-gated via the `space-engineers/password` sops
   key; its page lives at `/space-engineers/` on `games-site`.
 
+### Versioning
+
+Every service payload pins its image to the version the upstream flake built,
+never `latest`: the flake tags `dockerTools.buildLayeredImage` with the version
+from the project manifest, and the payload uses
+`image = "${imageFile.imageName}:${imageFile.imageTag}"`. See "Container
+Versioning" in the repo `CLAUDE.md` for the full checklist.
+
 Enable one by uncommenting its import in `services/default.nix`. The host must
 import `containers/services` (spacedock does) and have the engine on:
 
