@@ -93,6 +93,7 @@ in
         url = "git@github.com:gignsky/column-and-coin.git";
         inherit folder;
       };
+      pullIntervalSecs = 60;
       sshKeyFile = secret "repo-key";
       sshWriteKeyFile = secret "repo-key-rw";
       passphraseFile = secret "door-passphrase";
