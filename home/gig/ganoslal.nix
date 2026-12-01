@@ -57,7 +57,7 @@ in
     # inputs.nix-colors.homeManagerModules.default
 
     ./home.nix
-    ./common/optional/niri.nix # Enable niri window manager configuration (Wayland; pulls in waybar/mako/hyprlock)
+    ./common/optional/niri.nix # Enable niri window manager configuration (Wayland; pulls in quickshell/mako/hyprlock)
     # Previous X11 desktop; swap back together with hosts/ganoslal/default.nix.
     # ./common/optional/bspwm.nix # Enable bspwm window manager configuration
     ./common/optional/thunderbird.nix # WorkMail account, declaratively configured
@@ -66,6 +66,17 @@ in
     ./common/optional/minecraft-create.nix # Prism Launcher + instance matching the spacedock Create server
     # ./cams-countertop.nix
   ];
+
+  # Status bar (common/optional/quickshell): the full bar on the ultrawide,
+  # slim bars (workspaces and clock) on the three 1080p panels, plus the
+  # workstation modules -- the 3060 Ti only (the 970 is ignored), free space
+  # on /nix since / is a tmpfs here, and the network throughput graph.
+  quickshellBar = {
+    mainOutput = "DP-5";
+    workstation = true;
+    gpuMatch = "3060";
+    diskMount = "/nix";
+  };
 
   # 4-monitor layout, same physical arrangement as the bspwm-era xrandr
   # script in hosts/ganoslal/nvidia.nix:
@@ -163,6 +174,25 @@ in
       run chmod u+w "$dir"
       run ln -sfn ${pkgs.openh264}/lib/libopenh264.so.7 "$dir/libopenh264-2.5.1-linux64.7.so"
       run chmod a-w "$dir"
+    '';
+
+    # Show both GPUs (gpu0 = GTX 970, gpu1 = RTX 3060 Ti, NVML/PCI order) in
+    # btop's top section, right under the CPU box. btop rewrites btop.conf
+    # on exit and the rest of it is hand-tuned, so only the shown_boxes line
+    # is touched instead of handing the whole file to home-manager. Toggling
+    # a box off in btop (keys 5/6) sticks until the next home switch.
+    # Needs the NVML-enabled btop from hosts/ganoslal/btop-gpu.nix.
+    activation.btopShowGpus = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      conf="$HOME/.config/btop/btop.conf"
+      boxes='shown_boxes = "cpu gpu0 gpu1 mem net proc"'
+      if [ ! -e "$conf" ]; then
+        run mkdir -p "$(dirname "$conf")"
+        run ${pkgs.bash}/bin/bash -c "printf '%s\n' '$boxes' > '$conf'"
+      elif ${pkgs.gnugrep}/bin/grep -q '^shown_boxes' "$conf"; then
+        run ${pkgs.gnused}/bin/sed -i "s/^shown_boxes = .*/$boxes/" "$conf"
+      else
+        run ${pkgs.bash}/bin/bash -c "printf '%s\n' '$boxes' >> '$conf'"
+      fi
     '';
 
     packages = with pkgs; [
