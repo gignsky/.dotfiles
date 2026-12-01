@@ -54,6 +54,9 @@
     (configLib.relativeToRoot "hosts/spacedock/ready-room.nix")
     (configLib.relativeToRoot "hosts/spacedock/ready-room-lilu.nix")
 
+    # https://comfy.giglab.dev, carried to ComfyUI on ganoslal.
+    (configLib.relativeToRoot "hosts/spacedock/comfyui-tunnel.nix")
+
     # DNS records for every cloudflared tunnel hostname (kottonmouthband.com,
     # christinasceramics.com, giglab.dev), one DNS-edit token for all of them.
     (configLib.relativeToRoot "hosts/spacedock/cloudflare-dns.nix")

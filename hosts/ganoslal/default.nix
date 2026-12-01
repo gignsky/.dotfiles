@@ -43,6 +43,7 @@
     (configLib.relativeToRoot "hosts/common/optional/memory-tuning.nix") # zram + swap/writeback tuning so big copies don't freeze the desktop
     (configLib.relativeToRoot "hosts/common/optional/docker.nix") # Enable docker/podman
     (configLib.relativeToRoot "hosts/common/optional/comfyui.nix") # ComfyUI image generation on the 3060 Ti, http://localhost:8188
+    ./comfyui-web.nix # ComfyUI behind a login: LAN :8189 and https://comfy.giglab.dev (via spacedock)
     (configLib.relativeToRoot "containers/services/tdarr-node.nix") # Tdarr node module
     ./tdarr.nix # Two Tdarr nodes (970 + 3060 Ti), off at boot -- just tdarr-on
     # ../common/optional/xrdp.nix
