@@ -202,6 +202,7 @@ in
       steam
       plex-desktop
       remmina
+      picard
       # bitwarden-cli
       bitwarden-desktop
       discordNoCuda
