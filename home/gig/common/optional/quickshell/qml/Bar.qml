@@ -59,6 +59,12 @@ PanelWindow {
         sourceComponent: Row {
             spacing: Theme.gap
 
+            Notifications {}
+            Audio {}
+            Network {}
+            Cpu {}
+            Memory {}
+            Tray {}
             EndCap {
                 isLeft: false
             }
