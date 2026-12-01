@@ -64,7 +64,6 @@ in
     ./common/optional/thunderbird-gmail.nix # Personal Gmail accounts, OAuth2
     ./common/optional/thunderbird-fastmail.nix # Column & Coin Fastmail account, OAuth2
     ./common/optional/minecraft-create.nix # Prism Launcher + instance matching the spacedock Create server
-    ./common/optional/claude-chrome.nix # Chrome installed for claude code to use.
     # ./cams-countertop.nix
   ];
 
