@@ -76,6 +76,24 @@ PanelWindow {
                 anchors.verticalCenter: parent.verticalCenter
                 sourceComponent: Disk {}
             }
+            Loader {
+                active: Config.laptop
+                visible: active
+                anchors.verticalCenter: parent.verticalCenter
+                sourceComponent: Battery {}
+            }
+            Loader {
+                active: Config.laptop
+                visible: active
+                anchors.verticalCenter: parent.verticalCenter
+                sourceComponent: Backlight {}
+            }
+            Loader {
+                active: Config.laptop
+                visible: active
+                anchors.verticalCenter: parent.verticalCenter
+                sourceComponent: PowerProfile {}
+            }
             Tray {}
             EndCap {
                 isLeft: false
