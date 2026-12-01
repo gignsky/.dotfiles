@@ -17,7 +17,7 @@ systemd-managed OCI containers via `virtualisation.oci-containers`.
 - `services/default.nix` — aggregator; lists which payloads are enabled.
 - `services/pihole.nix` (+ `pihole-config.nix`) — Pi-hole (enabled; needs the `pihole/*`
   sops keys) + nebula-sync, as slave to the memory-alpha master.
-- `services/tdarr-node.nix` — Tdarr transcode node (needs CIFS mounts + samba creds).
+- `services/tdarr-node.nix` — Tdarr transcode node module (`gig.tdarrNode`); enabled on spacedock and ganoslal, see file header.
 - `services/games-site.nix` — shared `games-site` nginx vhost (games.gignsky.com, :1801):
   the hub page at `/` and the shared `/status.js` each sub-page polls. `minecraft-create.nix`
   and `space-engineers.nix` each add their own sub-page to the same vhost (plus their own
