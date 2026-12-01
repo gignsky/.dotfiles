@@ -33,9 +33,13 @@ let
   # 2026-10-26 session ended), `wezterm cli spawn` happily talks to the mux
   # server instead, creates a window nobody can see and exits 0, so this key
   # would do nothing visible. Verified against a bare mux server.
+  #
+  # Any arguments are a command to run in the new window instead of the
+  # shell. fuzzel uses that for Terminal=true desktop entries (btop++, ...),
+  # which otherwise ran with no tty and died with "No tty detected!".
   newTerminal = pkgs.writeShellScript "niri-new-terminal" ''
     if ${pkgs.procps}/bin/pgrep -u "$(${pkgs.coreutils}/bin/id -u)" -x wezterm-gui >/dev/null; then
-      ${wezterm}/bin/wezterm cli --no-auto-start spawn --new-window >/dev/null 2>&1 && exit 0
+      ${wezterm}/bin/wezterm cli --no-auto-start spawn --new-window ''${1:+--} "$@" >/dev/null 2>&1 && exit 0
     fi
 
     sock="''${XDG_RUNTIME_DIR:-/run/user/$(${pkgs.coreutils}/bin/id -u)}/wezterm/sock"
@@ -48,6 +52,9 @@ let
         mux_up && break
         ${pkgs.coreutils}/bin/sleep 0.1
       done
+    fi
+    if [ "$#" -gt 0 ]; then
+      WEZTERM_LOG="window::os::wayland=debug,info" exec ${wezterm}/bin/wezterm start -- "$@"
     fi
     WEZTERM_LOG="window::os::wayland=debug,info" exec ${wezterm}/bin/wezterm
   '';
@@ -191,6 +198,13 @@ in
       fuzzel # Application launcher (replaces rofi, which is X11-only)
       swaybg # Wallpaper setter (replaces feh, which is X11-only)
     ];
+
+    # Terminal=true entries open through the same launcher as Mod+Return.
+    # fuzzel appends the entry's command line to this.
+    xdg.configFile."fuzzel/fuzzel.ini".text = ''
+      [main]
+      terminal=${newTerminal}
+    '';
 
     # LOTR wallpaper (Gandalf and the Balrog). The only desktop art in the repo
     # is 1080x607, so this is a 4x Real-ESRGAN upscale of it; swap in the real
