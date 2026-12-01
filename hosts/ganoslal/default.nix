@@ -18,6 +18,7 @@
     ./hardware-configuration.nix
     ./audio-devices.nix # Expose headset + ModMic alongside S/PDIF
     ./niri-render-gpu.nix # Hold niri back until the 3060 Ti is up, so it never renders on the 970
+    ./btop-gpu.nix # Build btop with the NVIDIA driver runpath so it can see both GPUs
     # core utils
     (configLib.relativeToRoot "hosts/common/core")
 
