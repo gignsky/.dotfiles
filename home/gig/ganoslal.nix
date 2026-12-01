@@ -57,7 +57,7 @@ in
     # inputs.nix-colors.homeManagerModules.default
 
     ./home.nix
-    ./common/optional/niri.nix # Enable niri window manager configuration (Wayland; pulls in waybar/mako/hyprlock)
+    ./common/optional/niri.nix # Enable niri window manager configuration (Wayland; pulls in quickshell/mako/hyprlock)
     # Previous X11 desktop; swap back together with hosts/ganoslal/default.nix.
     # ./common/optional/bspwm.nix # Enable bspwm window manager configuration
     ./common/optional/thunderbird.nix # WorkMail account, declaratively configured
@@ -66,6 +66,17 @@ in
     ./common/optional/minecraft-create.nix # Prism Launcher + instance matching the spacedock Create server
     # ./cams-countertop.nix
   ];
+
+  # Status bar (common/optional/quickshell): the full bar on the ultrawide,
+  # slim bars (workspaces and clock) on the three 1080p panels, plus the
+  # workstation modules -- the 3060 Ti only (the 970 is ignored), free space
+  # on /nix since / is a tmpfs here, and the network throughput graph.
+  quickshellBar = {
+    mainOutput = "DP-5";
+    workstation = true;
+    gpuMatch = "3060";
+    diskMount = "/nix";
+  };
 
   # 4-monitor layout, same physical arrangement as the bspwm-era xrandr
   # script in hosts/ganoslal/nvidia.nix:
