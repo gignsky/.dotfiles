@@ -212,6 +212,7 @@ in
       steam
       plex-desktop
       remmina
+      unstable.picard
       # bitwarden-cli
       bitwarden-desktop
       discordNoCuda
