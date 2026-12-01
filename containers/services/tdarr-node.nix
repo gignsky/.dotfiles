@@ -20,10 +20,14 @@
 #           runtime: pass the whole /dev/dri tree and grant the host's numeric
 #           render+video GIDs (NixOS: render=303, video=26, NOT Ubuntu's 44/104)
 #           so the container user can open renderD128.
-#   nvidia  One NVIDIA card through CDI (hardware.nvidia-container-toolkit),
-#           named by `nvidiaDevice`, e.g. "nvidia.com/gpu=GPU-<uuid>". One card
-#           per node keeps Tdarr's GPU worker limits per card, and lets each
-#           card yield on its own.
+#   nvidia  One NVIDIA card per node, named by `nvidiaDevice`, e.g.
+#           "nvidia.com/gpu=GPU-<uuid>". One card per node keeps Tdarr's GPU
+#           worker limits per card, and lets each card yield on its own.
+#           The container gets EVERY card through CDI (nvidia.com/gpu=all) and
+#           is pinned to its own with CUDA_VISIBLE_DEVICES=<uuid>. Mounting the
+#           single CDI device instead breaks NVENC for any card that isn't
+#           /dev/nvidia0: CUDA comes up, but OpenEncodeSessionEx fails with
+#           "unsupported device (2)" and Tdarr silently falls back to CPU.
 {
   config,
   pkgs,
@@ -40,6 +44,9 @@ let
   cfg = config.gig.tdarrNode;
   podman = lib.getExe config.virtualisation.podman.package;
   usesNvidia = lib.any (n: n.gpu == "nvidia") (lib.attrValues cfg.nodes);
+
+  # "nvidia.com/gpu=GPU-<uuid>" -> "GPU-<uuid>", for CUDA_VISIBLE_DEVICES.
+  nvidiaUuid = node: lib.removePrefix "nvidia.com/gpu=" node.nvidiaDevice;
 
   newMount = shareName: mountPoint: fqdm: uid: gid: {
     "${mountPoint}" = {
@@ -140,7 +147,11 @@ let
           type = types.nullOr types.str;
           default = null;
           example = "nvidia.com/gpu=GPU-dd9b90fa-4d4d-afe4-71f7-38f4745ef0ec";
-          description = "CDI device for gpu = \"nvidia\".";
+          description = ''
+            The card for gpu = "nvidia", as a CDI name carrying the GPU UUID
+            (`nvidia-smi -L`). It selects the card via CUDA_VISIBLE_DEVICES;
+            the container itself always receives nvidia.com/gpu=all.
+          '';
         };
         yieldToGames = mkOption {
           type = types.bool;
@@ -200,10 +211,22 @@ in
   };
 
   config = mkIf cfg.enable {
-    assertions = lib.mapAttrsToList (name: node: {
-      assertion = node.gpu == "nvidia" -> node.nvidiaDevice != null;
-      message = "gig.tdarrNode.nodes.${name}: gpu = \"nvidia\" needs nvidiaDevice.";
-    }) cfg.nodes;
+    assertions = lib.concatLists (
+      lib.mapAttrsToList (name: node: [
+        {
+          assertion = node.gpu == "nvidia" -> node.nvidiaDevice != null;
+          message = "gig.tdarrNode.nodes.${name}: gpu = \"nvidia\" needs nvidiaDevice.";
+        }
+        {
+          # An index ("nvidia.com/gpu=1") would not do: CUDA and nvidia-smi
+          # may number the cards differently. Pin by UUID only.
+          assertion =
+            (node.gpu == "nvidia" && node.nvidiaDevice != null)
+            -> lib.hasPrefix "GPU-" (nvidiaUuid node);
+          message = "gig.tdarrNode.nodes.${name}: nvidiaDevice must name the card by UUID, e.g. \"nvidia.com/gpu=GPU-<uuid>\".";
+        }
+      ]) cfg.nodes
+    );
 
     hardware.nvidia-container-toolkit.enable = mkIf usesNvidia true;
 
@@ -287,6 +310,10 @@ in
         }
         // lib.optionalAttrs (node.gpu == "nvidia") {
           NVIDIA_DRIVER_CAPABILITIES = "all";
+          # All cards are mounted (see header); this is what keeps the node on
+          # its own. NVENC opens through CUDA, so it honours the mask, and the
+          # pinned card becomes CUDA index 0, so Tdarr's gpuSelect stays "-".
+          CUDA_VISIBLE_DEVICES = nvidiaUuid node;
         };
         extraOptions =
           lib.optionals (node.gpu == "vaapi") [
@@ -294,7 +321,7 @@ in
             "--group-add=${toString config.ids.gids.render}"
             "--group-add=${toString config.ids.gids.video}"
           ]
-          ++ lib.optionals (node.gpu == "nvidia") [ "--device=${node.nvidiaDevice}" ];
+          ++ lib.optionals (node.gpu == "nvidia") [ "--device=nvidia.com/gpu=all" ];
         volumes = [
           "/opt/tdarr/media:/mnt"
           "/opt/tdarr/tdarr-cache:/temp"
