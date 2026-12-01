@@ -53,4 +53,10 @@ Row {
         label: Stats.formatRate(Stats.netUpBps)
         minWidth: 64
     }
+    Loader {
+        active: Config.workstation
+        visible: active
+        anchors.verticalCenter: parent.verticalCenter
+        sourceComponent: NetGraph {}
+    }
 }

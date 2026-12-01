@@ -64,6 +64,18 @@ PanelWindow {
             Network {}
             Cpu {}
             Memory {}
+            Loader {
+                active: Config.workstation
+                visible: active
+                anchors.verticalCenter: parent.verticalCenter
+                sourceComponent: Gpu {}
+            }
+            Loader {
+                active: Config.workstation
+                visible: active
+                anchors.verticalCenter: parent.verticalCenter
+                sourceComponent: Disk {}
+            }
             Tray {}
             EndCap {
                 isLeft: false
