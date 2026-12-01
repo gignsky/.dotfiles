@@ -502,10 +502,40 @@ package-script:
 check-hardware:
 	nix run .#check-hardware-config
 
-# Pull the latest tdarr-node image and restart the container (spacedock)
+# Pull the latest tdarr-node image and restart whichever nodes are running on this host
 update-tdarr: sudo-keepalive
   @nix-shell -p lolcat --run 'echo "Pulling latest tdarr-node image..." | lolcat 2> /dev/null'
   sudo podman pull ghcr.io/haveagitgat/tdarr_node:latest
-  @nix-shell -p lolcat --run 'echo "Restarting podman-tdarr-node.service..." | lolcat 2> /dev/null'
-  sudo systemctl restart podman-tdarr-node.service
+  @nix-shell -p lolcat --run 'echo "Restarting running Tdarr nodes..." | lolcat 2> /dev/null'
+  sudo systemctl try-restart tdarr.target
   @nix-shell -p lolcat --run 'echo "tdarr-node updated. ✅" | lolcat 2> /dev/null'
+
+# Start every Tdarr node on this host (gig.tdarrNode, containers/services/tdarr-node.nix)
+tdarr-on: sudo-keepalive
+  sudo systemctl start tdarr.target
+  @just tdarr-status
+
+# Stop every Tdarr node on this host
+tdarr-off: sudo-keepalive
+  sudo rm -f /run/tdarr-yield/hold
+  sudo systemctl stop tdarr.target
+  @just tdarr-status
+
+# Freeze every Tdarr node now (jobs keep their place) until tdarr-resume
+tdarr-pause: sudo-keepalive
+  sudo touch /run/tdarr-yield/hold
+  @echo "Hold set — nodes pause within a few seconds. Game-yielding nodes stay paused while a game runs."
+
+# Lift the tdarr-pause hold (nodes resume after the watcher's resumeAfter delay)
+tdarr-resume: sudo-keepalive
+  sudo rm -f /run/tdarr-yield/hold
+  @echo "Hold lifted — nodes resume once nothing else is holding them (default 60s)."
+
+# Show Tdarr node units, container state, and recent pause/resume decisions
+tdarr-status:
+  @systemctl list-units --all --no-pager 'tdarr.target' 'podman-tdarr-node*' 'tdarr-yield-*'
+  @echo
+  @sudo podman ps -a --filter name=tdarr-node --format 'table {{{{.Names}}\t{{{{.Status}}\t{{{{.Image}}'
+  @echo
+  @test -e /run/tdarr-yield/hold && echo "Hold: SET (just tdarr-resume to lift)" || echo "Hold: none"
+  @journalctl -q --no-pager -n 10 -u 'tdarr-yield-*' --output=short || true

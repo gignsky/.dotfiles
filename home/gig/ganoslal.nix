@@ -165,6 +165,25 @@ in
       run chmod a-w "$dir"
     '';
 
+    # Show both GPUs (gpu0 = GTX 970, gpu1 = RTX 3060 Ti, NVML/PCI order) in
+    # btop's top section, right under the CPU box. btop rewrites btop.conf
+    # on exit and the rest of it is hand-tuned, so only the shown_boxes line
+    # is touched instead of handing the whole file to home-manager. Toggling
+    # a box off in btop (keys 5/6) sticks until the next home switch.
+    # Needs the NVML-enabled btop from hosts/ganoslal/btop-gpu.nix.
+    activation.btopShowGpus = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      conf="$HOME/.config/btop/btop.conf"
+      boxes='shown_boxes = "cpu gpu0 gpu1 mem net proc"'
+      if [ ! -e "$conf" ]; then
+        run mkdir -p "$(dirname "$conf")"
+        run ${pkgs.bash}/bin/bash -c "printf '%s\n' '$boxes' > '$conf'"
+      elif ${pkgs.gnugrep}/bin/grep -q '^shown_boxes' "$conf"; then
+        run ${pkgs.gnused}/bin/sed -i "s/^shown_boxes = .*/$boxes/" "$conf"
+      else
+        run ${pkgs.bash}/bin/bash -c "printf '%s\n' '$boxes' >> '$conf'"
+      fi
+    '';
+
     packages = with pkgs; [
       # ytmdesktop
       claude-desktop-with-fhs
