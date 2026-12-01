@@ -99,7 +99,46 @@ let
     sessions_dir = "/var/lib/scribbydascribe/sessions"
   '';
 
-  extraToml = callsBlock + lib.concatStrings (lib.mapAttrsToList repoBlock indexedRepos);
+  # The shared crew (ready-room roll/13-1130-shared-crew, work order of
+  # 30 Nov 2026): this door also holds all of gignsky/column-and-coin, beams
+  # onto Lilu's pad with repo = "column-and-coin", and opens a guest line her
+  # door hires and wakes the shared crew through. On once the input carries
+  # the guest line: an older core refuses beam.home, crew.guests and the
+  # clone's sshWriteKeyFile, so the whole block waits on the input, as the
+  # calls block does.
+  sharedCrewReady = builtins.pathExists "${inputs.ready-room}/crates/rr-core/src/guestline.rs";
+  sharedCrewBlock = lib.optionalString sharedCrewReady ''
+
+    [beam]
+    # Two pads are in reach now (the annex's and Lilu's): a beam naming no
+    # repository lands on the annex's.
+    home = "annex"
+
+    [[crew.guests]]
+    # Lilu's door (ready-room-lilu.nix, crew.enable) hires, wakes and lists
+    # the shared crew down this line. Her charters must reach
+    # column-and-coin alone; each hire and wake leaves a notice on the
+    # annex pad. The module makes the directory (0750, ready-room:ready-room-lilu).
+    name = "Lilu"
+    repo = "column-and-coin"
+    socket = "/run/ready-room-guests/lilu/line.sock"
+
+    [[repos]]
+    # All of Column & Coin (Lord Gig, 30 Nov 2026: so the Ready Room sees all
+    # that is built there), not Lilu's folder alone. Her pad and her crew's
+    # room are under ready-room/; this core pushes there with its own
+    # read-write deploy key (sops ready-room/column-and-coin-write-key).
+    name = "column-and-coin"
+    path = "/var/lib/ready-room/clones/column-and-coin"
+    pull = true
+    law = "ready-room/LAW.md"
+    pad = "ready-room/transporter pad/"
+    filed = "ready-room/filed/"
+    crew = "ready-room/crew/"
+  '';
+
+  extraToml =
+    callsBlock + sharedCrewBlock + lib.concatStrings (lib.mapAttrsToList repoBlock indexedRepos);
   configFile =
     if extraToml == "" then
       ./ready-room.toml
@@ -125,7 +164,7 @@ let
   #     crew-claude-token:   <the token `claude setup-token` prints>
   #     crew-ready-room-key: <private half of a read-write deploy key on gignsky/ready-room>
   #     crew-dotfiles-key:   <private half of a read-write deploy key on gignsky/.dotfiles>
-  haveCrewSecrets = false;
+  haveCrewSecrets = true;
   # `services.ready-room.crew` is in the pinned input (ready-room v0.6.2);
   # the option check stays so an older pin still evaluates.
   crewOn = haveSecrets && haveCrewSecrets && options.services.ready-room ? crew;
@@ -192,6 +231,8 @@ in
       "ready-room/annex-key".owner = "ready-room";
       "ready-room/annex-key-rw".owner = "ready-room";
       "ready-room/door-passphrase".owner = "ready-room";
+      "ready-room/column-and-coin-key".owner = "ready-room";
+      "ready-room/column-and-coin-write-key".owner = "ready-room";
     }
     # One read-only deploy key per allowed repository, for the Computer's clone.
     // lib.mapAttrs' (
@@ -217,6 +258,14 @@ in
       # The allowed repositories follow, each with its own read key.
       clones = {
         annex.url = "git@github.com:gignsky/annex.git";
+      }
+      # Column & Coin, whole, with its own read and write keys (sharedCrewBlock).
+      // lib.optionalAttrs sharedCrewReady {
+        column-and-coin = {
+          url = "git@github.com:gignsky/column-and-coin.git";
+          sshKeyFile = config.sops.secrets."ready-room/column-and-coin-key".path;
+          sshWriteKeyFile = config.sops.secrets."ready-room/column-and-coin-write-key".path;
+        };
       }
       // lib.mapAttrs (name: r: {
         inherit (r) url;

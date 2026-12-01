@@ -17,7 +17,7 @@ systemd-managed OCI containers via `virtualisation.oci-containers`.
 - `services/default.nix` — aggregator; lists which payloads are enabled.
 - `services/pihole.nix` (+ `pihole-config.nix`) — Pi-hole (enabled; needs the `pihole/*`
   sops keys) + nebula-sync, as slave to the memory-alpha master.
-- `services/tdarr-node.nix` — Tdarr transcode node (needs CIFS mounts + samba creds).
+- `services/tdarr-node.nix` — Tdarr transcode node module (`gig.tdarrNode`); enabled on spacedock and ganoslal, see file header.
 - `services/games-site.nix` — shared `games-site` nginx vhost (games.gignsky.com, :1801):
   the hub page at `/` and the shared `/status.js` each sub-page polls. `minecraft-create.nix`
   and `space-engineers.nix` each add their own sub-page to the same vhost (plus their own
@@ -29,6 +29,14 @@ systemd-managed OCI containers via `virtualisation.oci-containers`.
   Wine, `devidian/spaceengineers` image). State in `/var/lib/space-engineers`, UDP
   27016 (game) + 8766 (Steam). Password-gated via the `space-engineers/password` sops
   key; its page lives at `/space-engineers/` on `games-site`.
+
+### Versioning
+
+Every service payload pins its image to the version the upstream flake built,
+never `latest`: the flake tags `dockerTools.buildLayeredImage` with the version
+from the project manifest, and the payload uses
+`image = "${imageFile.imageName}:${imageFile.imageTag}"`. See "Container
+Versioning" in the repo `CLAUDE.md` for the full checklist.
 
 Enable one by uncommenting its import in `services/default.nix`. The host must
 import `containers/services` (spacedock does) and have the engine on:
