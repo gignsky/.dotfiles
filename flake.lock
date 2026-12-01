@@ -147,11 +147,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795476896,
-        "narHash": "sha256-rNw2gOzlUvhBuqRDFWxJC3+Rj6oF0GN4FTOFZ9jvwbA=",
+        "lastModified": 1796164147,
+        "narHash": "sha256-jqZV7b1tuc1bJcxBuO5cS+eHGD12hV1rb/C4iL5sQMs=",
         "ref": "master",
-        "rev": "f62fd28cb2c9278f4f392ae44d69733183ab505c",
-        "revCount": 29,
+        "rev": "a3deb5b826afe2a08f4a238ed306a822a6dc9917",
+        "revCount": 142,
         "type": "git",
         "url": "ssh://git@github.com/gignsky/column-and-coin.git"
       },
