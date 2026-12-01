@@ -181,7 +181,7 @@ in
   };
 
   imports = [
-    ./waybar.nix
+    ./quickshell
     ./mako.nix
     ./hyprlock.nix
   ];
@@ -222,7 +222,6 @@ in
       workspace "minimized"
 
       spawn-at-startup "${pkgs.swaybg}/bin/swaybg" "-i" "${config.home.homeDirectory}/.background-image" "-m" "fill"
-      spawn-at-startup "${pkgs.waybar}/bin/waybar"
       spawn-at-startup "${pkgs.mako}/bin/mako"
       spawn-at-startup "${clipboardWatch}"
       // A Wayland clipboard dies with the app that owns it; this keeps a copy
