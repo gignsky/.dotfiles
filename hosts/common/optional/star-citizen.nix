@@ -84,13 +84,21 @@ in
       export VKD3D_FILTER_DEVICE_NAME="NVIDIA GeForce RTX 3060 Ti"
     '';
 
+    # X11 (xwayland-satellite on :0) instead of wine's native Wayland driver.
+    # Under winewayland + niri the launcher's main window is created (DXVK
+    # builds its swapchain, log reaches "Registered window listeners") but
+    # niri never maps it: the splash shows, then nothing but a tray icon.
+    # Verified 2026-12-01 by launching with XDG_SESSION_TYPE=x11, which skips
+    # the same block: the window mapped and the launcher loaded normally.
+    # This only rewrites the wrapper script (no Wine rebuild). It also turns
+    # the tray icon back on (hidetray defaults to this value). If the cursor
+    # misbehaves in-game, patchXwayland = true is the next knob -- that one
+    # DOES add an xwayland overlay and rebuild.
+    enforceWaylandDrv = false;
+
     # Left at their defaults on purpose:
     #   setLimits = true          (sysctl + PAM limits above)
     #   enableNTsync = true       (kernel 6.18 >= 6.14)
-    #   enforceWaylandDrv = true  (native Wayland driver under niri; if the
-    #                              cursor misbehaves, patchXwayland = true is
-    #                              the fallback -- that one DOES add an
-    #                              xwayland overlay and rebuild)
     #   disableEAC = false        (Easy Anti-Cheat stays on; the game needs it)
   };
 
