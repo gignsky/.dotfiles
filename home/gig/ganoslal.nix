@@ -176,23 +176,33 @@ in
       run chmod a-w "$dir"
     '';
 
-    # Show both GPUs (gpu0 = GTX 970, gpu1 = RTX 3060 Ti, NVML/PCI order) in
-    # btop's top section, right under the CPU box. btop rewrites btop.conf
-    # on exit and the rest of it is hand-tuned, so only the shown_boxes line
-    # is touched instead of handing the whole file to home-manager. Toggling
-    # a box off in btop (keys 5/6) sticks until the next home switch.
-    # Needs the NVML-enabled btop from hosts/ganoslal/btop-gpu.nix.
+    # Fit btop on the 1080p top monitors and still show both GPUs
+    # (gpu0 = GTX 970, gpu1 = RTX 3060 Ti, NVML/PCI order).
+    #
+    # Default view "cpu mem net proc" needs 80x24 cells. With the GPU boxes
+    # hidden, btop draws one row per GPU (usage, VRAM) inside the CPU box.
+    # Any layout with both GPU boxes needs 48 rows, more than a 1080p window
+    # holds at font_size 15 (~35 rows), so the full boxes are preset 1:
+    # press p on the ultrawide. btop skips a preset that does not fit, and
+    # rejects every preset if any has more than 4 boxes, so no mem/net there.
+    # Presets 2-4 are btop's stock ones.
+    #
+    # btop rewrites btop.conf on exit and the rest is hand-tuned, so only
+    # these two lines are touched. Needs the NVML-enabled btop from
+    # hosts/ganoslal/btop-gpu.nix.
     activation.btopShowGpus = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       conf="$HOME/.config/btop/btop.conf"
-      boxes='shown_boxes = "cpu gpu0 gpu1 mem net proc"'
-      if [ ! -e "$conf" ]; then
-        run mkdir -p "$(dirname "$conf")"
-        run ${pkgs.bash}/bin/bash -c "printf '%s\n' '$boxes' > '$conf'"
-      elif ${pkgs.gnugrep}/bin/grep -q '^shown_boxes' "$conf"; then
-        run ${pkgs.gnused}/bin/sed -i "s/^shown_boxes = .*/$boxes/" "$conf"
-      else
-        run ${pkgs.bash}/bin/bash -c "printf '%s\n' '$boxes' >> '$conf'"
-      fi
+      run mkdir -p "$(dirname "$conf")"
+      run touch "$conf"
+      setkey() {
+        if ${pkgs.gnugrep}/bin/grep -q "^$1 = " "$conf"; then
+          run ${pkgs.gnused}/bin/sed -i "s|^$1 = .*|$1 = \"$2\"|" "$conf"
+        else
+          run ${pkgs.bash}/bin/bash -c "printf '%s = \"%s\"\n' '$1' '$2' >> '$conf'"
+        fi
+      }
+      setkey shown_boxes "cpu mem net proc"
+      setkey presets "cpu:0:default,gpu0:0:default,gpu1:0:default,proc:0:default cpu:1:default,proc:0:default cpu:0:default,mem:0:default,net:0:default cpu:0:block,net:0:tty"
     '';
 
     packages = with pkgs; [
