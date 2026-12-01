@@ -14,6 +14,13 @@
         border-color = "#BF616A";
         default-timeout = 0;
       };
+
+      # Do-not-disturb, toggled from the bar (quickshell/qml/Notifications.qml
+      # runs `makoctl mode -t do-not-disturb`). Notifications still arrive
+      # and queue -- the bar counts them -- but nothing is drawn.
+      "mode=do-not-disturb" = {
+        invisible = 1;
+      };
     };
   };
 }

@@ -12,7 +12,7 @@
     # inputs.nix-colors.homeManagerModules.default
 
     ./home.nix
-    ./common/optional/niri.nix # Enable niri window manager configuration (Wayland; pulls in waybar/mako/hyprlock)
+    ./common/optional/niri.nix # Enable niri window manager configuration (Wayland; pulls in quickshell/mako/hyprlock)
     ./common/optional/thunderbird.nix # WorkMail account, declaratively configured
     ./common/optional/thunderbird-gmail.nix # Personal Gmail accounts, OAuth2
     ./common/optional/thunderbird-fastmail.nix # Column & Coin Fastmail account, OAuth2
@@ -32,9 +32,14 @@
     }
   '';
 
-  # Bar switcher for power-saver/balanced/performance; the daemon behind it is
-  # enabled in hosts/merlin/default.nix.
-  waybarPowerProfiles = true;
+  # Status bar (common/optional/quickshell): the full bar on the panel, with
+  # the laptop modules -- battery (BAT1/AC1, the defaults), backlight, and
+  # the power-saver/balanced/performance switcher, whose daemon is enabled
+  # in hosts/merlin/default.nix.
+  quickshellBar = {
+    mainOutput = "eDP-1";
+    laptop = true;
+  };
 
   home.packages = with pkgs; [
     plex-desktop
