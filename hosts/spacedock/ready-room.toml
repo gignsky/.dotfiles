@@ -48,9 +48,6 @@ crew = "crew quarters/"
 # The repositories the crew are allowed (allowedRepos in ready-room.nix) are
 # indexed too: ready-room.nix appends a [[repos]] block for each below this
 # line, read-only, from that one list. Do not add them here by hand.
-
-[[repos]]
-name = "ready-room"
-path = "/var/lib/ready-room/clones/ready-room"
-pull = true
-law = "CLAUDE.md"
+# Today (haveRepoKeys there): ready-room, on its `rolling` branch, and the
+# dotfiles, on `develop` — each read at its rolling branch so what is in
+# flight is in the record, and a patch can be drawn against it.

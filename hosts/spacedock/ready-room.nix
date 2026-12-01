@@ -15,10 +15,20 @@ let
   allowedRepos = {
     ready-room = {
       url = "git@github.com:gignsky/ready-room.git";
+      # Roll branches only (ready-room's CLAUDE.md): the hook's default
+      # main, master and rolling are this repo's protected three.
+      branchesOnly = true;
+      # The Computer and the crew read it at its rolling branch (Lord Gig,
+      # 1 December 2026: the rolling branch, so what is in flight is in the
+      # record); `rf create` still cuts a roll off master.
+      ref = "rolling";
     };
     dotfiles = {
       url = "git@github.com:gignsky/.dotfiles.git";
       branchesOnly = true;
+      # Read at the rolling branch, `develop` (.roll-flow.toml), for the same
+      # reason: a patch is drawn against what is in flight.
+      ref = "develop";
       # The crew's pre-push hook defaults to main, master and rolling; this
       # repo's rolling branch is `develop` (.roll-flow.toml), so name it too.
       # Setting the list replaces the default, hence the old three kept.
@@ -40,8 +50,10 @@ let
   #   ready-room:
   #     <name>-key:   e.g. ready-room-key, dotfiles-key
   # (`clones.<name>.sshKeyFile` is in the pinned input, ready-room v0.6.2.)
-  # Until then the Computer indexes the annex alone, as before.
-  haveRepoKeys = false;
+  # Flipped 1 December 2026 (Lord Gig: the first officer reaches the ready
+  # room, and patches are drawn against the dotfiles through the door); the
+  # two keys must sit in nix-secrets before the switch.
+  haveRepoKeys = true;
   indexedRepos = lib.optionalAttrs haveRepoKeys allowedRepos;
   repoKey = name: config.sops.secrets."ready-room/${name}-key".path;
 
@@ -269,6 +281,8 @@ in
       }
       // lib.mapAttrs (name: r: {
         inherit (r) url;
+        # The branch the Computer reads, when the list names one.
+        ref = r.ref or null;
         sshKeyFile = repoKey name;
       }) indexedRepos;
       # For `summaries = "haiku"` the claude CLI must be on the service PATH:
