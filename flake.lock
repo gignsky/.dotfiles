@@ -147,11 +147,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796164147,
-        "narHash": "sha256-jqZV7b1tuc1bJcxBuO5cS+eHGD12hV1rb/C4iL5sQMs=",
+        "lastModified": 1796166170,
+        "narHash": "sha256-EL1DitmeB4Rv9rdU3bxvRgY3Fn/nqiJImXZrYeSx7vA=",
         "ref": "master",
-        "rev": "a3deb5b826afe2a08f4a238ed306a822a6dc9917",
-        "revCount": 142,
+        "rev": "617873a94a6e5ef2b46a62ceabec58862ba14ae5",
+        "revCount": 157,
         "type": "git",
         "url": "ssh://git@github.com/gignsky/column-and-coin.git"
       },
@@ -1256,10 +1256,10 @@
     "nix-secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1796107806,
-        "narHash": "sha256-n82zuizpmTS+EvIvkTO/hLjBYKNY5A1/KHE0VC/i5dU=",
+        "lastModified": 1796166615,
+        "narHash": "sha256-AGv0yc1VWwinwNGOf4MCX3r+yTZdRG5UgW4SZf2py+4=",
         "ref": "main",
-        "rev": "fb307d6c04f5cdc0064cfd02a772590ff90fa592",
+        "rev": "86b681cdd4adf312259c4d5247eee8b5bdcf9c4a",
         "shallow": true,
         "type": "git",
         "url": "ssh://git@github.com/gignsky/nix-secrets.git"
