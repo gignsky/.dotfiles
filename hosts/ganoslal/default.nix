@@ -41,6 +41,8 @@
     (configLib.relativeToRoot "hosts/common/optional/nix-build-throttle.nix") # Keep nix builds from starving interactive use
     (configLib.relativeToRoot "hosts/common/optional/memory-tuning.nix") # zram + swap/writeback tuning so big copies don't freeze the desktop
     (configLib.relativeToRoot "hosts/common/optional/docker.nix") # Enable docker/podman
+    (configLib.relativeToRoot "containers/services/tdarr-node.nix") # Tdarr node module
+    ./tdarr.nix # Two Tdarr nodes (970 + 3060 Ti), off at boot -- just tdarr-on
     # ../common/optional/xrdp.nix
     # NOTE: autorandr is deliberately not imported — this host has a fixed
     # 4-monitor set, and two of its panels have byte-identical EDIDs so

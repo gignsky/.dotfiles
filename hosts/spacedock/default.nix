@@ -98,6 +98,18 @@
   # the in-tree `amdgpu` driver. Enable the VA-API userspace so the tdarr-node
   # container can hardware-transcode via radeonsi. `libva-utils` supplies
   # `vainfo` for on-box diagnosis. See containers/services/tdarr-node.nix.
+  # Tdarr node (containers/services/tdarr-node.nix). Container name and state
+  # dir pinned to their pre-module values so the node keeps its identity and
+  # the worker limits the server has stored for it.
+  gig.tdarrNode = {
+    enable = true;
+    nodes.spacedock = {
+      containerName = "tdarr-node";
+      stateDir = "/var/lib/tdarr";
+      gpu = "vaapi";
+    };
+  };
+
   hardware.graphics = {
     enable = true;
     extraPackages = with pkgs; [
