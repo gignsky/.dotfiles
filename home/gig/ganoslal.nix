@@ -202,7 +202,7 @@ in
       steam
       plex-desktop
       remmina
-      picard
+      unstable.picard
       # bitwarden-cli
       bitwarden-desktop
       discordNoCuda
