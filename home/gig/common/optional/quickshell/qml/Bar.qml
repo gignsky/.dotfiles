@@ -59,6 +59,7 @@ PanelWindow {
         sourceComponent: Row {
             spacing: Theme.gap
 
+            ReadyRoomTally {}
             Notifications {}
             Audio {}
             Network {}
