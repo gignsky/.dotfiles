@@ -60,8 +60,8 @@
   services = {
     # power-saver / balanced / performance via amd-pstate EPP -- Framework's
     # recommended power manager (do not also enable TLP; they conflict).
-    # Switched from the waybar module (waybarPowerProfiles in
-    # home/gig/merlin.nix) or `powerprofilesctl set <profile>`.
+    # Switched from the bar (quickshellBar.laptop in home/gig/merlin.nix,
+    # the PowerProfile block) or `powerprofilesctl set <profile>`.
     power-profiles-daemon.enable = true;
 
     # Firmware updates from LVFS (BIOS, NVMe, USB4 retimers, fingerprint

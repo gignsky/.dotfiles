@@ -3,8 +3,8 @@
 # in .dotfiles and import it from `containers/services/default.nix`.
 #
 # The image comes from the `scribbydascribe` flake input (a
-# `dockerTools.buildLayeredImage` tarball tagged `scrivener:latest`), the same
-# way avec-moi-app.nix does it.
+# `dockerTools.buildLayeredImage` tarball tagged with the package.json version),
+# the same way ripae.nix does it.
 #
 # Before the first switch:
 #   1. Add to nix-secrets/secrets.yaml (`just sops`) a key `scribbydascribe-env`
@@ -31,13 +31,26 @@ let
   imageFile = inputs.scribbydascribe.packages.${pkgs.stdenv.hostPlatform.system}.default;
 in
 {
-  sops.secrets.scribbydascribe-env = { };
+  sops.secrets.scribbydascribe-env = {
+    restartUnits = [ "podman-scribbydascribe.service" ];
+  };
 
-  systemd.tmpfiles.rules = [ "d /var/lib/scribbydascribe 0750 root root -" ];
+  # Root's, as before, but readable by the `scribbydascribe` group: Ready Room's
+  # core is in it (hosts/spacedock/ready-room.nix) to read each recording's
+  # live.md as the call goes on. The bot writes as root inside the container;
+  # its session folders and files come out 0755/0644, so the group needs only
+  # these two levels. Nobody in the group can write here.
+  users.groups.scribbydascribe = { };
+  systemd.tmpfiles.rules = [
+    "d /var/lib/scribbydascribe 0750 root scribbydascribe -"
+    "d /var/lib/scribbydascribe/sessions 0750 root scribbydascribe -"
+  ];
 
   virtualisation.oci-containers.containers.scribbydascribe = {
     inherit imageFile;
-    image = "scribbydascribe:latest";
+    # Track the tarball's own name:tag, so a version bump upstream can't leave
+    # this pointing at a stale image still sitting in podman's store.
+    image = "${imageFile.imageName}:${imageFile.imageTag}";
     autoStart = true;
     environmentFiles = [ config.sops.secrets.scribbydascribe-env.path ];
     environment = {

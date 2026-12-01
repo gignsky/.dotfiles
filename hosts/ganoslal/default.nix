@@ -18,6 +18,7 @@
     ./hardware-configuration.nix
     ./audio-devices.nix # Expose headset + ModMic alongside S/PDIF
     ./niri-render-gpu.nix # Hold niri back until the 3060 Ti is up, so it never renders on the 970
+    ./btop-gpu.nix # Build btop with the NVIDIA driver runpath so it can see both GPUs
     # core utils
     (configLib.relativeToRoot "hosts/common/core")
 
@@ -37,10 +38,15 @@
     (configLib.relativeToRoot "hosts/common/optional/audio.nix") # Enable PipeWire audio system
     (configLib.relativeToRoot "hosts/common/optional/dns.nix") # Pin LAN DNS to the router
     (configLib.relativeToRoot "hosts/common/optional/firefox.nix")
+    (configLib.relativeToRoot "hosts/common/optional/claude-chrome.nix") # Chrome + Bitwarden (vault.gignsky.com) + Claude extensions
     (configLib.relativeToRoot "hosts/common/optional/nix-build-throttle.nix") # Keep nix builds from starving interactive use
     (configLib.relativeToRoot "hosts/common/optional/memory-tuning.nix") # zram + swap/writeback tuning so big copies don't freeze the desktop
     (configLib.relativeToRoot "hosts/common/optional/docker.nix") # Enable docker/podman
     (configLib.relativeToRoot "hosts/common/optional/star-citizen.nix") # RSI Launcher + wine-astral + LUG kernel limits (nix-citizen)
+    (configLib.relativeToRoot "hosts/common/optional/comfyui.nix") # ComfyUI image generation on the 3060 Ti, http://localhost:8188
+    ./comfyui-web.nix # ComfyUI behind a login: LAN :8189 and https://comfy.giglab.dev (via spacedock)
+    (configLib.relativeToRoot "containers/services/tdarr-node.nix") # Tdarr node module
+    ./tdarr.nix # Two Tdarr nodes (970 + 3060 Ti), off at boot -- just tdarr-on
     # ../common/optional/xrdp.nix
     # NOTE: autorandr is deliberately not imported — this host has a fixed
     # 4-monitor set, and two of its panels have byte-identical EDIDs so
@@ -67,6 +73,13 @@
 
   # Tailscale configuration
   tailscale.enable = false;
+
+  # ComfyUI (hosts/common/optional/comfyui.nix) renders on the RTX 3060 Ti
+  # only. CUDA 13 cannot drive the Maxwell GTX 970 anyway, so hide it from
+  # the service rather than let the runtime enumerate and trip over it.
+  # UUID from `nvidia-smi -L`; stable across reboots and PCI reordering.
+  systemd.services.comfyui.environment.CUDA_VISIBLE_DEVICES =
+    "GPU-dd9b90fa-4d4d-afe4-71f7-38f4745ef0ec";
 
   # Grub installation
   boot.loader = {
