@@ -36,6 +36,12 @@ PanelWindow {
         EndCap {
             isLeft: true
         }
+        Workspaces {
+            output: bar.modelData.name
+        }
+        WindowTitle {
+            visible: bar.full
+        }
     }
 
     Clock {
