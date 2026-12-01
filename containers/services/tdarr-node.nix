@@ -221,8 +221,7 @@ in
           # An index ("nvidia.com/gpu=1") would not do: CUDA and nvidia-smi
           # may number the cards differently. Pin by UUID only.
           assertion =
-            (node.gpu == "nvidia" && node.nvidiaDevice != null)
-            -> lib.hasPrefix "GPU-" (nvidiaUuid node);
+            (node.gpu == "nvidia" && node.nvidiaDevice != null) -> lib.hasPrefix "GPU-" (nvidiaUuid node);
           message = "gig.tdarrNode.nodes.${name}: nvidiaDevice must name the card by UUID, e.g. \"nvidia.com/gpu=GPU-<uuid>\".";
         }
       ]) cfg.nodes
