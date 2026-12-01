@@ -3,8 +3,8 @@
 # in .dotfiles and import it from `containers/services/default.nix`.
 #
 # The image comes from the `scribbydascribe` flake input (a
-# `dockerTools.buildLayeredImage` tarball tagged `scrivener:latest`), the same
-# way avec-moi-app.nix does it.
+# `dockerTools.buildLayeredImage` tarball tagged with the package.json version),
+# the same way ripae.nix does it.
 #
 # Before the first switch:
 #   1. Add to nix-secrets/secrets.yaml (`just sops`) a key `scribbydascribe-env`
@@ -48,7 +48,9 @@ in
 
   virtualisation.oci-containers.containers.scribbydascribe = {
     inherit imageFile;
-    image = "scribbydascribe:latest";
+    # Track the tarball's own name:tag, so a version bump upstream can't leave
+    # this pointing at a stale image still sitting in podman's store.
+    image = "${imageFile.imageName}:${imageFile.imageTag}";
     autoStart = true;
     environmentFiles = [ config.sops.secrets.scribbydascribe-env.path ];
     environment = {

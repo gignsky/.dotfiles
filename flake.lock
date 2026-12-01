@@ -82,11 +82,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794626552,
-        "narHash": "sha256-ce0SQ3P7+/2yjl4w6fGJIOemG3HUCi+ulJMNicTG0+E=",
+        "lastModified": 1795303496,
+        "narHash": "sha256-6MZPQyO/REJlKc49vT3iIylhdU012Qc5eFsaY8878sc=",
         "owner": "heytcass",
         "repo": "claude-desktop-linux-flake",
-        "rev": "670b2652b787fb44691a8f55763c0b218f278243",
+        "rev": "ede9fe1af7c213be67284c218264c2136e03372c",
         "type": "github"
       },
       "original": {
@@ -178,6 +178,21 @@
     },
     "crane_2": {
       "locked": {
+        "lastModified": 1794962885,
+        "narHash": "sha256-zrweT2tXbcWiJMACOhOr2eYFJKVa6g59ouRaZ3BS5Do=",
+        "owner": "ipetkov",
+        "repo": "crane",
+        "rev": "95e62def851e9d650f0eab63cb4f59a3306e20bd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ipetkov",
+        "repo": "crane",
+        "type": "github"
+      }
+    },
+    "crane_3": {
+      "locked": {
         "lastModified": 1793836618,
         "narHash": "sha256-TREenflwEjxOSq292FYwbc3kEm7TDRtXCZRNWEdjBmg=",
         "owner": "ipetkov",
@@ -191,7 +206,7 @@
         "type": "github"
       }
     },
-    "crane_3": {
+    "crane_4": {
       "locked": {
         "lastModified": 1745454774,
         "narHash": "sha256-oLvmxOnsEKGtwczxp/CwhrfmQUG2ym24OMWowcoRhH8=",
@@ -1134,10 +1149,10 @@
     "nix-secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1795483967,
-        "narHash": "sha256-ossKhSskKa92vInqpAWsAwcnlLd6qZ0njFGjG87aGkc=",
+        "lastModified": 1796076316,
+        "narHash": "sha256-7dylwXU0N7ivon/EcBUsKzivoR4Nsa/xgWgPemuXv1g=",
         "ref": "main",
-        "rev": "af12748cec767fe9df72e2bdc0a5509665f6f9c9",
+        "rev": "079d6f7382c05fc2d3529874502d4b76adc5a7f8",
         "shallow": true,
         "type": "git",
         "url": "ssh://git@github.com/gignsky/nix-secrets.git"
@@ -1439,6 +1454,8 @@
         "roll-flow-0_2_17": "roll-flow-0_2_17_2",
         "roll-flow-0_2_18": "roll-flow-0_2_18_2",
         "roll-flow-0_2_19": "roll-flow-0_2_19_2",
+        "roll-flow-0_2_20": "roll-flow-0_2_20_2",
+        "roll-flow-0_2_21": "roll-flow-0_2_21_2",
         "roll-flow-0_2_5": "roll-flow-0_2_5_2",
         "roll-flow-0_2_6-dev": "roll-flow-0_2_6-dev_2",
         "roll-flow-0_2_7": "roll-flow-0_2_7_2",
@@ -1447,11 +1464,11 @@
         "roll-flow-0_2_9-dev": "roll-flow-0_2_9-dev_2"
       },
       "locked": {
-        "lastModified": 1794947516,
-        "narHash": "sha256-vPV9VWEnz+g1lSABeUs92ENdcxjLQsfn/3rVwCHtO3A=",
+        "lastModified": 1796073286,
+        "narHash": "sha256-Mm/blmFV5bMi8AMMZq6w0iqwJRz4BR+RKaJOexK1xUM=",
         "ref": "gigos-unstable",
-        "rev": "b252bb9c8db539a378205c5c6017cc0da6e3bb4e",
-        "revCount": 360,
+        "rev": "80d90436efac314e33045875167143c353ea4d30",
+        "revCount": 371,
         "type": "git",
         "url": "https://github.com/gignsky/gigpkgs"
       },
@@ -1604,6 +1621,8 @@
         "roll-flow-0_2_17": "roll-flow-0_2_17",
         "roll-flow-0_2_18": "roll-flow-0_2_18",
         "roll-flow-0_2_19": "roll-flow-0_2_19",
+        "roll-flow-0_2_20": "roll-flow-0_2_20",
+        "roll-flow-0_2_21": "roll-flow-0_2_21",
         "roll-flow-0_2_5": "roll-flow-0_2_5",
         "roll-flow-0_2_6-dev": "roll-flow-0_2_6-dev",
         "roll-flow-0_2_7": "roll-flow-0_2_7",
@@ -1612,11 +1631,11 @@
         "roll-flow-0_2_9-dev": "roll-flow-0_2_9-dev"
       },
       "locked": {
-        "lastModified": 1794947490,
-        "narHash": "sha256-i7ujfHwuOLQO5IBxCpWscCXo45lZykOPPbUQSfqNtDc=",
+        "lastModified": 1796073921,
+        "narHash": "sha256-B9AS8TJ3astDN0Hb8K3/ca54QmsI7Q61MI4YN1kqRVs=",
         "ref": "gigos-2605",
-        "rev": "d40c0663a4cecb810b88a61067b74834f3b25f12",
-        "revCount": 360,
+        "rev": "6aad99dfcc203b9ba8ba07afe15d86ac9451a1cf",
+        "revCount": 373,
         "type": "git",
         "url": "https://github.com/gignsky/gigpkgs"
       },
@@ -1916,14 +1935,15 @@
     },
     "ready-room": {
       "inputs": {
+        "crane": "crane_2",
         "nixpkgs": "nixpkgs_8"
       },
       "locked": {
-        "lastModified": 1795483706,
-        "narHash": "sha256-zRVDpdlfYEWQ6dnF5+tTk8baQ2YZ0OsqDBHbm7x1yPs=",
+        "lastModified": 1796077030,
+        "narHash": "sha256-5v6j3rFz/vXJLViUw+9/r0PJAu87IliTSap1DgNyfX0=",
         "ref": "master",
-        "rev": "04aa145a2f4d6e1ed14d1d8b930718b256ba57b7",
-        "revCount": 69,
+        "rev": "5905a893d579e0aba66028685cf41cd4df507a28",
+        "revCount": 84,
         "type": "git",
         "url": "ssh://git@github.com/gignsky/ready-room.git"
       },
@@ -1935,7 +1955,7 @@
     },
     "ripae": {
       "inputs": {
-        "crane": "crane_2",
+        "crane": "crane_3",
         "flake-utils": "flake-utils_9",
         "nixpkgs": [
           "nixpkgs"
@@ -1943,11 +1963,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1794467953,
-        "narHash": "sha256-GBQTM7EPQYR3BHGSmR07CozjhRpBKwqrXcnpOkoqr/U=",
+        "lastModified": 1796081307,
+        "narHash": "sha256-cr5l2Tm14O/lTOqOCrrEuBuerXZfa5hfQRK74Wc+9OY=",
         "owner": "gignsky",
         "repo": "ripae",
-        "rev": "99fafa2ba9ccf5abbc67878958f3f5e382b038f8",
+        "rev": "af307658595690ecbe8b3bbf52845edad7478fc1",
         "type": "github"
       },
       "original": {
@@ -1969,11 +1989,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794370376,
-        "narHash": "sha256-IqiqF53/i+77pa3XW6p7QlNVTjtXTgh0yvzcPO5AF98=",
+        "lastModified": 1795482441,
+        "narHash": "sha256-7RUYmbZS4dLgX4c0iwEwK3lNtIOp2jw/rpQsn23u5d8=",
         "owner": "gignsky",
         "repo": "roll-flow",
-        "rev": "e64d7471a583b2a0743e51040462c85f8a975acb",
+        "rev": "3cdd833f156d8c47474ff9b6b5f195c79763cb30",
         "type": "github"
       },
       "original": {
@@ -2699,6 +2719,110 @@
         "type": "github"
       }
     },
+    "roll-flow-0_2_20": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs",
+          "nixpkgs-unstable"
+        ],
+        "pre-commit-hooks": [
+          "nixpkgs",
+          "pre-commit-hooks"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795197898,
+        "narHash": "sha256-5gWYGh9dFEmHEko67kNruIktZbcAYEzj2o5ZmGHv4sI=",
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "4584c087d9cc36d38e058dca0b5d274c9ffa79dd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "4584c087d9cc36d38e058dca0b5d274c9ffa79dd",
+        "type": "github"
+      }
+    },
+    "roll-flow-0_2_20_2": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs-unstable",
+          "nixpkgs-unstable"
+        ],
+        "pre-commit-hooks": [
+          "nixpkgs-unstable",
+          "pre-commit-hooks"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795197898,
+        "narHash": "sha256-5gWYGh9dFEmHEko67kNruIktZbcAYEzj2o5ZmGHv4sI=",
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "4584c087d9cc36d38e058dca0b5d274c9ffa79dd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "4584c087d9cc36d38e058dca0b5d274c9ffa79dd",
+        "type": "github"
+      }
+    },
+    "roll-flow-0_2_21": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs",
+          "nixpkgs-unstable"
+        ],
+        "pre-commit-hooks": [
+          "nixpkgs",
+          "pre-commit-hooks"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795482441,
+        "narHash": "sha256-7RUYmbZS4dLgX4c0iwEwK3lNtIOp2jw/rpQsn23u5d8=",
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "3cdd833f156d8c47474ff9b6b5f195c79763cb30",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "3cdd833f156d8c47474ff9b6b5f195c79763cb30",
+        "type": "github"
+      }
+    },
+    "roll-flow-0_2_21_2": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs-unstable",
+          "nixpkgs-unstable"
+        ],
+        "pre-commit-hooks": [
+          "nixpkgs-unstable",
+          "pre-commit-hooks"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795482441,
+        "narHash": "sha256-7RUYmbZS4dLgX4c0iwEwK3lNtIOp2jw/rpQsn23u5d8=",
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "3cdd833f156d8c47474ff9b6b5f195c79763cb30",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "3cdd833f156d8c47474ff9b6b5f195c79763cb30",
+        "type": "github"
+      }
+    },
     "roll-flow-0_2_5": {
       "inputs": {
         "nixpkgs": [
@@ -3191,11 +3315,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794370376,
-        "narHash": "sha256-IqiqF53/i+77pa3XW6p7QlNVTjtXTgh0yvzcPO5AF98=",
+        "lastModified": 1795482441,
+        "narHash": "sha256-7RUYmbZS4dLgX4c0iwEwK3lNtIOp2jw/rpQsn23u5d8=",
         "owner": "gignsky",
         "repo": "roll-flow",
-        "rev": "e64d7471a583b2a0743e51040462c85f8a975acb",
+        "rev": "3cdd833f156d8c47474ff9b6b5f195c79763cb30",
         "type": "github"
       },
       "original": {
@@ -3268,7 +3392,7 @@
     },
     "rust-flake": {
       "inputs": {
-        "crane": "crane_3",
+        "crane": "crane_4",
         "nixpkgs": [
           "wrapd",
           "nixpkgs"
@@ -3339,11 +3463,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795299694,
-        "narHash": "sha256-IHXv7LgnNttcAdqeL+8Tea62cALvIABc0x5ZD9lmoi4=",
+        "lastModified": 1796080209,
+        "narHash": "sha256-EOQs2jZ7/YHknhBGctDJpRJSRyK+VQcxrSyfxdUDW9M=",
         "owner": "gignsky",
         "repo": "scribbydascribe",
-        "rev": "a8deca8502520f93e6a2a9622dfa1c8392bf9020",
+        "rev": "c8ee455eabe0b1563906b0ab1f9c536375accacb",
         "type": "github"
       },
       "original": {
