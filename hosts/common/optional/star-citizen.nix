@@ -42,15 +42,24 @@
 #     (262 GB free at the time); a LIVE install is roughly 100-150 GB.
 {
   inputs,
+  configVars,
   lib,
   pkgs,
   ...
 }:
 let
   scPkgs = inputs.nix-citizen.packages.${pkgs.stdenv.hostPlatform.system};
+
+  # Wine prefix, relative to $HOME. Shared by `location` and the tmpfiles
+  # rules below (which use systemd's %h for $HOME).
+  prefix = "Games/rsi-launcher";
+  scDir = "%h/${prefix}/drive_c/Program Files/Roberts Space Industries/StarCitizen";
 in
 {
-  imports = [ inputs.nix-citizen.nixosModules.StarCitizen ];
+  imports = [
+    inputs.nix-citizen.nixosModules.StarCitizen
+    ./star-citizen-caches.nix
+  ];
 
   programs.rsi-launcher = {
     enable = true;
@@ -63,7 +72,7 @@ in
     # pkgs.lug-helper is absent without the overlay, see header (2).
     udevRules = false;
 
-    location = lib.mkDefault "$HOME/Games/rsi-launcher";
+    location = lib.mkDefault "$HOME/${prefix}";
 
     # gamemode: CPU governor + niceness while the game runs.
     launchCommand = "gamemoderun %command%";
@@ -92,16 +101,22 @@ in
   services.udev.packages = [ scPkgs.lug-helper ];
   environment.systemPackages = [ scPkgs.lug-helper ];
 
-  # Same pattern as modules/nixos/binary-cache/client.nix. nix-gaming's cache
-  # is listed too since nix-citizen's wine/dxvk stack derives from it.
-  nix.settings = {
-    extra-substituters = [
-      "https://nix-citizen.cachix.org"
-      "https://nix-gaming.cachix.org"
-    ];
-    extra-trusted-public-keys = [
-      "nix-citizen.cachix.org-1:lPMkWc2X8XD4/7YPEEwXKKBg+SVbYTVrAaLA2wQTKCo="
-      "nix-gaming.cachix.org-1:nbjlureqMbRAxR1gJ/f3hxemL9svXaZF/Ees8vCUUs4="
-    ];
-  };
+  # One copy of the game for both channels: LIVE and PTU are symlinks to a
+  # shared GAME directory, so switching channel in the launcher is a delta
+  # patch of the same files rather than a second 100+ GB install.
+  # (Directories can't be hardlinked on Linux; Wine follows unix symlinks
+  # transparently, so the launcher sees two ordinary folders.)
+  # Consequences: only one channel is ever installed at a time -- switching
+  # always patches -- and the USER folder (keybinds, settings) is shared.
+  #
+  # Per-user tmpfiles, so every directory is created owned by the user, not
+  # root. `L` (no `+`) never replaces something already there: if LIVE or PTU
+  # already exists as a real directory the link is silently skipped, so move
+  # its contents into GAME and delete it first.
+  # Applied at login; to apply now: systemd-tmpfiles --user --create
+  systemd.user.tmpfiles.users.${configVars.username}.rules = [
+    ''d "${scDir}/GAME" 0755 - - -''
+    ''L "${scDir}/LIVE" - - - - GAME''
+    ''L "${scDir}/PTU" - - - - GAME''
+  ];
 }

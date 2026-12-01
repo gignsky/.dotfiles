@@ -42,7 +42,10 @@
     (configLib.relativeToRoot "hosts/common/optional/nix-build-throttle.nix") # Keep nix builds from starving interactive use
     (configLib.relativeToRoot "hosts/common/optional/memory-tuning.nix") # zram + swap/writeback tuning so big copies don't freeze the desktop
     (configLib.relativeToRoot "hosts/common/optional/docker.nix") # Enable docker/podman
-    (configLib.relativeToRoot "hosts/common/optional/star-citizen.nix") # RSI Launcher + wine-astral + LUG kernel limits (nix-citizen)
+    # Star Citizen, staged (see star-citizen-caches.nix): stage 1 = caches only,
+    # stage 2 = swap the caches line for the commented star-citizen.nix line.
+    (configLib.relativeToRoot "hosts/common/optional/star-citizen-caches.nix") # nix-citizen + nix-gaming cachix
+    # (configLib.relativeToRoot "hosts/common/optional/star-citizen.nix") # RSI Launcher + wine-astral + LUG kernel limits (nix-citizen)
     (configLib.relativeToRoot "hosts/common/optional/comfyui.nix") # ComfyUI image generation on the 3060 Ti, http://localhost:8188
     ./comfyui-web.nix # ComfyUI behind a login: LAN :8189 and https://comfy.giglab.dev (via spacedock)
     (configLib.relativeToRoot "containers/services/tdarr-node.nix") # Tdarr node module
