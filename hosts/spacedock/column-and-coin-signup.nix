@@ -43,6 +43,12 @@ in
 
   services.cc-signup = {
     enable = true;
+    contactTo = [
+      "Maxwell <maxwell@countthecoin.us>"
+      "Lilu <lilu@countthecoin.com>"
+    ];
+    edge.url = "https://countthecoin.us";
+    edge.tokenFile = config.sops.secrets."cc-signup/edge-token".path;
     listen = "127.0.0.1:${toString port}";
   }
   // lib.optionalAttrs mailReady {
@@ -53,7 +59,10 @@ in
     ownerNotify = sender;
   };
 
-  sops.secrets = lib.optionalAttrs mailReady {
+  sops.secrets = {
+    "cc-signup/edge-token".restartUnits = [ "cc-signup.service" ];
+  }
+  // lib.optionalAttrs mailReady {
     "column-and-coin/smtp-password" = {
       restartUnits = [ "cc-signup.service" ];
     };

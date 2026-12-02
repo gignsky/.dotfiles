@@ -28,7 +28,7 @@
 _: {
   gig.tdarrNode = {
     enable = true;
-    autoStart = true;
+    autoStart = false;
     nodes = {
       ganoslal-970 = {
         gpu = "nvidia";
