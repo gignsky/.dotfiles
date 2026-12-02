@@ -95,6 +95,11 @@ in
 
     extraArgs = [
       "--preview-method=auto" # live latent previews while sampling
+      # Drop models out of VRAM at the end of every prompt instead of keeping
+      # them resident for the next one. Without this an idle ComfyUI sat on
+      # ~4 GB of the 3060 Ti (the desktop GPU) for hours after a Flux run.
+      # Weights fall back to system RAM, so the next prompt reloads quickly.
+      "--disable-smart-memory"
     ];
 
     models = [
