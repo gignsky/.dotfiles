@@ -225,6 +225,13 @@ let
           name: r: r // { sshKeyFile = config.sops.secrets."ready-room/crew-${name}-key".path; }
         ) allowedRepos;
       };
+      # The crew find <nixpkgs> at the fleet's own pin (`nix-shell -p`,
+      # `nix-build '<nixpkgs>'`) instead of spending turns hunting for a
+      # channel the confined user has none of (the GitHub App wake of
+      # 3 December 2026 died at its turn cap doing so). ready-room's crew
+      # module has no environment option, so this sets the wake unit itself;
+      # NixOS merges it with the module's HOME, RR_CREW_WORKDIR and git settings.
+      systemd.services."ready-room-crew@".environment.NIX_PATH = "nixpkgs=${inputs.nixpkgs}";
     };
   };
 in
