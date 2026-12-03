@@ -36,6 +36,8 @@ embeddings = false
 max_turns = 60
 # The real spending guard, so a longer run cannot run away.
 # max_budget_usd = 3.0
+# The number of crew members that can be running at once 
+max_concurrent = 3
 
 [[repos]]
 name = "annex"
