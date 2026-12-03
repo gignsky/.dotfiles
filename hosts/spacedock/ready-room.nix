@@ -225,6 +225,11 @@ let
         repos = lib.mapAttrs (
           name: r: r // { sshKeyFile = config.sops.secrets."ready-room/crew-${name}-key".path; }
         ) allowedRepos;
+        githubApp = {
+          appId = 6048085;
+          installationId = 188774411;
+          privateKeyFile = config.sops.secrets."ready-room/github-app-key".path;
+        };
       };
       # The crew find <nixpkgs> at the fleet's own pin (`nix-shell -p`,
       # `nix-build '<nixpkgs>'`) instead of spending turns hunting for a
