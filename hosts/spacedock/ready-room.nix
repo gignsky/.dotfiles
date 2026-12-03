@@ -41,6 +41,21 @@ let
     };
   };
 
+  # Crew-only repositories: the crew may work on them, the Computer does not
+  # index them. Their clones are reached through the GitHub App alone (no
+  # sshKeyFile), and the Computer's copies need a read deploy key
+  # ready-room/<name>-key that these repos do not have, so they stay out of
+  # indexedRepos. To index one later: (a) Lord Gig makes a read-only deploy
+  # key on the repo and puts it in nix-secrets as ready-room/<name>-key, then
+  # the name moves into allowedRepos; or (b) a ready-room roll lets the
+  # Computer's copies be pulled with the App too.
+  crewOnlyRepos = {
+    cashconsults-website = {
+      url = "git@github.com:gignsky/cashconsults-website.git";
+      branchesOnly = true;
+    };
+  };
+
   # The Computer reads her own clone of each allowed repository, under
   # /var/lib/ready-room/clones/<name>, apart from the crew's working clones,
   # pulled with a read-only deploy key of its own: GitHub attaches a deploy
@@ -222,9 +237,13 @@ let
         claudePackage = pkgs.unstable.claude-code;
         # `nix develop` for the repos' own gates; builds only, never a switch.
         extraPath = [ config.nix.package ];
-        repos = lib.mapAttrs (
-          name: r: r // { sshKeyFile = config.sops.secrets."ready-room/crew-${name}-key".path; }
-        ) allowedRepos;
+        # The keyed repos keep their deploy key as the App's fallback; the
+        # crew-only ones are served by the App alone.
+        repos =
+          lib.mapAttrs (
+            name: r: r // { sshKeyFile = config.sops.secrets."ready-room/crew-${name}-key".path; }
+          ) allowedRepos
+          // crewOnlyRepos;
         githubApp = {
           appId = 6048085;
           installationId = 188774411;
