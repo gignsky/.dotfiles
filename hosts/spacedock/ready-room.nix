@@ -211,6 +211,7 @@ let
   crew = {
     config = lib.optionalAttrs crewOn {
       sops.secrets = {
+        "ready-room/github-app-key" = { };
         "ready-room/crew-claude-token" = { };
         "ready-room/crew-ready-room-key" = { };
         "ready-room/crew-dotfiles-key" = { };
