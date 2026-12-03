@@ -31,6 +31,12 @@ nightly_hour = 3
 summaries = "heuristic"
 embeddings = false
 
+[crew]
+# Bounds on one crew session. The built-in default is 20; the GitHub App run died at it.
+max_turns = 60
+# The real spending guard, so a longer run cannot run away.
+# max_budget_usd = 3.0
+
 [[repos]]
 name = "annex"
 # The module clones gignsky/annex here on first start, as the service user.
