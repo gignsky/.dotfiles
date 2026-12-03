@@ -2074,11 +2074,11 @@
         "nixpkgs": "nixpkgs_9"
       },
       "locked": {
-        "lastModified": 1796332398,
-        "narHash": "sha256-1rxMDkshj3HMNs0QMBYDlgqeYwD4M8I+4k80CyHUUEs=",
+        "lastModified": 1796335257,
+        "narHash": "sha256-JEnRhLmfzapAGfqZ1sgQMG9FlOvsq2XdIUg31Ei0mUw=",
         "ref": "master",
-        "rev": "53d0cce96a4b623598c3573bc3a2024d8609ae00",
-        "revCount": 121,
+        "rev": "09475c5603d05549d95d24b58f4817908104f5c7",
+        "revCount": 137,
         "type": "git",
         "url": "ssh://git@github.com/gignsky/ready-room.git"
       },
