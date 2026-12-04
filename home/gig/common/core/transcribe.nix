@@ -156,6 +156,44 @@ let
       });
       torchaudio = self.torchaudio-bin;
       torchvision = self.torchvision-bin;
+      # torch-bin depends on triton-bin; whisperx asks for triton directly,
+      # and two tritons in one closure fail the duplicate check.
+      triton = self.triton-bin;
+      # torchcodec (pyannote's audio decoder): the prebuilt PyPI wheel, like
+      # torch-bin. Built from source against torch-bin, its CMake step chases
+      # one missing CUDA piece after another (torch-bin's config demands a
+      # monolithic toolkit), and its CUDA path is only GPU video decoding.
+      # The wheel ships one set of libs per FFmpeg major (4..8); only the set
+      # matching nixpkgs' ffmpeg is kept and patched, the loader skips the
+      # rest.
+      torchcodec = self.buildPythonPackage {
+        pname = "torchcodec";
+        version = "0.11.1";
+        format = "wheel";
+        src = gpuPkgs.fetchurl {
+          url = "https://files.pythonhosted.org/packages/5d/b2/85ad7a81f387e40983c21bc94da0c333974afb41f38c3a85d25875274187/torchcodec-0.11.1-cp313-cp313-manylinux_2_28_x86_64.whl";
+          sha256 = "5eee69971cec1147a03b8a6b678b5dfbeff0b2c71ed7929e488391f9fbcd630c";
+        };
+        nativeBuildInputs = [ gpuPkgs.autoPatchelfHook ];
+        buildInputs = [
+          gpuPkgs.ffmpeg.lib
+          gpuPkgs.stdenv.cc.cc.lib
+          self.python
+        ];
+        dependencies = [ self.torch ];
+        preInstall = ''
+          addAutoPatchelfSearchPath "${self.torch}/${self.python.sitePackages}/torch"
+        '';
+        postInstall = ''
+          d="$out/${self.python.sitePackages}/torchcodec"
+          for v in 4 5 6 7 8; do
+            [ "$v" = "${lib.versions.major gpuPkgs.ffmpeg.version}" ] && continue
+            rm -f "$d"/libtorchcodec_*"$v".so
+          done
+        '';
+        dontStrip = true;
+        pythonImportsCheck = [ "torchcodec" ];
+      };
       ctranslate2 = super.ctranslate2.override { ctranslate2-cpp = ct2Cuda; };
     };
   };
