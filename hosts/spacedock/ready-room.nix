@@ -53,6 +53,10 @@ let
     living-world = {
       url = "git@github.com:gignsky/living-world.git";
       branchesOnly = true;
+      # Full control of living-world is the crew's (Lord Gig, 4 December
+      # 2026): its trunk and `rolling` are open to the crew's pushes. The
+      # empty list replaces the default (main, master, rolling).
+      protectedBranches = [ ];
     };
   };
 
