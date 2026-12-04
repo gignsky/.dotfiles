@@ -42,13 +42,15 @@ let
   };
 
   # Crew-only repositories: the crew may work on them, the Computer does not
-  # index them. Their clones are reached through the GitHub App alone (no
-  # sshKeyFile), and the Computer's copies need a read deploy key
-  # ready-room/<name>-key that these repos do not have, so they stay out of
-  # indexedRepos. To index one later: (a) Lord Gig makes a read-only deploy
-  # key on the repo and puts it in nix-secrets as ready-room/<name>-key, then
-  # the name moves into allowedRepos; or (b) a ready-room roll lets the
-  # Computer's copies be pulled with the App too.
+  # index them (cashconsults-website, kottonmouth, christina-website). Their
+  # clones are reached through the GitHub App alone (no sshKeyFile), and the
+  # Computer's copies need a read deploy key ready-room/<name>-key that these
+  # repos do not have, so they stay out of indexedRepos. To index one later:
+  # (a) Lord Gig makes a read-only deploy key on the repo and puts it in
+  # nix-secrets as ready-room/<name>-key, then the name moves into
+  # allowedRepos; or (b) a ready-room roll lets the Computer's copies be
+  # pulled with the App too. Not here, by design: column-and-coin as a crew
+  # working repository waits on a code law both captains must mark.
   crewOnlyRepos = {
     cashconsults-website = {
       url = "git@github.com:gignsky/cashconsults-website.git";
