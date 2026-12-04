@@ -54,6 +54,31 @@ let
       url = "git@github.com:gignsky/cashconsults-website.git";
       branchesOnly = true;
     };
+    # In kottonmouth and christina-website a push to `rolling` deploys a beta
+    # site from a workflow (rolling-preview.yml), so the crew's pre-push hook
+    # must refuse it. Trunks, as this repo's flake.nix follows them: `main`
+    # for kottonmouth, `master` for christina-website. Both are named in both
+    # lists, with the default three (setting the list replaces the default).
+    # Their own `.roll-flow.toml` was not visible from here: if either repo
+    # has another long-lived branch, add it here.
+    kottonmouth = {
+      url = "git@github.com:gignsky/kottonmouth.git";
+      branchesOnly = true;
+      protectedBranches = [
+        "main"
+        "master"
+        "rolling"
+      ];
+    };
+    christina-website = {
+      url = "git@github.com:gignsky/christina-website.git";
+      branchesOnly = true;
+      protectedBranches = [
+        "main"
+        "master"
+        "rolling"
+      ];
+    };
   };
 
   # The Computer reads her own clone of each allowed repository, under
