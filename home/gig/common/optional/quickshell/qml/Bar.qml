@@ -96,6 +96,7 @@ PanelWindow {
                 sourceComponent: PowerProfile {}
             }
             Tray {}
+            Power {}
             EndCap {
                 isLeft: false
             }

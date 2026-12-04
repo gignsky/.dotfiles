@@ -76,6 +76,11 @@ in
     workstation = true;
     gpuMatch = "3060";
     diskMount = "/nix";
+    # hibernate = true;  # NOT enabled: no boot.resumeDevice / resume= is
+    # declared for ganoslal, so hibernate would not come back. The power menu
+    # shows Hibernate greyed. Set this together with boot.resumeDevice (the
+    # swap partition in hosts/ganoslal/hardware-configuration.nix, if it is
+    # at least RAM-sized) in hosts/ganoslal/default.nix.
   };
 
   # 4-monitor layout, same physical arrangement as the bspwm-era xrandr
