@@ -15,9 +15,17 @@ let
   allowedRepos = {
     ready-room = {
       url = "git@github.com:gignsky/ready-room.git";
-      # Roll branches only (ready-room's CLAUDE.md): the hook's default
-      # main, master and rolling are this repo's protected three.
+      # Roll branches only (ready-room's CLAUDE.md), but a crewman graduates
+      # his own finished roll to `rolling` (Lord Gig, 3 December 2026), and
+      # `rf graduate` pushes that branch through the same pre-push hook.
+      # So only the main line, master (promotion stays Lord Gig's), is
+      # protected here. The dotfiles below keep `rolling` and `develop`
+      # protected: no crew graduation there without his permission.
       branchesOnly = true;
+      protectedBranches = [
+        "main"
+        "master"
+      ];
       # The Computer and the crew read it at its rolling branch (Lord Gig,
       # 1 December 2026: the rolling branch, so what is in flight is in the
       # record); `rf create` still cuts a roll off master.
@@ -282,7 +290,12 @@ let
         tokenFile = config.sops.secrets."ready-room/crew-claude-token".path;
         claudePackage = pkgs.unstable.claude-code;
         # `nix develop` for the repos' own gates; builds only, never a switch.
-        extraPath = [ config.nix.package ];
+        # `rf` (roll-flow) for `rf verify` and `rf graduate`: the same package
+        # Lord Gig's user gets (home/gig/common/core/roll-flow.nix).
+        extraPath = [
+          config.nix.package
+          pkgs.roll-flow
+        ];
         # The keyed repos keep their deploy key as the App's fallback; the
         # crew-only ones are served by the App alone.
         repos =
