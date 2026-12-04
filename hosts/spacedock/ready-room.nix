@@ -47,6 +47,13 @@ let
         "develop"
       ];
     };
+    # Private. The Computer's clone needs ready-room/living-world-key (read
+    # only) and the crew's ready-room/crew-living-world-key (read-write),
+    # both in nix-secrets before the switch (Lord Gig, 4 December 2026).
+    living-world = {
+      url = "git@github.com:gignsky/living-world.git";
+      branchesOnly = true;
+    };
   };
 
   # Crew-only repositories: the crew may work on them, the Computer does not
@@ -284,6 +291,7 @@ let
         "ready-room/crew-claude-token" = { };
         "ready-room/crew-ready-room-key" = { };
         "ready-room/crew-dotfiles-key" = { };
+        "ready-room/crew-living-world-key" = { };
       };
       services.ready-room.crew = {
         enable = true;
