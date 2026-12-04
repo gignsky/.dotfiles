@@ -67,6 +67,10 @@ in
     # ./cams-countertop.nix
   ];
 
+  # transcribe: use the RTX 3060 Ti (sm_86). Pulls in a CUDA build of
+  # ctranslate2 — see the header of common/core/transcribe.nix.
+  transcribe.gpu.enable = true;
+
   # Status bar (common/optional/quickshell): the full bar on the ultrawide,
   # slim bars (workspaces and clock) on the three 1080p panels, plus the
   # workstation modules -- the 3060 Ti only (the 970 is ignored), free space
