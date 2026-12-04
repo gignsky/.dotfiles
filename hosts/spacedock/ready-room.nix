@@ -217,6 +217,25 @@ let
   mailOption = options.services.ready-room ? mailTokenFile;
   fastmailToken = config.sops.secrets."ready-room/fastmail-token".path;
 
+  # The App's block list (ready-room roll/26-1203-token-block-list, work order
+  # of 3 December 2026). It replaces the allow-list: the helper mints a token
+  # for any repo of the owner bar the names below. Applied only once the pinned
+  # input has the option, as the blocks above wait on their input: an older
+  # module has no `blockedRepos` and refuses an unknown option. That older
+  # module also derives RR_GH_REPOS from `crew.repos` itself, and the new one
+  # derives RR_GH_BLOCKED and sets no RR_GH_REPOS (its helper refuses to run if
+  # that is set), so nothing here sets either variable: the one guard below
+  # is the whole switch, and this file never writes RR_GH_REPOS.
+  blockListReady =
+    options.services.ready-room ? crew
+    && options.services.ready-room.crew ? githubApp
+    && options.services.ready-room.crew.githubApp ? blockedRepos;
+  # Lord Gig has approved `annex` alone. Offered to him and not yet marked:
+  # annex, nix-secrets, open-vpn-certs, spacedock-secrets, Obsidian-Vault,
+  # realmofreason. When he rules, edit this one list (annex stays in it:
+  # setting it replaces the module's default).
+  blockedRepos = [ "annex" ];
+
   # A user of their own with clones apart from ~gig/local_repos, the claude
   # CLI on their path, the token from sops. Reports reach the pad through the
   # core's beam, so the crew need no reach into the annex. On the dotfiles:
@@ -248,7 +267,8 @@ let
           appId = 6048085;
           installationId = 188774411;
           privateKeyFile = config.sops.secrets."ready-room/github-app-key".path;
-        };
+        }
+        // lib.optionalAttrs blockListReady { inherit blockedRepos; };
       };
       # The crew find <nixpkgs> at the fleet's own pin (`nix-shell -p`,
       # `nix-build '<nixpkgs>'`) instead of spending turns hunting for a
