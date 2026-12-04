@@ -36,5 +36,6 @@ Singleton {
     readonly property string chevronLeft: ""
     readonly property string chevronRight: ""
     readonly property string window: ""
+    readonly property string power: ""
     readonly property string readyRoom: ""
 }
