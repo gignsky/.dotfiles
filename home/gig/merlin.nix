@@ -39,6 +39,11 @@
   quickshellBar = {
     mainOutput = "eDP-1";
     laptop = true;
+    # hibernate = true;  # NOT enabled: no boot.resumeDevice / resume= is
+    # declared for merlin, so hibernate would not come back. The power menu
+    # shows Hibernate greyed. Set this together with boot.resumeDevice (the
+    # swap partition in hosts/merlin/hardware-configuration.nix, if it is
+    # at least RAM-sized) in hosts/merlin/default.nix.
   };
 
   home.packages = with pkgs; [

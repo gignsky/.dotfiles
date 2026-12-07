@@ -1256,10 +1256,10 @@
     "nix-secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1796166615,
-        "narHash": "sha256-AGv0yc1VWwinwNGOf4MCX3r+yTZdRG5UgW4SZf2py+4=",
+        "lastModified": 1796426690,
+        "narHash": "sha256-y/NZFV59ydrIYc9TtZ942mBuctL5zkTAYsamriVrDBk=",
         "ref": "main",
-        "rev": "86b681cdd4adf312259c4d5247eee8b5bdcf9c4a",
+        "rev": "8704ed4be45ad4a1c21794c166464f2df2faa07e",
         "shallow": true,
         "type": "git",
         "url": "ssh://git@github.com/gignsky/nix-secrets.git"
@@ -2074,11 +2074,11 @@
         "nixpkgs": "nixpkgs_9"
       },
       "locked": {
-        "lastModified": 1796167226,
-        "narHash": "sha256-Udxzk3ENjq78BQGm/+voRZao0GdA62Zj01firKbTbhw=",
+        "lastModified": 1796678434,
+        "narHash": "sha256-RmoxReaLJh+IWYZCxhx6YXBRDCqsd8UhuBg3KXzNv2g=",
         "ref": "master",
-        "rev": "e9a31e0b1da11eebd8a7ca59c6b9118fec22cc3f",
-        "revCount": 108,
+        "rev": "9e04136db76dbe191134ba8558c6dd3be4359c28",
+        "revCount": 157,
         "type": "git",
         "url": "ssh://git@github.com/gignsky/ready-room.git"
       },
