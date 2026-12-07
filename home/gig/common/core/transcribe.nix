@@ -23,8 +23,11 @@
 #
 # EACH SESSION DIRECTORY HOLDS
 #   <name>.transcript.md   ← the readable one: Clips, Voices, then the talk
-#   <name>.speakers        ← blank name-mapping sheet, ready to fill in
+#   <name>.speakers        ← name-mapping sheet: SPEAKER_00=  (fill in the names)
 #   <name>.srt  <name>.json
+#   <name>.raw.json/.raw.srt   appear after the first -a: the untouched
+#                          SPEAKER_00-style originals, kept so the sheet can
+#                          be edited and applied again
 #
 # FLAGS
 #   -n N        exact number of distinct VOICES, if truly known
@@ -33,6 +36,43 @@
 #   -o NAME     name the session (default: common prefix of the filenames)
 #   -k          keep the combined audio file (default: deleted after)
 #   -v          stream each segment's text as it is transcribed
+#   -a PATH     APPLY NAMES: take the filled-in .speakers sheet of an existing
+#               session (PATH = the session directory, or its .speakers /
+#               .json / .transcript.md) and rewrite the transcript, srt and
+#               json with names instead of SPEAKER_00 — no audio, no models,
+#               takes a second. Edit the sheet and run it again any time;
+#               two labels given the same name merge into one voice.
+#   -d DEVICE   auto (default) | cuda | cpu — see GPU AND CPU below
+#   -m MODEL    override the model, e.g. -m small or -m medium for a faster,
+#               rougher pass on CPU (never switched silently)
+#   -b N        override the batch size
+#   -f          fast: beam size 1 (greedy decoding). Roughly halves the
+#               decoding time on CPU for a small accuracy cost.
+#   -N          no diarization: words only, no speakers, no token needed
+#
+# ── GPU AND CPU: CHOSEN AT RUN TIME ──────────────────────────────────────
+# Two engines are built, and the script picks between them when it runs:
+#   * the stock nixpkgs whisperx — CPU only, always present, cached upstream;
+#   * a CUDA whisperx (CUDA ctranslate2 + the prebuilt CUDA torch wheel),
+#     built only on hosts that set  transcribe.gpu.enable = true;  (ganoslal).
+# On a host with the CUDA engine the script asks nvidia-smi for the best card
+# that can use it (compute capability >= 7.0, >= 4 GB, most memory wins — so
+# the RTX 3060 Ti is chosen and the GTX 970 never is), proves CUDA actually
+# initialises, and runs float16 with a batch sized to the card's memory.
+# Anything short of that — no NVIDIA card, no driver, CUDA refusing to start —
+# prints one plain line saying why and runs on CPU: int8, every core, batch 8.
+# Scoped to this tool: nixpkgs.config.cudaSupport is NOT set and nothing but
+# ctranslate2 (built for one GPU architecture) and the torch family is rebuilt
+# or fetched differently, and only inside this package's closure.
+#
+# ── SPEAKERS: WHAT CAN GO WRONG, AND HOW IT NOW SHOWS ────────────────────
+# Diarization needs a Hugging Face token AND your acceptance of the gated
+# pyannote model's terms (the page of the model named in `diarizeModel`
+# below). Before any audio work, a preflight proves both, and stops with a
+# specific message if either fails. After the run, a transcript with no
+# speaker labels at all is an error, not a quiet success (use -N to ask for
+# one on purpose). The engine's full output is kept in <name>.engine.log
+# when a run fails.
 #
 # ── ON SPEAKER COUNTS, AND WHY TTRPG IS DIFFERENT ────────────────────────
 # Pyannote clusters on VOICE EMBEDDINGS — the acoustic print of a voice, not
@@ -48,27 +88,121 @@
 # over-split. The Voices legend and the .speakers sheet make the merging
 # afterwards quick.
 
-{ pkgs, ... }:
+{
+  pkgs,
+  lib,
+  config,
+  ...
+}:
 
 let
+  cfg = config.transcribe;
+
   # ── Knobs ────────────────────────────────────────────────────────────
   # large-v3-turbo: roughly 4x faster than large-v3 for a modest accuracy
   # loss, mostly on rare proper nouns. For multi-hour sessions with
   # crosstalk and character voices, decisively the better trade — large-v3
   # ran ~2.8x realtime, which is a whole working day for a three-hour game.
+  # (-m overrides it for one run.)
   model = "large-v3-turbo";
   language = "en"; # "" to auto-detect, at the cost of a probe pass
 
-  # nixpkgs' ctranslate2 is built WITHOUT CUDA by default, so "cuda" here
-  # will fail until you either set nixpkgs.config.cudaSupport = true (add
-  # the cuda-maintainers cachix first, or you will rebuild the world) or
-  # override ctranslate2 alone. "cpu" always works; it is merely patient.
-  device = "cpu";
+  # The gated pyannote model. The preflight and whisperx are both given this
+  # name, so they cannot disagree about which page's terms must be accepted.
+  diarizeModel = "pyannote/speaker-diarization-community-1";
 
-  computeType = if device == "cuda" then "float16" else "int8";
-  batchSize = if device == "cuda" then 16 else 4;
+  # Device, compute type and batch size are NOT knobs any more: the script
+  # chooses them when it runs (see GPU AND CPU in the header).
+  langArgs = lib.optionalString (language != "") ''--language "${language}"'';
 
-  langArgs = pkgs.lib.optionalString (language != "") ''--language "${language}"'';
+  # ── The two engines ──────────────────────────────────────────────────
+  # CPU: the stock package, straight from the cache.
+  cpuEnv = pkgs.python3.withPackages (ps: [ ps.whisperx ]);
+
+  # GPU: an instance of nixpkgs of our own, so that allowing unfree (CUDA)
+  # for this one tool does not touch the system's config. cudaSupport is NOT
+  # turned on globally — that would rebuild torch, onnx, opencv and the rest
+  # from source. Instead, inside a python set private to this package:
+  #   * torch / torchaudio / torchvision become the prebuilt upstream CUDA
+  #     wheels (torch-bin & co: a download, not a compile);
+  #   * ctranslate2's C++ library is built with CUDA + cuDNN for ONE GPU
+  #     architecture (cfg.gpu.cudaArch), which is the only real compile.
+  # Everything else that depends on torch (pyannote, transformers, ...) is
+  # rebuilt as plain Python packaging — minutes, no compilers.
+  gpuPkgs = import pkgs.path {
+    inherit (pkgs.stdenv.hostPlatform) system;
+    config.allowUnfree = true;
+  };
+  ct2Cuda =
+    (gpuPkgs.ctranslate2.override {
+      withCUDA = true;
+      withCuDNN = true;
+    }).overrideAttrs
+      (old: {
+        cmakeFlags = (old.cmakeFlags or [ ]) ++ [
+          (lib.cmakeFeature "CUDA_ARCH_LIST" cfg.gpu.cudaArch)
+        ];
+      });
+  gpuPython = gpuPkgs.python3.override {
+    packageOverrides = self: super: {
+      # torch-bin carries none of the passthru attributes that torch's
+      # dependants read (torchcodec wants rocmSupport, etc).
+      torch = self.torch-bin.overrideAttrs (old: {
+        passthru = (old.passthru or { }) // {
+          cudaSupport = true;
+          rocmSupport = false;
+          inherit (gpuPkgs) cudaPackages;
+        };
+      });
+      torchaudio = self.torchaudio-bin;
+      torchvision = self.torchvision-bin;
+      # torch-bin depends on triton-bin; whisperx asks for triton directly,
+      # and two tritons in one closure fail the duplicate check.
+      triton = self.triton-bin;
+      # torchcodec (pyannote's audio decoder): the prebuilt PyPI wheel, like
+      # torch-bin. Built from source against torch-bin, its CMake step chases
+      # one missing CUDA piece after another (torch-bin's config demands a
+      # monolithic toolkit), and its CUDA path is only GPU video decoding.
+      # The wheel ships one set of libs per FFmpeg major (4..8); only the set
+      # matching nixpkgs' ffmpeg is kept and patched, the loader skips the
+      # rest.
+      torchcodec = self.buildPythonPackage {
+        pname = "torchcodec";
+        version = "0.11.1";
+        format = "wheel";
+        src = gpuPkgs.fetchurl {
+          url = "https://files.pythonhosted.org/packages/5d/b2/85ad7a81f387e40983c21bc94da0c333974afb41f38c3a85d25875274187/torchcodec-0.11.1-cp313-cp313-manylinux_2_28_x86_64.whl";
+          sha256 = "5eee69971cec1147a03b8a6b678b5dfbeff0b2c71ed7929e488391f9fbcd630c";
+        };
+        nativeBuildInputs = [ gpuPkgs.autoPatchelfHook ];
+        buildInputs = [
+          gpuPkgs.ffmpeg.lib
+          gpuPkgs.stdenv.cc.cc.lib
+          self.python
+        ];
+        dependencies = [ self.torch ];
+        preInstall = ''
+          addAutoPatchelfSearchPath "${self.torch}/${self.python.sitePackages}/torch"
+        '';
+        postInstall = ''
+          d="$out/${self.python.sitePackages}/torchcodec"
+          for v in 4 5 6 7 8; do
+            [ "$v" = "${lib.versions.major gpuPkgs.ffmpeg.version}" ] && continue
+            rm -f "$d"/libtorchcodec_*"$v".so
+          done
+        '';
+        dontStrip = true;
+        pythonImportsCheck = [ "torchcodec" ];
+      };
+      ctranslate2 = super.ctranslate2.override { ctranslate2-cpp = ct2Cuda; };
+    };
+  };
+  gpuEnv = gpuPython.withPackages (ps: [
+    (ps.whisperx.override {
+      cudaSupport = true;
+      ctranslate2-cpp = ct2Cuda;
+    })
+  ]);
 
   # ── The progress filter ──────────────────────────────────────────────
   # WhisperX emits bare "Progress: 11.11%..." lines (resetting per phase),
@@ -213,12 +347,26 @@ let
     legend_path = pathlib.Path(sys.argv[4])
     clips_path = (pathlib.Path(sys.argv[5])
                   if len(sys.argv) > 5 and sys.argv[5] else None)
+    # Optional 6th argument: a filled-in .speakers sheet to apply. When given
+    # the sheet is read, never rewritten.
+    names_path = (pathlib.Path(sys.argv[6])
+                  if len(sys.argv) > 6 and sys.argv[6] else None)
+
+    names = {}
+    if names_path and names_path.exists():
+        for ln in names_path.read_text().splitlines():
+            if "=" not in ln or ln.lstrip().startswith("#"):
+                continue
+            label, _, name = ln.partition("=")
+            if label.strip() and name.strip():
+                names[label.strip()] = name.strip()
 
     segments = json.loads(src.read_text()).get("segments", [])
 
     turns = []
     for seg in segments:
         who = seg.get("speaker") or "UNKNOWN"
+        who = names.get(who, who)
         text = (seg.get("text") or "").strip()
         if not text:
             continue
@@ -281,7 +429,8 @@ let
                    f"| {sample} |")
     out += ["",
             "> Voices are acoustic, not people — a player in a character voice",
-            "> appears as a separate voice. Merge by find-and-replace.",
+            "> appears as a separate voice. Name or merge them in the",
+            "> .speakers sheet, then run: transcribe -a <this directory>",
             "", "---", ""]
 
     for t in turns:
@@ -289,15 +438,158 @@ let
         out += ["", t["text"], ""]
 
     dst.write_text("\n".join(out))
-    legend_path.write_text("\n".join(f"{who}=" for who, _ in order) + "\n")
+    if names_path is None:
+        sheet = ["# Fill in a name after each =, then apply it with:",
+                 "#     transcribe -a <this session's directory>",
+                 "# Leave a name blank to keep the SPEAKER_nn label. Give two",
+                 "# labels the same name to merge them into one voice.",
+                 "# Safe to edit and apply again as often as you like.", ""]
+        for who, st in order:
+            sample = st["long"][:80].replace("\n", " ")
+            sheet.append(f"# {dur(st['secs'])} · {st['turns']} turns · "
+                         f"\"{sample}\"")
+            sheet.append(f"{who}=")
+            sheet.append("")
+        legend_path.write_text("\n".join(sheet))
     print(f"   {dst.name} — {len(turns)} turns, {len(stats)} voices, "
           f"{dur(total_secs)} of speech")
+  '';
+
+  # ── The diarization preflight ────────────────────────────────────────
+  # Runs BEFORE any audio work. The token and the gated-model terms are the
+  # two things that most often sink diarization, and whisperx only finds out
+  # after transcribing and aligning the whole recording. Here both are proven
+  # in seconds, with a message that says which one is wrong.
+  preflight = pkgs.writeText "transcribe-preflight.py" ''
+    import os, sys
+
+    model = sys.argv[1]
+    token = os.environ.get("HF_TOKEN", "")
+    url = f"https://huggingface.co/{model}"
+
+
+    def die(why, fix):
+        sys.stderr.write(f"\n!! Speaker separation cannot run: {why}\n"
+                         f"   {fix}\n"
+                         "   (Nothing was transcribed. -N skips speakers on "
+                         "purpose.)\n")
+        sys.exit(2)
+
+
+    try:
+        from huggingface_hub import hf_hub_download, whoami
+        from huggingface_hub.errors import (GatedRepoError, HfHubHTTPError,
+                                            RepositoryNotFoundError)
+    except Exception as e:  # noqa: BLE001
+        die(f"huggingface_hub would not import ({e})", "Broken install.")
+
+    try:
+        who = whoami(token=token)["name"]
+    except HfHubHTTPError as e:
+        code = getattr(e.response, "status_code", None)
+        if code in (401, 403):
+            die("Hugging Face rejected the token (401).",
+                "It is wrong, revoked or expired. Make a new Read token at "
+                "huggingface.co/settings/tokens and put it in "
+                "~/.config/whisperx/token (a sops secret on this setup).")
+        who = None
+    except Exception:  # noqa: BLE001 - offline: the cache may still serve
+        who = None
+
+    acct = f" (user {who})" if who else ""
+    try:
+        hf_hub_download(model, "config.yaml", token=token)
+    except (GatedRepoError, RepositoryNotFoundError):
+        die(f"the token is valid{acct} but has no "
+            f"access to {model}.",
+            f"Log in as that user and accept the terms at {url} "
+            "(the 'Agree and access repository' button), then run again.")
+    except HfHubHTTPError as e:
+        code = getattr(e.response, "status_code", None)
+        if code in (401, 403):
+            die(f"access to {model} refused ({code}).",
+                f"Accept the terms at {url} with the account the token "
+                "belongs to.")
+        die(f"Hugging Face answered {code} for {model}.", "Try again later.")
+    except Exception as e:  # noqa: BLE001
+        die(f"could not reach Hugging Face for {model} and it is not "
+            f"cached ({type(e).__name__}).",
+            "Check the network once; after one good run it works offline.")
+
+    sys.stderr.write(f"   speaker model ok ({model}"
+                     f"{acct})\n")
+  '';
+
+  # ── The label check ──────────────────────────────────────────────────
+  # After the engine: diarization must actually have labelled the words.
+  labelCheck = pkgs.writeText "transcribe-label-check.py" ''
+    import json, sys
+
+    segs = json.load(open(sys.argv[1])).get("segments", [])
+    want = int(sys.argv[2] or 0)
+    labels = {s["speaker"] for s in segs if s.get("speaker")}
+    unlabelled = sum(1 for s in segs if not s.get("speaker"))
+
+    if segs and not labels:
+        sys.stderr.write(
+            "\n!! The engine finished but NO segment carries a speaker "
+            "label.\n   Diarization did not run or found no voices. Not "
+            "writing an unlabelled transcript as if it were good.\n")
+        sys.exit(3)
+    if unlabelled:
+        sys.stderr.write(f"   note: {unlabelled} of {len(segs)} segments "
+                         "have no speaker (shown as UNKNOWN)\n")
+    if len(labels) == 1 and want != 1:
+        sys.stderr.write(
+            "   !! only ONE voice was found. For several people try "
+            "-n 2-6 (a range) on the next run.\n")
+    sys.stderr.write(f"   {len(labels)} voices labelled\n")
+  '';
+
+  # ── The name applier ─────────────────────────────────────────────────
+  # Rewrites json and srt from the untouched originals through the sheet.
+  applyNames = pkgs.writeText "transcribe-apply-names.py" ''
+    import json, pathlib, re, sys
+
+    raw_json, raw_srt, sheet, out_json, out_srt = map(pathlib.Path,
+                                                      sys.argv[1:6])
+    names = {}
+    for ln in sheet.read_text().splitlines():
+        if "=" not in ln or ln.lstrip().startswith("#"):
+            continue
+        label, _, name = ln.partition("=")
+        if label.strip() and name.strip():
+            names[label.strip()] = name.strip()
+
+    data = json.loads(raw_json.read_text())
+    seen = {s.get("speaker") for s in data.get("segments", [])}
+    for seg in data.get("segments", []):
+        if seg.get("speaker") in names:
+            seg["speaker"] = names[seg["speaker"]]
+        for w in seg.get("words", []):
+            if w.get("speaker") in names:
+                w["speaker"] = names[w["speaker"]]
+    out_json.write_text(json.dumps(data, ensure_ascii=False, indent=2))
+
+    if raw_srt.exists():
+        text = raw_srt.read_text()
+        pat = re.compile(r"\[(" + "|".join(map(re.escape, names)) + r")\]") \
+            if names else None
+        out_srt.write_text(pat.sub(lambda m: f"[{names[m.group(1)]}]", text)
+                           if pat else text)
+
+    unknown = sorted(k for k in names if k not in seen)
+    if unknown:
+        sys.stderr.write("   !! in the sheet but not in this session: "
+                         + ", ".join(unknown) + "\n")
+    open_ = sorted(k for k in seen if k and k not in names)
+    print(f"   {len([k for k in names if k in seen])} names applied"
+          + (f"; still unnamed: {', '.join(open_)}" if open_ else ""))
   '';
 
   transcribe = pkgs.writeShellApplication {
     name = "transcribe";
     runtimeInputs = [
-      pkgs.whisperx
       pkgs.ffmpeg
       pkgs.python3
       pkgs.coreutils
@@ -305,7 +597,9 @@ let
     text = ''
       usage() {
         cat >&2 <<'USAGE'
-      usage: transcribe [-c] [-n N|MIN-MAX] [-o NAME] [-k] [-v] <audio>...
+      usage: transcribe [-c] [-n N|MIN-MAX] [-o NAME] [-k] [-v] [-d DEV] [-m MODEL]
+                        [-b N] [-f] [-N] <audio>...
+             transcribe -a <session-dir | .speakers | .json | .transcript.md>
 
         -n N        exact number of distinct VOICES, if truly known
         -n MIN-MAX  a range, e.g. -n 5-14 — right when people put on
@@ -317,6 +611,14 @@ let
         -o NAME     name the session (default: common filename prefix)
         -k          keep the combined audio (default: deleted after)
         -v          stream each segment's text as it is transcribed
+        -a PATH     APPLY the filled-in .speakers sheet of a finished session:
+                    names replace SPEAKER_00 in the transcript, srt and json.
+                    No audio, no models. Re-run after editing the sheet.
+        -d DEVICE   auto (default) | cuda | cpu
+        -m MODEL    use another model for this run (e.g. small, medium)
+        -b N        batch size (default: chosen for the device)
+        -f          fast: greedy decoding (beam 1), a little less accurate
+        -N          no speaker separation (no token needed)
 
       Each transcription lands in its own directory named for the session.
       USAGE
@@ -360,8 +662,20 @@ let
       keep=0
       verbose=0
       outname=""
-      while getopts ":n:o:ckvh" opt; do
+      apply_target=""
+      want_device="auto"
+      model_name="${model}"
+      batch_override=""
+      fast=0
+      diarize=1
+      while getopts ":n:o:a:d:m:b:ckvfNh" opt; do
         case "$opt" in
+          a) apply_target="$OPTARG" ;;
+          d) want_device="$OPTARG" ;;
+          m) model_name="$OPTARG" ;;
+          b) batch_override="$OPTARG" ;;
+          f) fast=1 ;;
+          N) diarize=0 ;;
           n) n_speakers="$OPTARG" ;;
           o) outname="$OPTARG" ;;
           c) combine=1 ;;
@@ -371,6 +685,54 @@ let
         esac
       done
       shift $((OPTIND - 1))
+
+      # ── APPLY NAMES: a finished session, no audio, no models ───────────
+      apply_names() {
+        local target="$1" dir name sheet
+        if [ -d "$target" ]; then
+          dir="$(cd "$target" && pwd)"
+          name="$(basename "$dir")"
+        elif [ -f "$target" ]; then
+          dir="$(cd "$(dirname "$target")" && pwd)"
+          name="$(basename "$target")"
+          name="''${name%.transcript.md}"; name="''${name%.speakers}"
+          name="''${name%.raw.json}"; name="''${name%.raw.srt}"
+          name="''${name%.json}"; name="''${name%.srt}"
+        else
+          echo "!! no such session: $target" >&2
+          exit 1
+        fi
+        sheet="$dir/$name.speakers"
+        if [ ! -f "$sheet" ]; then
+          echo "!! no sheet $sheet — is $dir a transcribe session?" >&2
+          exit 1
+        fi
+        # First application: keep the SPEAKER_nn originals, once, forever.
+        if [ ! -f "$dir/$name.raw.json" ]; then
+          if [ ! -f "$dir/$name.json" ]; then
+            echo "!! no $name.json in $dir" >&2
+            exit 1
+          fi
+          cp "$dir/$name.json" "$dir/$name.raw.json"
+          if [ -f "$dir/$name.srt" ]; then
+            cp "$dir/$name.srt" "$dir/$name.raw.srt"
+          fi
+        fi
+        if ! grep -qE '^[^#=]+=[[:space:]]*[^[:space:]]' "$sheet"; then
+          echo "!! $sheet has no names filled in yet (lines like SPEAKER_00=Alice)" >&2
+          exit 1
+        fi
+        echo ":: applying names to $name"
+        python3 ${applyNames} "$dir/$name.raw.json" "$dir/$name.raw.srt" \
+          "$sheet" "$dir/$name.json" "$dir/$name.srt"
+        python3 ${formatter} "$dir/$name.raw.json" "$dir/$name.transcript.md" \
+          "$name" "$sheet" "$( [ -f "$dir/$name.clips.tsv" ] && echo "$dir/$name.clips.tsv" )" "$sheet"
+      }
+      if [ -n "$apply_target" ]; then
+        apply_names "$apply_target"
+        exit 0
+      fi
+
       [ $# -gt 0 ] || usage
 
       speaker_args=()
@@ -393,22 +755,30 @@ let
       esac
 
       # ── The token: read at runtime, never written into the Nix store ──
-      token_file="''${XDG_CONFIG_HOME:-$HOME/.config}/whisperx/token"
-      if [ -n "''${HF_TOKEN:-}" ]; then
-        token="$HF_TOKEN"
-      elif [ -r "$token_file" ]; then
-        token="$(tr -d '[:space:]' < "$token_file")"
-      else
-        cat >&2 <<USAGE
-      !! No Hugging Face token found.
+      no_token() {
+        cat >&2 <<NOTOKEN
+      !! No Hugging Face token found, and speaker separation needs one.
 
          The pyannote diarization models are gated. One-time setup:
            1. Make a free account at huggingface.co
-           2. Accept the terms on the pyannote speaker-diarization model page
+           2. Accept the terms on the page of ${diarizeModel}
            3. Settings -> Access Tokens -> New token -> Read
            4. printf '%s' 'hf_xxxx' > $token_file && chmod 600 $token_file
-      USAGE
+         (On this setup that file is a sops secret; on a host without it,
+         place it by hand as above.)  -N transcribes without speakers.
+      NOTOKEN
         exit 1
+      }
+
+      token=""
+      token_file="''${XDG_CONFIG_HOME:-$HOME/.config}/whisperx/token"
+      if [ "$diarize" -eq 1 ]; then
+        if [ -n "''${HF_TOKEN:-}" ]; then
+          token="$HF_TOKEN"
+        elif [ -r "$token_file" ] && [ -s "$token_file" ]; then
+          token="$(tr -d '[:space:]' < "$token_file")"
+        fi
+        [ -n "$token" ] || no_token
       fi
 
       lang_args=( ${langArgs} )
@@ -422,11 +792,102 @@ let
       # than sitting in a 4KB buffer for the length of the whole run.
       export PYTHONUNBUFFERED=1
 
+      # ── Choose the engine: GPU if one can really be used, else CPU ─────
+      cpu_env="${cpuEnv}"
+      gpu_env="${lib.optionalString cfg.gpu.enable "${gpuEnv}"}"
+
+      engine="$cpu_env"
+      device=cpu
+      compute=int8
+      batch=8
+      threads="$(nproc)"
+      gpu_why=""
+
+      # Best usable NVIDIA card: compute capability >= 7.0, >= 4 GB, most
+      # memory wins. Sets gpu_index gpu_name gpu_mem; else gpu_why.
+      find_gpu() {
+        local smi="" idx name mem cap best=0
+        if command -v nvidia-smi >/dev/null 2>&1; then
+          smi="$(command -v nvidia-smi)"
+        elif [ -x /run/current-system/sw/bin/nvidia-smi ]; then
+          smi=/run/current-system/sw/bin/nvidia-smi
+        else
+          gpu_why="no nvidia-smi: no NVIDIA driver on this host"
+          return 1
+        fi
+        local listing
+        if ! listing="$("$smi" --query-gpu=index,name,memory.total,compute_cap \
+          --format=csv,noheader,nounits 2>&1)"; then
+          gpu_why="nvidia-smi failed: $(printf '%s' "$listing" | head -n1)"
+          return 1
+        fi
+        while IFS=, read -r idx name mem cap; do
+          idx="$(printf '%s' "$idx" | tr -d '[:space:]')"
+          mem="$(printf '%s' "$mem" | tr -d '[:space:]')"
+          cap="$(printf '%s' "$cap" | tr -d '[:space:]')"
+          name="$(printf '%s' "$name" | sed -E 's/^[[:space:]]+|[[:space:]]+$//g')"
+          case "$mem$cap" in *[!0-9.]* | "") continue ;; esac
+          if [ "''${cap%%.*}" -ge 7 ] && [ "$mem" -ge 4000 ] && [ "$mem" -gt "$best" ]; then
+            best="$mem"; gpu_index="$idx"; gpu_name="$name"; gpu_mem="$mem"
+          fi
+        done <<< "$listing"
+        if [ "$best" -eq 0 ]; then
+          gpu_why="no NVIDIA card with compute capability >= 7.0 and >= 4 GB"
+          return 1
+        fi
+      }
+
+      if [ "$want_device" != cpu ]; then
+        if [ -z "$gpu_env" ]; then
+          gpu_why="this host's transcribe was built without the CUDA engine (transcribe.gpu.enable)"
+        elif find_gpu; then
+          probe="$(CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES="$gpu_index" \
+            LD_LIBRARY_PATH="/run/opengl-driver/lib''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" \
+            "$gpu_env/bin/python" -c '
+      import sys, torch, ctranslate2
+      ok = torch.cuda.is_available() and ctranslate2.get_cuda_device_count() > 0
+      sys.exit(0 if ok else 1)
+      ' 2>&1)" && probe_ok=1 || probe_ok=0
+          if [ "$probe_ok" -eq 1 ]; then
+            engine="$gpu_env"
+            device=cuda
+            compute=float16
+            if [ "$gpu_mem" -ge 12000 ]; then batch=24
+            elif [ "$gpu_mem" -ge 7000 ]; then batch=16
+            else batch=8; fi
+            export CUDA_DEVICE_ORDER=PCI_BUS_ID
+            export CUDA_VISIBLE_DEVICES="$gpu_index"
+            export LD_LIBRARY_PATH="/run/opengl-driver/lib''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+          else
+            gpu_why="CUDA would not start on $gpu_name: $(printf '%s' "$probe" | tail -n1)"
+          fi
+        fi
+        if [ "$device" = cpu ] && [ "$want_device" = cuda ]; then
+          echo "!! -d cuda asked for, but: $gpu_why" >&2
+          exit 1
+        fi
+      fi
+      [ -z "$batch_override" ] || batch="$batch_override"
+
+      if [ "$device" = cuda ]; then
+        echo ":: engine: GPU — $gpu_name, $((gpu_mem / 1024)) GB, float16, batch $batch"
+      else
+        echo ":: engine: CPU — $threads threads, int8, batch $batch''${gpu_why:+  (GPU not used: $gpu_why)}"
+      fi
+      echo "   model: $model_name$([ "$fast" -eq 1 ] && echo ', fast (beam 1)')$([ "$diarize" -eq 0 ] && echo ', no speakers')"
+
+      # Prove the speaker model is reachable BEFORE spending hours on audio.
+      if [ "$diarize" -eq 1 ]; then
+        HF_TOKEN="$token" "$engine/bin/python" -I ${preflight} ${diarizeModel} \
+          || exit 1
+      fi
+
       # ── One transcription: audio in, a populated session directory out ──
       # $1 audio  $2 session dir  $3 session name  $4 clips manifest or ""
       run_one() {
         local audio="$1" outdir="$2" name="$3" clips="''${4:-}"
         local abase work duration ext
+        local wx
 
         abase="$(basename "''${audio%.*}")"
         mkdir -p "$outdir"
@@ -435,19 +896,58 @@ let
         duration="$(ffprobe -v error -show_entries format=duration \
           -of default=nw=1:nk=1 "$audio" 2>/dev/null || true)"
 
-        whisperx "$audio" \
-          --model ${model} \
-          "''${lang_args[@]}" \
-          --device ${device} \
-          --compute_type ${computeType} \
-          --batch_size ${toString batchSize} \
-          --diarize \
-          --hf_token "$token" \
-          "''${speaker_args[@]}" \
-          --print_progress True \
-          --output_format all \
-          --output_dir "$work" 2>&1 \
-          | python3 ${progress} "$duration" "$verbose"
+        wx=("$engine/bin/whisperx" "$audio"
+          --model "$model_name"
+          "''${lang_args[@]}"
+          --device "$device"
+          --compute_type "$compute"
+          --batch_size "$batch"
+          --threads "$threads"
+          --print_progress True
+          --output_format all
+          --output_dir "$work")
+        if [ "$fast" -eq 1 ]; then
+          wx+=(--beam_size 1)
+        fi
+        if [ "$diarize" -eq 1 ]; then
+          wx+=(--diarize --diarize_model ${diarizeModel} --hf_token "$token"
+            "''${speaker_args[@]}")
+        fi
+
+        if ! "''${wx[@]}" 2>&1 \
+          | tee "$work/engine.log" \
+          | python3 ${progress} "$duration" "$verbose"; then
+          cp "$work/engine.log" "$outdir/$name.engine.log"
+          echo "" >&2
+          echo "!! The engine stopped with an error. Its last words:" >&2
+          tail -n 15 "$work/engine.log" | sed 's/^/   | /' >&2
+          if grep -qiE 'GatedRepoError|401|403|gated' "$work/engine.log"; then
+            echo "   -> looks like the Hugging Face token or the model terms (see above)." >&2
+          fi
+          if grep -qiE 'out of memory|CUDA.*memory' "$work/engine.log"; then
+            echo "   -> GPU memory: try a smaller batch (-b 4) or -d cpu." >&2
+          fi
+          echo "   full log: $outdir/$name.engine.log" >&2
+          rm -rf "$work"
+          exit 1
+        fi
+
+        if [ "$diarize" -eq 1 ]; then
+          if ! python3 ${labelCheck} "$work/$abase.json" "''${n_speakers%%-*}"; then
+            cp "$work/engine.log" "$outdir/$name.engine.log"
+            echo "   full log: $outdir/$name.engine.log" >&2
+            rm -rf "$work"
+            exit 1
+          fi
+        fi
+
+        # A new run makes new labels: an old filled-in sheet no longer fits.
+        if [ -f "$outdir/$name.speakers" ] \
+          && grep -qE '^[^#=]+=[[:space:]]*[^[:space:]]' "$outdir/$name.speakers"; then
+          mv "$outdir/$name.speakers" "$outdir/$name.speakers.prev"
+          echo "   (an earlier filled-in sheet is kept as $name.speakers.prev)"
+        fi
+        rm -f "$outdir/$name.raw.json" "$outdir/$name.raw.srt"
 
         python3 ${formatter} \
           "$work/$abase.json" \
@@ -462,6 +962,9 @@ let
           fi
         done
 
+        if [ "$diarize" -eq 1 ]; then
+          echo "   next: fill in $name.speakers, then:  transcribe -a '$outdir'"
+        fi
         rm -rf "$work"
       }
 
@@ -552,14 +1055,34 @@ let
   };
 in
 {
-  # home-manager:
-  home.packages = [ transcribe ];
+  options.transcribe.gpu = {
+    enable = lib.mkEnableOption ''
+      the CUDA engine for transcribe on this host. Costs one compile of
+      ctranslate2 (see the header) and ~0.6 GB of downloads; without it
+      transcribe is CPU-only, which is right for hosts with no NVIDIA card
+    '';
+    cudaArch = lib.mkOption {
+      type = lib.types.str;
+      default = "8.6";
+      example = "7.5";
+      description = ''
+        CUDA architecture ctranslate2 is compiled for. 8.6 is the RTX 3060 Ti
+        (Ampere). One architecture keeps the compile short; a card of another
+        generation needs its own number here.
+      '';
+    };
+  };
 
-  # NixOS instead? swap the line above for:
-  #   environment.systemPackages = [ transcribe ];
+  config = {
+    # home-manager:
+    home.packages = [ transcribe ];
 
-  # SOPS secret configuration using nested path
-  sops.secrets."HF_Token" = {
-    path = "/home/gig/.config/whisperx/token";
+    # NixOS instead? swap the line above for:
+    #   environment.systemPackages = [ transcribe ];
+
+    # SOPS secret configuration using nested path
+    sops.secrets."HF_Token" = {
+      path = "/home/gig/.config/whisperx/token";
+    };
   };
 }
