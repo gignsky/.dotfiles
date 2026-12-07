@@ -15,9 +15,17 @@ let
   allowedRepos = {
     ready-room = {
       url = "git@github.com:gignsky/ready-room.git";
-      # Roll branches only (ready-room's CLAUDE.md): the hook's default
-      # main, master and rolling are this repo's protected three.
+      # Roll branches only (ready-room's CLAUDE.md), but a crewman graduates
+      # his own finished roll to `rolling` (Lord Gig, 3 December 2026), and
+      # `rf graduate` pushes that branch through the same pre-push hook.
+      # So only the main line, master (promotion stays Lord Gig's), is
+      # protected here. The dotfiles below keep `rolling` and `develop`
+      # protected: no crew graduation there without his permission.
       branchesOnly = true;
+      protectedBranches = [
+        "main"
+        "master"
+      ];
       # The Computer and the crew read it at its rolling branch (Lord Gig,
       # 1 December 2026: the rolling branch, so what is in flight is in the
       # record); `rf create` still cuts a roll off master.
@@ -37,6 +45,59 @@ let
         "master"
         "rolling"
         "develop"
+      ];
+    };
+    # Private. The Computer's clone needs ready-room/living-world-key (read
+    # only) and the crew's ready-room/crew-living-world-key (read-write),
+    # both in nix-secrets before the switch (Lord Gig, 4 December 2026).
+    living-world = {
+      url = "git@github.com:gignsky/living-world.git";
+      branchesOnly = true;
+      # Full control of living-world is the crew's (Lord Gig, 4 December
+      # 2026): its trunk and `rolling` are open to the crew's pushes. The
+      # empty list replaces the default (main, master, rolling).
+      protectedBranches = [ ];
+    };
+  };
+
+  # Crew-only repositories: the crew may work on them, the Computer does not
+  # index them (cashconsults-website, kottonmouth, christina-website). Their
+  # clones are reached through the GitHub App alone (no sshKeyFile), and the
+  # Computer's copies need a read deploy key ready-room/<name>-key that these
+  # repos do not have, so they stay out of indexedRepos. To index one later:
+  # (a) Lord Gig makes a read-only deploy key on the repo and puts it in
+  # nix-secrets as ready-room/<name>-key, then the name moves into
+  # allowedRepos; or (b) a ready-room roll lets the Computer's copies be
+  # pulled with the App too. Not here, by design: column-and-coin as a crew
+  # working repository waits on a code law both captains must mark.
+  crewOnlyRepos = {
+    cashconsults-website = {
+      url = "git@github.com:gignsky/cashconsults-website.git";
+      branchesOnly = true;
+    };
+    # In kottonmouth and christina-website a push to `rolling` deploys a beta
+    # site from a workflow (rolling-preview.yml), so the crew's pre-push hook
+    # must refuse it. Trunks, as this repo's flake.nix follows them: `main`
+    # for kottonmouth, `master` for christina-website. Both are named in both
+    # lists, with the default three (setting the list replaces the default).
+    # Their own `.roll-flow.toml` was not visible from here: if either repo
+    # has another long-lived branch, add it here.
+    kottonmouth = {
+      url = "git@github.com:gignsky/kottonmouth.git";
+      branchesOnly = true;
+      protectedBranches = [
+        "main"
+        "master"
+        "rolling"
+      ];
+    };
+    christina-website = {
+      url = "git@github.com:gignsky/christina-website.git";
+      branchesOnly = true;
+      protectedBranches = [
+        "main"
+        "master"
+        "rolling"
       ];
     };
   };
@@ -202,6 +263,25 @@ let
   mailOption = options.services.ready-room ? mailTokenFile;
   fastmailToken = config.sops.secrets."ready-room/fastmail-token".path;
 
+  # The App's block list (ready-room roll/26-1203-token-block-list, work order
+  # of 3 December 2026). It replaces the allow-list: the helper mints a token
+  # for any repo of the owner bar the names below. Applied only once the pinned
+  # input has the option, as the blocks above wait on their input: an older
+  # module has no `blockedRepos` and refuses an unknown option. That older
+  # module also derives RR_GH_REPOS from `crew.repos` itself, and the new one
+  # derives RR_GH_BLOCKED and sets no RR_GH_REPOS (its helper refuses to run if
+  # that is set), so nothing here sets either variable: the one guard below
+  # is the whole switch, and this file never writes RR_GH_REPOS.
+  blockListReady =
+    options.services.ready-room ? crew
+    && options.services.ready-room.crew ? githubApp
+    && options.services.ready-room.crew.githubApp ? blockedRepos;
+  # Lord Gig has approved `annex` alone. Offered to him and not yet marked:
+  # annex, nix-secrets, open-vpn-certs, spacedock-secrets, Obsidian-Vault,
+  # realmofreason. When he rules, edit this one list (annex stays in it:
+  # setting it replaces the module's default).
+  blockedRepos = [ "annex" ];
+
   # A user of their own with clones apart from ~gig/local_repos, the claude
   # CLI on their path, the token from sops. Reports reach the pad through the
   # core's beam, so the crew need no reach into the annex. On the dotfiles:
@@ -211,20 +291,44 @@ let
   crew = {
     config = lib.optionalAttrs crewOn {
       sops.secrets = {
+        "ready-room/github-app-key" = { };
         "ready-room/crew-claude-token" = { };
         "ready-room/crew-ready-room-key" = { };
         "ready-room/crew-dotfiles-key" = { };
+        "ready-room/crew-living-world-key" = { };
       };
       services.ready-room.crew = {
         enable = true;
         tokenFile = config.sops.secrets."ready-room/crew-claude-token".path;
         claudePackage = pkgs.unstable.claude-code;
         # `nix develop` for the repos' own gates; builds only, never a switch.
-        extraPath = [ config.nix.package ];
-        repos = lib.mapAttrs (
-          name: r: r // { sshKeyFile = config.sops.secrets."ready-room/crew-${name}-key".path; }
-        ) allowedRepos;
+        # `rf` (roll-flow) for `rf verify` and `rf graduate`: the same package
+        # Lord Gig's user gets (home/gig/common/core/roll-flow.nix).
+        extraPath = [
+          config.nix.package
+          pkgs.roll-flow
+        ];
+        # The keyed repos keep their deploy key as the App's fallback; the
+        # crew-only ones are served by the App alone.
+        repos =
+          lib.mapAttrs (
+            name: r: r // { sshKeyFile = config.sops.secrets."ready-room/crew-${name}-key".path; }
+          ) allowedRepos
+          // crewOnlyRepos;
+        githubApp = {
+          appId = 6048085;
+          installationId = 188774411;
+          privateKeyFile = config.sops.secrets."ready-room/github-app-key".path;
+        }
+        // lib.optionalAttrs blockListReady { inherit blockedRepos; };
       };
+      # The crew find <nixpkgs> at the fleet's own pin (`nix-shell -p`,
+      # `nix-build '<nixpkgs>'`) instead of spending turns hunting for a
+      # channel the confined user has none of (the GitHub App wake of
+      # 3 December 2026 died at its turn cap doing so). ready-room's crew
+      # module has no environment option, so this sets the wake unit itself;
+      # NixOS merges it with the module's HOME, RR_CREW_WORKDIR and git settings.
+      systemd.services."ready-room-crew@".environment.NIX_PATH = "nixpkgs=${inputs.nixpkgs}";
     };
   };
 in
