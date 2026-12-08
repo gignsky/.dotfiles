@@ -7,7 +7,7 @@ _: {
   imports = [
     ./pihole.nix # Pi-hole DNS slave, synced from memory-alpha — needs the `pihole/*` sops keys, see file header
     ./tdarr-node.nix # Tdarr node module — settings in hosts/spacedock/default.nix (gig.tdarrNode)
-    ./floatplane-wan-show.nix # Floatplane downloader (WAN Show + Techquickie) → Sonarr, see file header
+    # ./floatplane-wan-show.nix # Floatplane downloader (WAN Show + Techquickie) → Sonarr, see file header
     ./avec-moi-app.nix
     ./giglab-dev.nix # giglab.dev via gigpkgs fromInputs + Host-routed nginx on :1776 behind TrueNAS NPM, see file header
     ./scribbydascribe.nix # Discord voice transcriber — needs the `scribbydascribe-env` sops key first
