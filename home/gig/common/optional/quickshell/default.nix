@@ -83,6 +83,14 @@ in
       '';
     };
 
+    hibernate = lib.mkEnableOption ''
+      the Hibernate row of the power menu. Only for a host that has swap big
+      enough for its RAM AND a resume device (boot.resumeDevice or a resume=
+      kernel parameter); without both, hibernate fails or loses the session.
+      Left off, the menu still lists Hibernate, greyed, and says it is not
+      available on this host
+    '';
+
     battery = lib.mkOption {
       type = lib.types.str;
       default = "BAT1";
@@ -123,7 +131,9 @@ in
           readonly property string diskMount: "${cfg.diskMount}"
           readonly property string battery: "${cfg.battery}"
           readonly property string adapter: "${cfg.adapter}"
+          readonly property bool hibernate: ${lib.boolToString cfg.hibernate}
 
+          readonly property string systemctl: "${pkgs.systemd}/bin/systemctl"
           readonly property string sh: "${pkgs.bash}/bin/sh"
           readonly property string niri: "${pkgs.niri}/bin/niri"
           readonly property string makoctl: "${pkgs.mako}/bin/makoctl"
