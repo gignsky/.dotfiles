@@ -15,17 +15,24 @@ let
   allowedRepos = {
     ready-room = {
       url = "git@github.com:gignsky/ready-room.git";
-      # Roll branches only (ready-room's CLAUDE.md), but a crewman graduates
-      # his own finished roll to `rolling` (Lord Gig, 3 December 2026), and
-      # `rf graduate` pushes that branch through the same pre-push hook.
-      # So only the main line, master (promotion stays Lord Gig's), is
-      # protected here. The dotfiles below keep `rolling` and `develop`
-      # protected: no crew graduation there without his permission.
+      # Roll branches only (ready-room's CLAUDE.md), but a crewman whose
+      # charter grants `graduate` may push `rolling` by `rf graduate` (Lord
+      # Gig, 3 December 2026; the hook of 10 December 2026): the pre-push
+      # hook lets that one push through, as a fast-forward, for a crewman
+      # holding the power and refuses it to every other. `main` and `master`
+      # stay refused to every crewman (promotion stays Lord Gig's). The
+      # dotfiles below keep `rolling` and `develop` protected: no crew
+      # graduation there without his permission.
+      # Needs ready-room's roll/44-1210-crew-graduation-grant (the
+      # `graduateBranches` option) in the `ready-room` input; an input without
+      # it refuses this option at evaluation, so bump the input first.
       branchesOnly = true;
       protectedBranches = [
         "main"
         "master"
+        "rolling"
       ];
+      graduateBranches = [ "rolling" ];
       # The Computer and the crew read it at its rolling branch (Lord Gig,
       # 1 December 2026: the rolling branch, so what is in flight is in the
       # record); `rf create` still cuts a roll off master.
@@ -276,11 +283,14 @@ let
     options.services.ready-room ? crew
     && options.services.ready-room.crew ? githubApp
     && options.services.ready-room.crew.githubApp ? blockedRepos;
-  # Lord Gig has approved `annex` alone. Offered to him and not yet marked:
-  # annex, nix-secrets, open-vpn-certs, spacedock-secrets, Obsidian-Vault,
-  # realmofreason. When he rules, edit this one list (annex stays in it:
-  # setting it replaces the module's default).
-  blockedRepos = [ "annex" ];
+  # The annex is off the list (Lord Gig, 11 December 2026, by voice): the crew
+  # clone it, sparse and without library/sealed, to place files at his order
+  # (ready-room roll/46-1211-annex-crew-clone; its hook allows main, fast-forward
+  # only, nothing sealed or sops). Offered to him and not yet marked:
+  # nix-secrets, open-vpn-certs, spacedock-secrets, Obsidian-Vault,
+  # realmofreason. When he rules, edit this one list (an empty list is
+  # valid: setting it replaces the module's default of annex alone).
+  blockedRepos = [ ];
 
   # A user of their own with clones apart from ~gig/local_repos, the claude
   # CLI on their path, the token from sops. Reports reach the pad through the
@@ -331,11 +341,30 @@ let
       systemd.services."ready-room-crew@".environment.NIX_PATH = "nixpkgs=${inputs.nixpkgs}";
     };
   };
+
+  # The core's own GitHub App (ready-room roll/37-1208-crew-clone-at-wake): a
+  # repository a charter brings in (cashdesk, cashconsults-website) is cloned
+  # by the core over https, and git asks the App helper for the password.
+  # Same App and same key file as the crew's: systemd reads it (LoadCredential)
+  # into the core's unit, so no sops file changes. Applied only once the
+  # pinned input has the option; an older module refuses an unknown one.
+  coreAppReady = options.services.ready-room ? githubApp;
+  coreApp = {
+    config = lib.optionalAttrs (crewOn && coreAppReady) {
+      services.ready-room.githubApp = {
+        appId = 6048085;
+        installationId = 188774411;
+        privateKeyFile = config.sops.secrets."ready-room/github-app-key".path;
+        inherit blockedRepos;
+      };
+    };
+  };
 in
 {
   imports = [
     inputs.ready-room.nixosModules.default
     crew
+    coreApp
   ];
 
   config = lib.mkIf haveSecrets {
