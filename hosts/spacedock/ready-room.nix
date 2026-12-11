@@ -338,11 +338,30 @@ let
       systemd.services."ready-room-crew@".environment.NIX_PATH = "nixpkgs=${inputs.nixpkgs}";
     };
   };
+
+  # The core's own GitHub App (ready-room roll/37-1208-crew-clone-at-wake): a
+  # repository a charter brings in (cashdesk, cashconsults-website) is cloned
+  # by the core over https, and git asks the App helper for the password.
+  # Same App and same key file as the crew's: systemd reads it (LoadCredential)
+  # into the core's unit, so no sops file changes. Applied only once the
+  # pinned input has the option; an older module refuses an unknown one.
+  coreAppReady = options.services.ready-room ? githubApp;
+  coreApp = {
+    config = lib.optionalAttrs (crewOn && coreAppReady) {
+      services.ready-room.githubApp = {
+        appId = 6048085;
+        installationId = 188774411;
+        privateKeyFile = config.sops.secrets."ready-room/github-app-key".path;
+        inherit blockedRepos;
+      };
+    };
+  };
 in
 {
   imports = [
     inputs.ready-room.nixosModules.default
     crew
+    coreApp
   ];
 
   config = lib.mkIf haveSecrets {
