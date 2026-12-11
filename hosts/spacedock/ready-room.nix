@@ -179,33 +179,37 @@ let
     sessions_dir = "/var/lib/scribbydascribe/sessions"
   '';
 
-  # The shared crew (ready-room roll/13-1130-shared-crew, work order of
-  # 30 Nov 2026): this door also holds all of gignsky/column-and-coin, beams
-  # onto Lilu's pad with repo = "column-and-coin", and opens a guest line her
-  # door hires and wakes the shared crew through. On once the input carries
-  # the guest line: an older core refuses beam.home, crew.guests and the
-  # clone's sshWriteKeyFile, so the whole block waits on the input, as the
-  # calls block does.
+  # Column & Coin, held whole by this one core (ready-room roll/13-1130-shared-
+  # crew; Lord Gig, 30 Nov 2026): the core sees all of it and beams onto its
+  # pad with repo = "column-and-coin". Lord Gig's user space (ready-room.toml,
+  # [[users]]) reaches it with the annex. Since 0.9.3 (roll/47-1211-user-spaces)
+  # there is one core, one binary and no guest line or second service.
+  #
+  # USER SPACES (11 December 2026): Lilu's access is DISABLED for the 0.9.3
+  # rebuild (Lord Gig). When he re-enables her, her space is declared here and
+  # in ready-room.toml, nowhere else:
+  #   1. ready-room.toml: a [[users]] block, name = "Lilu", passphrase_file
+  #      (her own, never his), repo = "column-and-coin", and
+  #      door.public_urls = ["https://lilu.giglab.dev"];
+  #   2. here: sops.secrets."ready-room/lilu-passphrase".owner = "ready-room",
+  #      a cloudflared ingress for lilu.giglab.dev to http://127.0.0.1:7474,
+  #      and its CNAME in cloudflare-dns.nix;
+  #   3. her mail token and call guilds, if wanted, as [[users]] keys.
+  # The old second service (guests.lilu, port 7475, her own clone and keys)
+  # is gone; see docs/user-spaces.md in ready-room.
+  #
+  # Gated on the input carrying the guest line, as the calls block is.
   sharedCrewReady = builtins.pathExists "${inputs.ready-room}/crates/rr-core/src/guestline.rs";
   sharedCrewBlock = lib.optionalString sharedCrewReady ''
 
     [beam]
-    # Two pads are in reach now (the annex's and Lilu's): a beam naming no
+    # Two pads are in reach (the annex's and Column & Coin's): a beam naming no
     # repository lands on the annex's.
     home = "annex"
 
-    [[crew.guests]]
-    # Lilu's door (ready-room-lilu.nix, crew.enable) hires, wakes and lists
-    # the shared crew down this line. Her charters must reach
-    # column-and-coin alone; each hire and wake leaves a notice on the
-    # annex pad. The module makes the directory (0750, ready-room:ready-room-lilu).
-    name = "Lilu"
-    repo = "column-and-coin"
-    socket = "/run/ready-room-guests/lilu/line.sock"
-
     [[repos]]
     # All of Column & Coin (Lord Gig, 30 Nov 2026: so the Ready Room sees all
-    # that is built there), not Lilu's folder alone. Her pad and her crew's
+    # that is built there), not one folder alone. Its pad and its crew
     # room are under ready-room/; this core pushes there with its own
     # read-write deploy key (sops ready-room/column-and-coin-write-key).
     name = "column-and-coin"
@@ -264,7 +268,7 @@ let
   # file. An older pin gets the variable through `environment` instead and
   # ignores it, so the flag only puts the secret in place until the input
   # carries the mail roll. This token is the Captain's alone; Lilu's Computer
-  # reads her own (ready-room-lilu.nix).
+  # has none for now (user spaces, below).
   haveFastmailToken = true;
   fastmailOn = haveSecrets && haveFastmailToken;
   mailOption = options.services.ready-room ? mailTokenFile;

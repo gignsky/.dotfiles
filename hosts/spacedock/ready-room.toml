@@ -39,6 +39,25 @@ max_turns = 120
 # The number of crew members that can be running at once 
 max_concurrent = 3
 
+# User spaces (ready-room 0.9.3, docs/user-spaces.md): one core, one binary.
+# The name that signs in decides what the door reaches. Exactly one owner.
+# Lord Gig's space is the Captain's: the annex and every house, as before. He
+# has no passphrase_file of his own, so he signs in with the door's passphrase
+# (sops ready-room/door-passphrase, $RR_DOOR_PASSPHRASE_FILE) and the bearer
+# token stays his. Tokens minted before user spaces open his space.
+[[users]]
+name = "Gig"
+owner = true
+
+# Lilu: NO SPACE while her access is disabled (Lord Gig, 11 December 2026).
+# To re-enable her, add here, beside Gig:
+#   [[users]]
+#   name = "Lilu"
+#   passphrase_file = "/run/secrets/ready-room/lilu-passphrase"  # her own
+#   repo = "column-and-coin"
+# and door.public_urls = ["https://lilu.giglab.dev"] above; the sops secret and
+# the tunnel ingress are named in hosts/spacedock/ready-room.nix.
+
 [[repos]]
 name = "annex"
 # The module clones gignsky/annex here on first start, as the service user.
