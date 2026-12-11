@@ -33,7 +33,7 @@ embeddings = false
 
 [crew]
 # Bounds on one crew session. The built-in default is 20; the GitHub App run died at it.
-max_turns = 60
+max_turns = 120
 # The real spending guard, so a longer run cannot run away.
 # max_budget_usd = 3.0
 # The number of crew members that can be running at once 
