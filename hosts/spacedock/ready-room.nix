@@ -185,18 +185,15 @@ let
   # [[users]]) reaches it with the annex. Since 0.9.3 (roll/47-1211-user-spaces)
   # there is one core, one binary and no guest line or second service.
   #
-  # USER SPACES (11 December 2026): Lilu's access is DISABLED for the 0.9.3
-  # rebuild (Lord Gig). When he re-enables her, her space is declared here and
-  # in ready-room.toml, nowhere else:
-  #   1. ready-room.toml: a [[users]] block, name = "Lilu", passphrase_file
-  #      (her own, never his), repo = "column-and-coin", and
-  #      door.public_urls = ["https://lilu.giglab.dev"];
-  #   2. here: sops.secrets."ready-room/lilu-passphrase".owner = "ready-room",
-  #      a cloudflared ingress for lilu.giglab.dev to http://127.0.0.1:7474,
-  #      and its CNAME in cloudflare-dns.nix;
-  #   3. her mail token and call guilds, if wanted, as [[users]] keys.
-  # The old second service (guests.lilu, port 7475, her own clone and keys)
-  # is gone; see docs/user-spaces.md in ready-room.
+  # USER SPACES (Lord Gig, 11 December 2026): Lilu is a user of this one
+  # core, not a second service. Her [[users]] block is written below with
+  # her passphrase path; Lord Gig is the owner (ready-room.toml). Her space
+  # reaches column-and-coin alone: 0.9.3 refuses a house that is the annex or
+  # holds a sealed room. She has no mail token and no call servers today, as
+  # her old instance had none (haveLiluMailToken was false, callGuildIds was
+  # empty); to give her either, add mail_token_file / call_guilds to her block.
+  # To disable her again, remove her [[users]] block, her secret and her
+  # ingress below, in one commit.
   #
   # Gated on the input carrying the guest line, as the calls block is.
   sharedCrewReady = builtins.pathExists "${inputs.ready-room}/crates/rr-core/src/guestline.rs";
@@ -206,6 +203,16 @@ let
     # Two pads are in reach (the annex's and Column & Coin's): a beam naming no
     # repository lands on the annex's.
     home = "annex"
+
+    [[users]]
+    # Lilu, a user of this core (docs/user-spaces.md): her own passphrase, never
+    # Lord Gig's, and the one house she reaches. Never the annex. Her crew line
+    # (hire, wake, crew) is carried in process and held to this house; cc-
+    # librarian and the pad are as before. Notices of her hires land on the
+    # annex pad (beam.home).
+    name = "Lilu"
+    passphrase_file = ${builtins.toJSON config.sops.secrets."ready-room-lilu/door-passphrase".path}
+    repo = "column-and-coin"
 
     [[repos]]
     # All of Column & Coin (Lord Gig, 30 Nov 2026: so the Ready Room sees all
@@ -380,6 +387,9 @@ in
       "ready-room/annex-key".owner = "ready-room";
       "ready-room/annex-key-rw".owner = "ready-room";
       "ready-room/door-passphrase".owner = "ready-room";
+      # Lilu's passphrase: the key her old instance already declared in sops
+      # (ready-room-lilu: door-passphrase), now read by the one core.
+      "ready-room-lilu/door-passphrase".owner = "ready-room";
       "ready-room/column-and-coin-key".owner = "ready-room";
       "ready-room/column-and-coin-write-key".owner = "ready-room";
     }
@@ -460,5 +470,13 @@ in
       {
         service = "http://127.0.0.1:7474";
       };
+
+    # Lilu's hostname, carried over from her old instance (11 December 2026):
+    # the same tunnel, now pointed at the one door (door.public_urls in
+    # ready-room.toml), so her connector's address is unchanged. Her CNAME
+    # is the one already in Cloudflare.
+    services.cloudflared.tunnels."1a878786-561d-427c-90cd-358f1b82aea4".ingress."lilu.giglab.dev" = {
+      service = "http://127.0.0.1:7474";
+    };
   };
 }
