@@ -15,17 +15,24 @@ let
   allowedRepos = {
     ready-room = {
       url = "git@github.com:gignsky/ready-room.git";
-      # Roll branches only (ready-room's CLAUDE.md), but a crewman graduates
-      # his own finished roll to `rolling` (Lord Gig, 3 December 2026), and
-      # `rf graduate` pushes that branch through the same pre-push hook.
-      # So only the main line, master (promotion stays Lord Gig's), is
-      # protected here. The dotfiles below keep `rolling` and `develop`
-      # protected: no crew graduation there without his permission.
+      # Roll branches only (ready-room's CLAUDE.md), but a crewman whose
+      # charter grants `graduate` may push `rolling` by `rf graduate` (Lord
+      # Gig, 3 December 2026; the hook of 10 December 2026): the pre-push
+      # hook lets that one push through, as a fast-forward, for a crewman
+      # holding the power and refuses it to every other. `main` and `master`
+      # stay refused to every crewman (promotion stays Lord Gig's). The
+      # dotfiles below keep `rolling` and `develop` protected: no crew
+      # graduation there without his permission.
+      # Needs ready-room's roll/44-1210-crew-graduation-grant (the
+      # `graduateBranches` option) in the `ready-room` input; an input without
+      # it refuses this option at evaluation, so bump the input first.
       branchesOnly = true;
       protectedBranches = [
         "main"
         "master"
+        "rolling"
       ];
+      graduateBranches = [ "rolling" ];
       # The Computer and the crew read it at its rolling branch (Lord Gig,
       # 1 December 2026: the rolling branch, so what is in flight is in the
       # record); `rf create` still cuts a roll off master.
