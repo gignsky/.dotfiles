@@ -283,11 +283,14 @@ let
     options.services.ready-room ? crew
     && options.services.ready-room.crew ? githubApp
     && options.services.ready-room.crew.githubApp ? blockedRepos;
-  # Lord Gig has approved `annex` alone. Offered to him and not yet marked:
-  # annex, nix-secrets, open-vpn-certs, spacedock-secrets, Obsidian-Vault,
-  # realmofreason. When he rules, edit this one list (annex stays in it:
-  # setting it replaces the module's default).
-  blockedRepos = [ "annex" ];
+  # The annex is off the list (Lord Gig, 11 December 2026, by voice): the crew
+  # clone it, sparse and without library/sealed, to place files at his order
+  # (ready-room roll/46-1211-annex-crew-clone; its hook allows main, fast-forward
+  # only, nothing sealed or sops). Offered to him and not yet marked:
+  # nix-secrets, open-vpn-certs, spacedock-secrets, Obsidian-Vault,
+  # realmofreason. When he rules, edit this one list (an empty list is
+  # valid: setting it replaces the module's default of annex alone).
+  blockedRepos = [ ];
 
   # A user of their own with clones apart from ~gig/local_repos, the claude
   # CLI on their path, the token from sops. Reports reach the pad through the
