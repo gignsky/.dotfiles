@@ -403,49 +403,6 @@ in
       "ready-room/fastmail-token".owner = "ready-room";
     };
 
-    services.ready-room = {
-      enable = true;
-      # ready-room.toml, with a [[repos]] block per indexed repository.
-      inherit configFile;
-      doorTokenFile = config.sops.secrets."ready-room/door-token".path;
-      sshKeyFile = config.sops.secrets."ready-room/annex-key".path; # reads
-      sshWriteKeyFile = config.sops.secrets."ready-room/annex-key-rw".path; # pushes
-      # Opens the OAuth door (ready-room roll/1-1116-oauth): claude.ai adds
-      # https://ready-room.giglab.dev/mcp as a custom connector and signs in
-      # on the passphrase page the core serves. The bearer token still works.
-      passphraseFile = config.sops.secrets."ready-room/door-passphrase".path;
-      # Cloned into /var/lib/ready-room/clones/annex before the first start,
-      # then pulled every five minutes by the core's watcher.
-      # The allowed repositories follow, each with its own read key.
-      clones = {
-        annex.url = "git@github.com:gignsky/annex.git";
-      }
-      # Column & Coin, whole, with its own read and write keys (sharedCrewBlock).
-      // lib.optionalAttrs sharedCrewReady {
-        column-and-coin = {
-          url = "git@github.com:gignsky/column-and-coin.git";
-          sshKeyFile = config.sops.secrets."ready-room/column-and-coin-key".path;
-          sshWriteKeyFile = config.sops.secrets."ready-room/column-and-coin-write-key".path;
-        };
-      }
-      // lib.mapAttrs (name: r: {
-        inherit (r) url;
-        # The branch the Computer reads, when the list names one.
-        ref = r.ref or null;
-        sshKeyFile = repoKey name;
-      }) indexedRepos;
-      # For `summaries = "haiku"` the claude CLI must be on the service PATH:
-      # extraPath = [ pkgs.claude-code ];
-    }
-    # Mail, read-only (haveFastmailToken above). The session URL is the
-    # core's default, Fastmail's own.
-    // lib.optionalAttrs (fastmailOn && mailOption) {
-      mailTokenFile = fastmailToken;
-    }
-    // lib.optionalAttrs (fastmailOn && !mailOption) {
-      environment.RR_FASTMAIL_TOKEN_FILE = fastmailToken;
-    };
-
     # Scribby's folder is root's (0750); its group lets the core read the
     # recordings' live notes. Read only: the unit's ProtectSystem = "strict"
     # leaves it no write there, and the core never tries.
@@ -456,29 +413,74 @@ in
     # cloudflared tunnel below, which terminates TLS at Cloudflare.
     networking.firewall.allowedTCPPorts = [ 7474 ];
 
-    # Public road: https://ready-room.giglab.dev/mcp, for merlin and the phone
-    # (Pebble) away from home. Same tunnel as kottonmouth-keeper.nix and
-    # christina-auth.nix (NixOS merges tunnels.<id>.ingress across files);
-    # giglab.dev is in the same Cloudflare account as kottonmouthband.com.
-    # The whole hostname is routed: /mcp (the door), /oauth/* and
-    # /.well-known/* (the OAuth sign-in claude.ai needs), /health. The locks
-    # are the door's own — bearer token or OAuth access token — since the
-    # phone client cannot do a Cloudflare Access login; see ready-room.toml.
-    #
-    # Its proxied CNAME  ready-room -> <tunnel-id>.cfargotunnel.com  is
-    # upserted on every switch by giglab-dns (hosts/spacedock/
-    # cloudflare-dns.nix); the apex/DDNS records are left untouched.
-    services.cloudflared.tunnels."1a878786-561d-427c-90cd-358f1b82aea4".ingress."ready-room.giglab.dev" =
-      {
+    services = {
+
+      ready-room = {
+        enable = true;
+        # ready-room.toml, with a [[repos]] block per indexed repository.
+        inherit configFile;
+        doorTokenFile = config.sops.secrets."ready-room/door-token".path;
+        sshKeyFile = config.sops.secrets."ready-room/annex-key".path; # reads
+        sshWriteKeyFile = config.sops.secrets."ready-room/annex-key-rw".path; # pushes
+        # Opens the OAuth door (ready-room roll/1-1116-oauth): claude.ai adds
+        # https://ready-room.giglab.dev/mcp as a custom connector and signs in
+        # on the passphrase page the core serves. The bearer token still works.
+        passphraseFile = config.sops.secrets."ready-room/door-passphrase".path;
+        # Cloned into /var/lib/ready-room/clones/annex before the first start,
+        # then pulled every five minutes by the core's watcher.
+        # The allowed repositories follow, each with its own read key.
+        clones = {
+          annex.url = "git@github.com:gignsky/annex.git";
+        }
+        # Column & Coin, whole, with its own read and write keys (sharedCrewBlock).
+        // lib.optionalAttrs sharedCrewReady {
+          column-and-coin = {
+            url = "git@github.com:gignsky/column-and-coin.git";
+            sshKeyFile = config.sops.secrets."ready-room/column-and-coin-key".path;
+            sshWriteKeyFile = config.sops.secrets."ready-room/column-and-coin-write-key".path;
+          };
+        }
+        // lib.mapAttrs (name: r: {
+          inherit (r) url;
+          # The branch the Computer reads, when the list names one.
+          ref = r.ref or null;
+          sshKeyFile = repoKey name;
+        }) indexedRepos;
+        # For `summaries = "haiku"` the claude CLI must be on the service PATH:
+        # extraPath = [ pkgs.claude-code ];
+      }
+      # Mail, read-only (haveFastmailToken above). The session URL is the
+      # core's default, Fastmail's own.
+      // lib.optionalAttrs (fastmailOn && mailOption) {
+        mailTokenFile = fastmailToken;
+      }
+      // lib.optionalAttrs (fastmailOn && !mailOption) {
+        environment.RR_FASTMAIL_TOKEN_FILE = fastmailToken;
+      };
+
+      # Public road: https://ready-room.giglab.dev/mcp, for merlin and the phone
+      # (Pebble) away from home. Same tunnel as kottonmouth-keeper.nix and
+      # christina-auth.nix (NixOS merges tunnels.<id>.ingress across files);
+      # giglab.dev is in the same Cloudflare account as kottonmouthband.com.
+      # The whole hostname is routed: /mcp (the door), /oauth/* and
+      # /.well-known/* (the OAuth sign-in claude.ai needs), /health. The locks
+      # are the door's own — bearer token or OAuth access token — since the
+      # phone client cannot do a Cloudflare Access login; see ready-room.toml.
+      #
+      # Its proxied CNAME  ready-room -> <tunnel-id>.cfargotunnel.com  is
+      # upserted on every switch by giglab-dns (hosts/spacedock/
+      # cloudflare-dns.nix); the apex/DDNS records are left untouched.
+      cloudflared.tunnels."1a878786-561d-427c-90cd-358f1b82aea4".ingress."ready-room.giglab.dev" = {
         service = "http://127.0.0.1:7474";
       };
 
-    # Lilu's hostname, carried over from her old instance (11 December 2026):
-    # the same tunnel, now pointed at the one door (door.public_urls in
-    # ready-room.toml), so her connector's address is unchanged. Her CNAME
-    # is the one already in Cloudflare.
-    services.cloudflared.tunnels."1a878786-561d-427c-90cd-358f1b82aea4".ingress."lilu.giglab.dev" = {
-      service = "http://127.0.0.1:7474";
+      # Lilu's hostname, carried over from her old instance (11 December 2026):
+      # the same tunnel, now pointed at the one door (door.public_urls in
+      # ready-room.toml), so her connector's address is unchanged. Her CNAME
+      # is the one already in Cloudflare.
+      cloudflared.tunnels."1a878786-561d-427c-90cd-358f1b82aea4".ingress."lilu.giglab.dev" = {
+        service = "http://127.0.0.1:7474";
+      };
     };
   };
 }
