@@ -320,6 +320,14 @@ let
         "ready-room/crew-dotfiles-key" = { };
         "ready-room/crew-living-world-key" = { };
       };
+      # The LFS filter config (filter.lfs.clean/smudge/process/required) for
+      # every git user on this host, the crew and the service alike, written to
+      # /etc/gitconfig. The crew's own git config is environment config and
+      # leaves the system file in force.
+      programs.git = {
+        enable = true;
+        lfs.enable = true;
+      };
       services.ready-room.crew = {
         enable = true;
         tokenFile = config.sops.secrets."ready-room/crew-claude-token".path;
@@ -327,9 +335,13 @@ let
         # `nix develop` for the repos' own gates; builds only, never a switch.
         # `rf` (roll-flow) for `rf verify` and `rf graduate`: the same package
         # Lord Gig's user gets (home/gig/common/core/roll-flow.nix).
+        # `git-lfs` so the LFS clean/smudge filter (programs.git.lfs, above) can
+        # run in crew clones: the annex sends *.pdf through LFS, and PDFs the
+        # crew committed without it went in as raw files.
         extraPath = [
           config.nix.package
           pkgs.roll-flow
+          pkgs.git-lfs
         ];
         # The keyed repos keep their deploy key as the App's fallback; the
         # crew-only ones are served by the App alone.
@@ -446,8 +458,11 @@ in
           ref = r.ref or null;
           sshKeyFile = repoKey name;
         }) indexedRepos;
-        # For `summaries = "haiku"` the claude CLI must be on the service PATH:
-        # extraPath = [ pkgs.claude-code ];
+        # git-lfs: /etc/gitconfig marks the LFS filter required (programs.git.lfs,
+        # above), so the core's pulls of the annex, which tracks *.pdf in LFS,
+        # need the binary on the service PATH or a checkout would fail.
+        # For `summaries = "haiku"` add the claude CLI too (pkgs.claude-code).
+        extraPath = [ pkgs.git-lfs ];
       }
       # Mail, read-only (haveFastmailToken above). The session URL is the
       # core's default, Fastmail's own.
