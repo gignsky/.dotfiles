@@ -68,6 +68,10 @@ law = "ANNEX.md"
 pad = "transporter pad/"
 filed = "cargo bay/"
 crew = "crew quarters/"
+# The viewscreen (0.9.4, docs/viewscreen.md): what needs the captain, with
+# `spike/` inside it for what he is done with. Outside the pad and the filed
+# room. The core makes the folders itself on the first move into them.
+viewscreen = "viewscreen/"
 
 # The repositories the crew are allowed (allowedRepos in ready-room.nix) are
 # indexed too: ready-room.nix appends a [[repos]] block for each below this

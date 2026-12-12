@@ -226,6 +226,8 @@ let
     pad = "ready-room/transporter pad/"
     filed = "ready-room/filed/"
     crew = "ready-room/crew/"
+    # The viewscreen (0.9.4): outside the pad and the filed room.
+    viewscreen = "ready-room/viewscreen/"
   '';
 
   extraToml =
