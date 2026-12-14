@@ -17,6 +17,9 @@ bind = "0.0.0.0:7474"
 # The URL the world reaches the door at: the OAuth issuer, and the host the
 # connector's sign-in is sent back through. Scheme and host only.
 public_url = "https://ready-room.giglab.dev"
+# More hostnames the same door answers on: Lilu's, carried over from her old
+# second instance (user spaces, [[users]] below and in ready-room.nix).
+public_urls = ["https://lilu.giglab.dev"]
 # The door refuses any Host header it does not know. Loopback names are always
 # accepted; these are the names LAN callers dial.
 allowed_hosts = ["192.168.51.2", "spacedock", "ready-room.giglab.dev"]
@@ -33,11 +36,24 @@ embeddings = false
 
 [crew]
 # Bounds on one crew session. The built-in default is 20; the GitHub App run died at it.
-max_turns = 60
+max_turns = 120
 # The real spending guard, so a longer run cannot run away.
 # max_budget_usd = 3.0
 # The number of crew members that can be running at once 
 max_concurrent = 3
+
+# User spaces (ready-room 0.9.3, docs/user-spaces.md): one core, one binary.
+# The name that signs in decides what the door reaches. Exactly one owner.
+# Lord Gig's space is the Captain's: the annex and every house, as before. He
+# has no passphrase_file of his own, so he signs in with the door's passphrase
+# (sops ready-room/door-passphrase, $RR_DOOR_PASSPHRASE_FILE) and the bearer
+# token stays his. Tokens minted before user spaces open his space.
+[[users]]
+name = "Gig"
+owner = true
+
+# Lilu's space is declared in ready-room.nix (sharedCrewBlock): her passphrase
+# is a sops file path, which only Nix knows.
 
 [[repos]]
 name = "annex"
@@ -52,6 +68,10 @@ law = "ANNEX.md"
 pad = "transporter pad/"
 filed = "cargo bay/"
 crew = "crew quarters/"
+# The viewscreen (0.9.4, docs/viewscreen.md): what needs the captain, with
+# `spike/` inside it for what he is done with. Outside the pad and the filed
+# room. The core makes the folders itself on the first move into them.
+viewscreen = "viewscreen/"
 
 # The repositories the crew are allowed (allowedRepos in ready-room.nix) are
 # indexed too: ready-room.nix appends a [[repos]] block for each below this

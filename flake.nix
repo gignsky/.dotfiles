@@ -122,9 +122,9 @@
 
     # Ready Room — the ship's Computer, run as a service on spacedock
     # (hosts/spacedock/ready-room.nix). Private repo, so ssh like kottonmouth;
-    # its trunk is `master`; follows `rolling` (its integration branch) so a rebuild deploys rolling. Its nixpkgs is NOT made to follow the fleet's: the
+    # its trunk is `master`. Its nixpkgs is NOT made to follow the fleet's: the
     # Python core needs fastembed and claude-agent-sdk from gigpkgs-unstable.
-    ready-room.url = "git+ssh://git@github.com/gignsky/ready-room.git?ref=rolling";
+    ready-room.url = "git+ssh://git@github.com/gignsky/ready-room.git?ref=master";
 
     # Column & Coin (private repo, so ssh like christina-website). Provides
     # nixosModules.cc-signup, the signup server behind the coming soon page's

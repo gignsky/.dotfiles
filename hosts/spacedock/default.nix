@@ -52,7 +52,6 @@
     # Ready Room — the ship's Computer (MCP door onto the annex). Enabled once
     # its two secrets are in nix-secrets; see the file.
     (configLib.relativeToRoot "hosts/spacedock/ready-room.nix")
-    (configLib.relativeToRoot "hosts/spacedock/ready-room-lilu.nix")
 
     # https://comfy.giglab.dev, carried to ComfyUI on ganoslal.
     (configLib.relativeToRoot "hosts/spacedock/comfyui-tunnel.nix")
