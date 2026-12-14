@@ -100,6 +100,18 @@ let
 in
 {
   sops.secrets = {
+    # The station's release runner (gignsky/ready-room, station-release.yml).
+    # The registration token is used once to register; the signing environment
+    # is two EnvironmentFile lines, TAURI_SIGNING_PRIVATE_KEY and
+    # TAURI_SIGNING_PRIVATE_KEY_PASSWORD, loaded into this one runner's service
+    # and nowhere else (docs/station-release.md in ready-room). Both entries are
+    # added to nix-secrets by Lord Gig; neither is read by the crew.
+    "ready-room/github-runner-token" = {
+      restartUnits = [ "github-runner-ready-room.service" ];
+    };
+    "ready-room/tauri-signing-env" = {
+      restartUnits = [ "github-runner-ready-room.service" ];
+    };
     "gigpkgs/github-runner-token" = {
       restartUnits = [ "github-runner-gigpkgs.service" ];
     };
@@ -145,6 +157,32 @@ in
     };
   };
   services.github-runners = {
+    ready-room = {
+      enable = true;
+      url = "https://github.com/gignsky/ready-room";
+      tokenFile = config.sops.secrets."ready-room/github-runner-token".path;
+      # What `runs-on: [self-hosted, spacedock]` in station-release.yml matches.
+      extraLabels = [ "spacedock" ];
+      extraPackages = with pkgs; [
+        git
+        # `nix develop .#station` and `nix build .#station`, on spacedock's store and cache.
+        config.nix.package
+        gnused
+        gnugrep
+        gawk
+        jq
+        xz
+      ];
+      # TAURI_SIGNING_PRIVATE_KEY and TAURI_SIGNING_PRIVATE_KEY_PASSWORD, one
+      # KEY=value per line, for the signed AppImage. Loaded into this runner's
+      # service only (systemd reads the file as root; the crew never see it).
+      serviceOverrides = {
+        EnvironmentFile = [ config.sops.secrets."ready-room/tauri-signing-env".path ];
+        # See the gigpkgs runner above: CI work never outranks the live game.
+        Nice = 19;
+        IOSchedulingClass = "idle";
+      };
+    };
     gigpkgs = {
       enable = true;
       url = "https://github.com/gignsky/gigpkgs";

@@ -23,6 +23,13 @@ public_urls = ["https://lilu.giglab.dev"]
 # The door refuses any Host header it does not know. Loopback names are always
 # accepted; these are the names LAN callers dial.
 allowed_hosts = ["192.168.51.2", "spacedock", "ready-room.giglab.dev"]
+# Signed station releases (latest.json, the AppImage and the Windows installer
+# with their signatures), served read-only and without sign-in at
+# https://ready-room.giglab.dev/station/<file>, so an installed station can
+# update although the repository is private. Filled by `scripts/station-release.sh
+# fetch` after a release is published. Needs ready-room 0.10.0 or later: an
+# older core refuses the key and does not start.
+station_dir = "/var/lib/ready-room-station"
 
 [watcher]
 interval_secs = 300

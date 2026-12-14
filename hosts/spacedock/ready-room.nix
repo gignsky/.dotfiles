@@ -425,6 +425,12 @@ in
     # cloudflared tunnel below, which terminates TLS at Cloudflare.
     networking.firewall.allowedTCPPorts = [ 7474 ];
 
+    # Where the station's signed releases are placed for the door to serve
+    # (door.station_dir in ready-room.toml). Written by gig with
+    # `scripts/station-release.sh fetch`; read by the ready-room service
+    # (ProtectSystem=strict leaves it readable). Public files, no secret.
+    systemd.tmpfiles.rules = [ "d /var/lib/ready-room-station 0755 gig users - -" ];
+
     services = {
 
       ready-room = {
