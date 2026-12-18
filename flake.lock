@@ -77,6 +77,7 @@
       "inputs": {
         "flake-utils": "flake-utils_3",
         "nixpkgs": [
+          "living-world",
           "nixpkgs",
           "nixpkgs"
         ]
@@ -99,6 +100,28 @@
       "inputs": {
         "flake-utils": "flake-utils_5",
         "nixpkgs": [
+          "nixpkgs",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795303496,
+        "narHash": "sha256-6MZPQyO/REJlKc49vT3iIylhdU012Qc5eFsaY8878sc=",
+        "owner": "heytcass",
+        "repo": "claude-desktop-linux-flake",
+        "rev": "ede9fe1af7c213be67284c218264c2136e03372c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "heytcass",
+        "repo": "claude-desktop-linux-flake",
+        "type": "github"
+      }
+    },
+    "claude-desktop_3": {
+      "inputs": {
+        "flake-utils": "flake-utils_7",
+        "nixpkgs": [
           "nixpkgs-unstable",
           "nixpkgs"
         ]
@@ -117,9 +140,9 @@
         "type": "github"
       }
     },
-    "claude-desktop_3": {
+    "claude-desktop_4": {
       "inputs": {
-        "flake-utils": "flake-utils_7",
+        "flake-utils": "flake-utils_9",
         "nixpkgs": [
           "ready-room",
           "nixpkgs",
@@ -247,48 +270,18 @@
       "locked": {
         "lastModified": 1777699697,
         "narHash": "sha256-Eg9b/rq/ECYwNwEXs5i9wHyhxNI0JrYx2srdI2uZMaQ=",
+        "ref": "refs/heads/main",
         "rev": "382052b74656a369c5408822af3f2501e9b1af81",
-        "type": "tarball",
-        "url": "https://git.lix.systems/api/v1/repos/lix-project/flake-compat/archive/382052b74656a369c5408822af3f2501e9b1af81.tar.gz?rev=382052b74656a369c5408822af3f2501e9b1af81"
+        "revCount": 94,
+        "type": "git",
+        "url": "https://git.lix.systems/lix-project/flake-compat.git"
       },
       "original": {
-        "type": "tarball",
-        "url": "https://git.lix.systems/lix-project/flake-compat/archive/main.tar.gz"
+        "type": "git",
+        "url": "https://git.lix.systems/lix-project/flake-compat.git"
       }
     },
-    "flake-compat_2": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1767039857,
-        "narHash": "sha256-vNpUSpF5Nuw8xvDLj2KCwwksIbjua2LZCqhV1LNRDns=",
-        "owner": "edolstra",
-        "repo": "flake-compat",
-        "rev": "5edf11c44bc78a0d334f6334cdaf7d60d732daab",
-        "type": "github"
-      },
-      "original": {
-        "owner": "edolstra",
-        "repo": "flake-compat",
-        "type": "github"
-      }
-    },
-    "flake-compat_3": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1767039857,
-        "narHash": "sha256-vNpUSpF5Nuw8xvDLj2KCwwksIbjua2LZCqhV1LNRDns=",
-        "owner": "edolstra",
-        "repo": "flake-compat",
-        "rev": "5edf11c44bc78a0d334f6334cdaf7d60d732daab",
-        "type": "github"
-      },
-      "original": {
-        "owner": "edolstra",
-        "repo": "flake-compat",
-        "type": "github"
-      }
-    },
-    "flake-compat_4": {
+    "flake-compat_10": {
       "flake": false,
       "locked": {
         "lastModified": 1777699697,
@@ -304,7 +297,7 @@
         "url": "https://git.lix.systems/lix-project/flake-compat.git"
       }
     },
-    "flake-compat_5": {
+    "flake-compat_11": {
       "flake": false,
       "locked": {
         "lastModified": 1767039857,
@@ -316,6 +309,68 @@
       },
       "original": {
         "owner": "NixOS",
+        "repo": "flake-compat",
+        "type": "github"
+      }
+    },
+    "flake-compat_2": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1767039857,
+        "narHash": "sha256-vNpUSpF5Nuw8xvDLj2KCwwksIbjua2LZCqhV1LNRDns=",
+        "owner": "NixOS",
+        "repo": "flake-compat",
+        "rev": "5edf11c44bc78a0d334f6334cdaf7d60d732daab",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "flake-compat",
+        "type": "github"
+      }
+    },
+    "flake-compat_3": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1777699697,
+        "narHash": "sha256-Eg9b/rq/ECYwNwEXs5i9wHyhxNI0JrYx2srdI2uZMaQ=",
+        "rev": "382052b74656a369c5408822af3f2501e9b1af81",
+        "type": "tarball",
+        "url": "https://git.lix.systems/api/v1/repos/lix-project/flake-compat/archive/382052b74656a369c5408822af3f2501e9b1af81.tar.gz?rev=382052b74656a369c5408822af3f2501e9b1af81"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://git.lix.systems/lix-project/flake-compat/archive/main.tar.gz"
+      }
+    },
+    "flake-compat_4": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1767039857,
+        "narHash": "sha256-vNpUSpF5Nuw8xvDLj2KCwwksIbjua2LZCqhV1LNRDns=",
+        "owner": "edolstra",
+        "repo": "flake-compat",
+        "rev": "5edf11c44bc78a0d334f6334cdaf7d60d732daab",
+        "type": "github"
+      },
+      "original": {
+        "owner": "edolstra",
+        "repo": "flake-compat",
+        "type": "github"
+      }
+    },
+    "flake-compat_5": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1767039857,
+        "narHash": "sha256-vNpUSpF5Nuw8xvDLj2KCwwksIbjua2LZCqhV1LNRDns=",
+        "owner": "edolstra",
+        "repo": "flake-compat",
+        "rev": "5edf11c44bc78a0d334f6334cdaf7d60d732daab",
+        "type": "github"
+      },
+      "original": {
+        "owner": "edolstra",
         "repo": "flake-compat",
         "type": "github"
       }
@@ -543,7 +598,43 @@
     },
     "flake-utils_10": {
       "inputs": {
-        "systems": "systems_11"
+        "systems": "systems_10"
+      },
+      "locked": {
+        "lastModified": 1791914995,
+        "narHash": "sha256-Zf/xfQEAasnwnmEfHqW/4hjDE/s44yn2hD4RuVIZRjA=",
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "rev": "b7a79d3fea1e214f6d668d521cecec0c01e26544",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "type": "github"
+      }
+    },
+    "flake-utils_11": {
+      "inputs": {
+        "systems": "systems_12"
+      },
+      "locked": {
+        "lastModified": 1791914995,
+        "narHash": "sha256-Zf/xfQEAasnwnmEfHqW/4hjDE/s44yn2hD4RuVIZRjA=",
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "rev": "b7a79d3fea1e214f6d668d521cecec0c01e26544",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "type": "github"
+      }
+    },
+    "flake-utils_12": {
+      "inputs": {
+        "systems": "systems_13"
       },
       "locked": {
         "lastModified": 1731533236,
@@ -687,14 +778,14 @@
     },
     "flake-utils_9": {
       "inputs": {
-        "systems": "systems_10"
+        "systems": "systems_9"
       },
       "locked": {
-        "lastModified": 1791914995,
-        "narHash": "sha256-Zf/xfQEAasnwnmEfHqW/4hjDE/s44yn2hD4RuVIZRjA=",
+        "lastModified": 1731533236,
+        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
         "owner": "numtide",
         "repo": "flake-utils",
-        "rev": "b7a79d3fea1e214f6d668d521cecec0c01e26544",
+        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
         "type": "github"
       },
       "original": {
@@ -705,7 +796,7 @@
     },
     "fupdate": {
       "inputs": {
-        "nixpkgs": "nixpkgs_7"
+        "nixpkgs": "nixpkgs_4"
       },
       "locked": {
         "lastModified": 1783289158,
@@ -723,7 +814,7 @@
     },
     "fupdate_2": {
       "inputs": {
-        "nixpkgs": "nixpkgs_8"
+        "nixpkgs": "nixpkgs_9"
       },
       "locked": {
         "lastModified": 1783289158,
@@ -757,10 +848,29 @@
         "type": "github"
       }
     },
+    "fupdate_4": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_12"
+      },
+      "locked": {
+        "lastModified": 1783289158,
+        "narHash": "sha256-sanmLYbaU/D46yTpLFcLbhhSpLasGuw36AlX1qJlAso=",
+        "owner": "gignsky",
+        "repo": "fupdate",
+        "rev": "fc92a7dc6f19c2f07192770e9df997ba12e83135",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gignsky",
+        "repo": "fupdate",
+        "type": "github"
+      }
+    },
     "giglab-dev": {
       "inputs": {
         "flake-utils": "flake-utils_4",
         "nixpkgs": [
+          "living-world",
           "nixpkgs",
           "nixos-unstable"
         ]
@@ -783,7 +893,7 @@
       "inputs": {
         "flake-utils": "flake-utils_6",
         "nixpkgs": [
-          "nixpkgs-unstable",
+          "nixpkgs",
           "nixos-unstable"
         ]
       },
@@ -804,6 +914,28 @@
     "giglab-dev_3": {
       "inputs": {
         "flake-utils": "flake-utils_8",
+        "nixpkgs": [
+          "nixpkgs-unstable",
+          "nixos-unstable"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794874998,
+        "narHash": "sha256-tdBTb1jAwqjqkNgJvDk1ltkoojAH2IBEQgfNGPhecLw=",
+        "owner": "gignsky",
+        "repo": "giglab.dev",
+        "rev": "53d5ccbfcb911f81689deab05918011dc114dd17",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gignsky",
+        "repo": "giglab.dev",
+        "type": "github"
+      }
+    },
+    "giglab-dev_4": {
+      "inputs": {
+        "flake-utils": "flake-utils_10",
         "nixpkgs": [
           "ready-room",
           "nixpkgs",
@@ -828,10 +960,12 @@
       "inputs": {
         "git-dev-nvim": "git-dev-nvim",
         "home-manager": [
+          "living-world",
           "nixpkgs",
           "home-manager"
         ],
         "nixpkgs": [
+          "living-world",
           "nixpkgs",
           "nixos-unstable"
         ],
@@ -856,11 +990,11 @@
       "inputs": {
         "git-dev-nvim": "git-dev-nvim_2",
         "home-manager": [
-          "nixpkgs-unstable",
+          "nixpkgs",
           "home-manager"
         ],
         "nixpkgs": [
-          "nixpkgs-unstable",
+          "nixpkgs",
           "nixos-unstable"
         ],
         "nvf": "nvf_2",
@@ -882,6 +1016,34 @@
     },
     "gigvim_3": {
       "inputs": {
+        "git-dev-nvim": "git-dev-nvim_3",
+        "home-manager": [
+          "nixpkgs-unstable",
+          "home-manager"
+        ],
+        "nixpkgs": [
+          "nixpkgs-unstable",
+          "nixos-unstable"
+        ],
+        "nvf": "nvf_3",
+        "snacks-nvim": "snacks-nvim_3"
+      },
+      "locked": {
+        "lastModified": 1794862793,
+        "narHash": "sha256-1d7MyZoNRjwqvxkUp6D5KqqeIVfFwB3DCyIntuBdsfw=",
+        "owner": "gignsky",
+        "repo": "gigvim",
+        "rev": "7a7de4595cfe6c12a760964cc00d18e8dcc31667",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gignsky",
+        "repo": "gigvim",
+        "type": "github"
+      }
+    },
+    "gigvim_4": {
+      "inputs": {
         "flake-parts": [
           "ready-room",
           "nixpkgs",
@@ -889,7 +1051,7 @@
           "nvf",
           "flake-parts"
         ],
-        "git-dev-nvim": "git-dev-nvim_3",
+        "git-dev-nvim": "git-dev-nvim_4",
         "home-manager": [
           "ready-room",
           "nixpkgs",
@@ -900,8 +1062,8 @@
           "nixpkgs",
           "nixpkgs-unstable"
         ],
-        "nvf": "nvf_3",
-        "snacks-nvim": "snacks-nvim_3"
+        "nvf": "nvf_4",
+        "snacks-nvim": "snacks-nvim_4"
       },
       "locked": {
         "lastModified": 1789936490,
@@ -968,6 +1130,22 @@
     "git-dev-nvim_3": {
       "flake": false,
       "locked": {
+        "lastModified": 1790065514,
+        "narHash": "sha256-locfBfG9LYjxK1toQyqvuB/dP62jsRmz0S/qfVZbZNU=",
+        "owner": "moyiz",
+        "repo": "git-dev.nvim",
+        "rev": "727c9526a7fcbf980aa1bb2caf2383c74a543093",
+        "type": "github"
+      },
+      "original": {
+        "owner": "moyiz",
+        "repo": "git-dev.nvim",
+        "type": "github"
+      }
+    },
+    "git-dev-nvim_4": {
+      "flake": false,
+      "locked": {
         "lastModified": 1776083881,
         "narHash": "sha256-pDz0IRlnnVHQ5G3Ga8I2wF8jDcF3hiyvMo5s5fwcV88=",
         "owner": "moyiz",
@@ -1027,6 +1205,7 @@
     "home-manager": {
       "inputs": {
         "nixpkgs": [
+          "living-world",
           "nixpkgs",
           "nixos-2605"
         ]
@@ -1049,7 +1228,7 @@
     "home-manager_2": {
       "inputs": {
         "nixpkgs": [
-          "nixpkgs-unstable",
+          "nixpkgs",
           "nixos-2605"
         ]
       },
@@ -1069,6 +1248,28 @@
       }
     },
     "home-manager_3": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs-unstable",
+          "nixos-2605"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794943722,
+        "narHash": "sha256-Qkh6uNyMsic61gfyOO8VXnC+HEBdti6Xe2kKiMf66O0=",
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "rev": "5643e73425b85ac359ba2aaf83deae8ce1cd7968",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "ref": "release-26.05",
+        "repo": "home-manager",
+        "type": "github"
+      }
+    },
+    "home-manager_4": {
       "inputs": {
         "nixpkgs": [
           "ready-room",
@@ -1113,6 +1314,26 @@
         "url": "ssh://git@github.com/gignsky/kottonmouth.git"
       }
     },
+    "living-world": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_3"
+      },
+      "locked": {
+        "lastModified": 1797572527,
+        "narHash": "sha256-vZMiaDoUnfbJIKvFjU5vya5/8YRNUxznB+zpvgCMBaI=",
+        "ref": "roll/10-1218-readiness",
+        "rev": "bc7834cff99e194a5d1ea3f76e796d8ee5a5bee4",
+        "revCount": 14,
+        "type": "git",
+        "url": "https://github.com/gignsky/living-world.git"
+      },
+      "original": {
+        "ref": "roll/10-1218-readiness",
+        "rev": "bc7834cff99e194a5d1ea3f76e796d8ee5a5bee4",
+        "type": "git",
+        "url": "https://github.com/gignsky/living-world.git"
+      }
+    },
     "mnw": {
       "locked": {
         "lastModified": 1784154424,
@@ -1144,6 +1365,21 @@
       }
     },
     "mnw_3": {
+      "locked": {
+        "lastModified": 1784154424,
+        "narHash": "sha256-HRn4O1X2ShYtbq5Egji72/aemyc2cIQicjRZD9hBqM8=",
+        "owner": "Gerg-L",
+        "repo": "mnw",
+        "rev": "0151d9fa87992cbeb67c86616fb9170dcec830b6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Gerg-L",
+        "repo": "mnw",
+        "type": "github"
+      }
+    },
+    "mnw_4": {
       "locked": {
         "lastModified": 1778541201,
         "narHash": "sha256-n0twkzWexzjsoDycOTvvQNuGEdg62UiNHYcFCduYpKI=",
@@ -1207,9 +1443,9 @@
     },
     "nix-citizen": {
       "inputs": {
-        "flake-compat": "flake-compat",
+        "flake-compat": "flake-compat_3",
         "nix-gaming": "nix-gaming",
-        "nixpkgs": "nixpkgs_3",
+        "nixpkgs": "nixpkgs_5",
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
@@ -1275,7 +1511,7 @@
       "inputs": {
         "cf": "cf",
         "crane": "crane",
-        "nixpkgs": "nixpkgs_4"
+        "nixpkgs": "nixpkgs_6"
       },
       "locked": {
         "lastModified": 1789921895,
@@ -1325,6 +1561,22 @@
     },
     "nixos-2605_3": {
       "locked": {
+        "lastModified": 1794872590,
+        "narHash": "sha256-E+XLAfnC7+bdr4qlEgRv6cdGmiqTU5oeFNKCha7epqQ=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "f68407657ad294471eb4b2e65d193df26edf729f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-26.05",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixos-2605_4": {
+      "locked": {
         "lastModified": 1792615934,
         "narHash": "sha256-MlvRfa1O5Cqc2/a+gG+l9TSuowEoCKCmrJ1d9oAVm0I=",
         "owner": "NixOS",
@@ -1341,7 +1593,7 @@
     },
     "nixos-cli": {
       "inputs": {
-        "flake-compat": "flake-compat_2",
+        "flake-compat": "flake-compat_4",
         "flake-parts": "flake-parts_4",
         "nixpkgs": [
           "nixpkgs-unstable"
@@ -1364,7 +1616,7 @@
     },
     "nixos-hardware": {
       "inputs": {
-        "nixpkgs": "nixpkgs_5"
+        "nixpkgs": "nixpkgs_7"
       },
       "locked": {
         "lastModified": 1794906521,
@@ -1414,6 +1666,22 @@
     },
     "nixos-unstable_3": {
       "locked": {
+        "lastModified": 1794537146,
+        "narHash": "sha256-Wpz/7x/YWnDIBu7yj6ixe8j6fIMsidd9Y+o1PqPF3iM=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "d5cc6833999746cffdfe0598f7bc801a57b887a9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixos-unstable_4": {
+      "locked": {
         "lastModified": 1792502884,
         "narHash": "sha256-IoNisKcGbUjdd45qCqywGMCYmZ5EnkxezvLII0FWwNA=",
         "owner": "NixOS",
@@ -1430,7 +1698,7 @@
     },
     "nixos-wsl": {
       "inputs": {
-        "flake-compat": "flake-compat_3",
+        "flake-compat": "flake-compat_5",
         "nixpkgs": [
           "nixpkgs"
         ]
@@ -1543,18 +1811,34 @@
       }
     },
     "nixpkgs-unstable_2": {
+      "locked": {
+        "lastModified": 1794946568,
+        "narHash": "sha256-eFuApG80o0TUtxxhq/AJfhvwKkw4qZ6qWSKirdosqUM=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "1a0edf75b9944e5151878948de08dc0683997307",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "master",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs-unstable_3": {
       "inputs": {
-        "claude-desktop": "claude-desktop_2",
-        "fupdate": "fupdate_2",
-        "giglab-dev": "giglab-dev_2",
-        "gigvim": "gigvim_2",
-        "home-manager": "home-manager_2",
-        "nixos-2605": "nixos-2605_2",
+        "claude-desktop": "claude-desktop_3",
+        "fupdate": "fupdate_3",
+        "giglab-dev": "giglab-dev_3",
+        "gigvim": "gigvim_3",
+        "home-manager": "home-manager_3",
+        "nixos-2605": "nixos-2605_3",
         "nixos-stable": [
           "nixpkgs-unstable",
           "nixos-2605"
         ],
-        "nixos-unstable": "nixos-unstable_2",
+        "nixos-unstable": "nixos-unstable_3",
         "nixpkgs": [
           "nixpkgs-unstable",
           "nixos-unstable"
@@ -1563,27 +1847,27 @@
           "nixpkgs-unstable",
           "nixpkgs-unstable"
         ],
-        "nixpkgs-unstable": "nixpkgs-unstable_3",
-        "pre-commit-hooks": "pre-commit-hooks_2",
-        "roll-flow": "roll-flow_2",
-        "roll-flow-0_2_10": "roll-flow-0_2_10_2",
-        "roll-flow-0_2_11": "roll-flow-0_2_11_2",
-        "roll-flow-0_2_12-dev": "roll-flow-0_2_12-dev_2",
-        "roll-flow-0_2_13": "roll-flow-0_2_13_2",
-        "roll-flow-0_2_14": "roll-flow-0_2_14_2",
-        "roll-flow-0_2_15": "roll-flow-0_2_15_2",
-        "roll-flow-0_2_16": "roll-flow-0_2_16_2",
-        "roll-flow-0_2_17": "roll-flow-0_2_17_2",
-        "roll-flow-0_2_18": "roll-flow-0_2_18_2",
-        "roll-flow-0_2_19": "roll-flow-0_2_19_2",
-        "roll-flow-0_2_20": "roll-flow-0_2_20_2",
-        "roll-flow-0_2_21": "roll-flow-0_2_21_2",
-        "roll-flow-0_2_5": "roll-flow-0_2_5_2",
-        "roll-flow-0_2_6-dev": "roll-flow-0_2_6-dev_2",
-        "roll-flow-0_2_7": "roll-flow-0_2_7_2",
-        "roll-flow-0_2_8": "roll-flow-0_2_8_2",
-        "roll-flow-0_2_9": "roll-flow-0_2_9_2",
-        "roll-flow-0_2_9-dev": "roll-flow-0_2_9-dev_2"
+        "nixpkgs-unstable": "nixpkgs-unstable_4",
+        "pre-commit-hooks": "pre-commit-hooks_3",
+        "roll-flow": "roll-flow_3",
+        "roll-flow-0_2_10": "roll-flow-0_2_10_3",
+        "roll-flow-0_2_11": "roll-flow-0_2_11_3",
+        "roll-flow-0_2_12-dev": "roll-flow-0_2_12-dev_3",
+        "roll-flow-0_2_13": "roll-flow-0_2_13_3",
+        "roll-flow-0_2_14": "roll-flow-0_2_14_3",
+        "roll-flow-0_2_15": "roll-flow-0_2_15_3",
+        "roll-flow-0_2_16": "roll-flow-0_2_16_3",
+        "roll-flow-0_2_17": "roll-flow-0_2_17_3",
+        "roll-flow-0_2_18": "roll-flow-0_2_18_3",
+        "roll-flow-0_2_19": "roll-flow-0_2_19_3",
+        "roll-flow-0_2_20": "roll-flow-0_2_20_3",
+        "roll-flow-0_2_21": "roll-flow-0_2_21_3",
+        "roll-flow-0_2_5": "roll-flow-0_2_5_3",
+        "roll-flow-0_2_6-dev": "roll-flow-0_2_6-dev_3",
+        "roll-flow-0_2_7": "roll-flow-0_2_7_3",
+        "roll-flow-0_2_8": "roll-flow-0_2_8_3",
+        "roll-flow-0_2_9": "roll-flow-0_2_9_3",
+        "roll-flow-0_2_9-dev": "roll-flow-0_2_9-dev_3"
       },
       "locked": {
         "lastModified": 1796073286,
@@ -1600,7 +1884,7 @@
         "url": "https://github.com/gignsky/gigpkgs"
       }
     },
-    "nixpkgs-unstable_3": {
+    "nixpkgs-unstable_4": {
       "locked": {
         "lastModified": 1794946568,
         "narHash": "sha256-eFuApG80o0TUtxxhq/AJfhvwKkw4qZ6qWSKirdosqUM=",
@@ -1616,7 +1900,7 @@
         "type": "github"
       }
     },
-    "nixpkgs-unstable_4": {
+    "nixpkgs-unstable_5": {
       "locked": {
         "lastModified": 1792696647,
         "narHash": "sha256-QnG/hJimzwnD8T30S+Wrf+Wl7vhQkuUiTejulcupT7A=",
@@ -1649,6 +1933,78 @@
       }
     },
     "nixpkgs_11": {
+      "inputs": {
+        "claude-desktop": "claude-desktop_4",
+        "fupdate": "fupdate_4",
+        "giglab-dev": "giglab-dev_4",
+        "gigvim": "gigvim_4",
+        "home-manager": "home-manager_4",
+        "nixos-2605": "nixos-2605_4",
+        "nixos-stable": [
+          "ready-room",
+          "nixpkgs",
+          "nixos-2605"
+        ],
+        "nixos-unstable": "nixos-unstable_4",
+        "nixpkgs": [
+          "ready-room",
+          "nixpkgs",
+          "nixpkgs-unstable"
+        ],
+        "nixpkgs-master": [
+          "ready-room",
+          "nixpkgs",
+          "nixpkgs-unstable"
+        ],
+        "nixpkgs-unstable": "nixpkgs-unstable_5",
+        "pre-commit-hooks": "pre-commit-hooks_4",
+        "roll-flow": "roll-flow_4",
+        "roll-flow-0_2_10": "roll-flow-0_2_10_4",
+        "roll-flow-0_2_11": "roll-flow-0_2_11_4",
+        "roll-flow-0_2_12-dev": "roll-flow-0_2_12-dev_4",
+        "roll-flow-0_2_13": "roll-flow-0_2_13_4",
+        "roll-flow-0_2_14": "roll-flow-0_2_14_4",
+        "roll-flow-0_2_15": "roll-flow-0_2_15_4",
+        "roll-flow-0_2_16": "roll-flow-0_2_16_4",
+        "roll-flow-0_2_5": "roll-flow-0_2_5_4",
+        "roll-flow-0_2_6-dev": "roll-flow-0_2_6-dev_4",
+        "roll-flow-0_2_7": "roll-flow-0_2_7_4",
+        "roll-flow-0_2_8": "roll-flow-0_2_8_4",
+        "roll-flow-0_2_9": "roll-flow-0_2_9_4",
+        "roll-flow-0_2_9-dev": "roll-flow-0_2_9-dev_4"
+      },
+      "locked": {
+        "lastModified": 1793308785,
+        "narHash": "sha256-OAnZanRX+rtUA75qxu/BDviRl6u65GzCaU08CZey2Ug=",
+        "owner": "gignsky",
+        "repo": "gigpkgs",
+        "rev": "e0983addddc7bb19a9c4481fb6b62b615420cb8c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gignsky",
+        "ref": "gigpkgs-unstable",
+        "repo": "gigpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_12": {
+      "locked": {
+        "lastModified": 1695145219,
+        "narHash": "sha256-Eoe9IHbvmo5wEDeJXKFOpKUwxYJIOxKUesounVccNYk=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "5ba549eafcf3e33405e5f66decd1a72356632b96",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_13": {
       "locked": {
         "lastModified": 1791260994,
         "narHash": "sha256-Miqqk/ammqnTUxaoCyvtwoPeLbI1ksFyLxi/CazZpWY=",
@@ -1664,7 +2020,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_12": {
+    "nixpkgs_14": {
       "locked": {
         "lastModified": 1754340878,
         "narHash": "sha256-lgmUyVQL9tSnvvIvBp7x1euhkkCho7n3TMzgjdvgPoU=",
@@ -1697,48 +2053,6 @@
       }
     },
     "nixpkgs_3": {
-      "locked": {
-        "lastModified": 1794386569,
-        "narHash": "sha256-W60urNAgQVS8bhNWH0bQsYoiagds8m38oTDUjEOM9FE=",
-        "rev": "d4f25a3e562008648d45bcf2d70bcc7422cad84e",
-        "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1117658.d4f25a3e5620/nixexprs.tar.zst?lastModified=1794386569&rev=d4f25a3e562008648d45bcf2d70bcc7422cad84e"
-      },
-      "original": {
-        "type": "tarball",
-        "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
-      }
-    },
-    "nixpkgs_4": {
-      "locked": {
-        "lastModified": 1762596750,
-        "narHash": "sha256-rXXuz51Bq7DHBlfIjN7jO8Bu3du5TV+3DSADBX7/9YQ=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "b6a8526db03f735b89dd5ff348f53f752e7ddc8e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nixos",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "nixpkgs_5": {
-      "locked": {
-        "lastModified": 1789546076,
-        "narHash": "sha256-vWkSk5bbfTqdtMoSgD9FshACO8JCvXTFi+3cqEp0mH0=",
-        "rev": "b1b875982b17dabde9b4a37f3e229e74913e6db3",
-        "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1074753.b1b875982b17/nixexprs.tar.xz"
-      },
-      "original": {
-        "type": "tarball",
-        "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
-      }
-    },
-    "nixpkgs_6": {
       "inputs": {
         "claude-desktop": "claude-desktop",
         "fupdate": "fupdate",
@@ -1747,15 +2061,18 @@
         "home-manager": "home-manager",
         "nixos-2605": "nixos-2605",
         "nixos-stable": [
+          "living-world",
           "nixpkgs",
           "nixos-2605"
         ],
         "nixos-unstable": "nixos-unstable",
         "nixpkgs": [
+          "living-world",
           "nixpkgs",
-          "nixos-2605"
+          "nixpkgs-unstable"
         ],
         "nixpkgs-master": [
+          "living-world",
           "nixpkgs",
           "nixpkgs-unstable"
         ],
@@ -1782,6 +2099,122 @@
         "roll-flow-0_2_9-dev": "roll-flow-0_2_9-dev"
       },
       "locked": {
+        "lastModified": 1796073930,
+        "narHash": "sha256-sdcYlx5RZ6tAsqUBPbjFCTFVt/MweC7oOULjZygjghU=",
+        "owner": "gignsky",
+        "repo": "gigpkgs",
+        "rev": "aa136e5bf2554e94bd21a39690b866f866c871b3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gignsky",
+        "ref": "gigpkgs-unstable",
+        "repo": "gigpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_4": {
+      "locked": {
+        "lastModified": 1695145219,
+        "narHash": "sha256-Eoe9IHbvmo5wEDeJXKFOpKUwxYJIOxKUesounVccNYk=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "5ba549eafcf3e33405e5f66decd1a72356632b96",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_5": {
+      "locked": {
+        "lastModified": 1794386569,
+        "narHash": "sha256-W60urNAgQVS8bhNWH0bQsYoiagds8m38oTDUjEOM9FE=",
+        "rev": "d4f25a3e562008648d45bcf2d70bcc7422cad84e",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1117658.d4f25a3e5620/nixexprs.tar.zst?lastModified=1794386569&rev=d4f25a3e562008648d45bcf2d70bcc7422cad84e"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
+      }
+    },
+    "nixpkgs_6": {
+      "locked": {
+        "lastModified": 1762596750,
+        "narHash": "sha256-rXXuz51Bq7DHBlfIjN7jO8Bu3du5TV+3DSADBX7/9YQ=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "b6a8526db03f735b89dd5ff348f53f752e7ddc8e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_7": {
+      "locked": {
+        "lastModified": 1789546076,
+        "narHash": "sha256-vWkSk5bbfTqdtMoSgD9FshACO8JCvXTFi+3cqEp0mH0=",
+        "rev": "b1b875982b17dabde9b4a37f3e229e74913e6db3",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1074753.b1b875982b17/nixexprs.tar.xz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
+      }
+    },
+    "nixpkgs_8": {
+      "inputs": {
+        "claude-desktop": "claude-desktop_2",
+        "fupdate": "fupdate_2",
+        "giglab-dev": "giglab-dev_2",
+        "gigvim": "gigvim_2",
+        "home-manager": "home-manager_2",
+        "nixos-2605": "nixos-2605_2",
+        "nixos-stable": [
+          "nixpkgs",
+          "nixos-2605"
+        ],
+        "nixos-unstable": "nixos-unstable_2",
+        "nixpkgs": [
+          "nixpkgs",
+          "nixos-2605"
+        ],
+        "nixpkgs-master": [
+          "nixpkgs",
+          "nixpkgs-unstable"
+        ],
+        "nixpkgs-unstable": "nixpkgs-unstable_2",
+        "pre-commit-hooks": "pre-commit-hooks_2",
+        "roll-flow": "roll-flow_2",
+        "roll-flow-0_2_10": "roll-flow-0_2_10_2",
+        "roll-flow-0_2_11": "roll-flow-0_2_11_2",
+        "roll-flow-0_2_12-dev": "roll-flow-0_2_12-dev_2",
+        "roll-flow-0_2_13": "roll-flow-0_2_13_2",
+        "roll-flow-0_2_14": "roll-flow-0_2_14_2",
+        "roll-flow-0_2_15": "roll-flow-0_2_15_2",
+        "roll-flow-0_2_16": "roll-flow-0_2_16_2",
+        "roll-flow-0_2_17": "roll-flow-0_2_17_2",
+        "roll-flow-0_2_18": "roll-flow-0_2_18_2",
+        "roll-flow-0_2_19": "roll-flow-0_2_19_2",
+        "roll-flow-0_2_20": "roll-flow-0_2_20_2",
+        "roll-flow-0_2_21": "roll-flow-0_2_21_2",
+        "roll-flow-0_2_5": "roll-flow-0_2_5_2",
+        "roll-flow-0_2_6-dev": "roll-flow-0_2_6-dev_2",
+        "roll-flow-0_2_7": "roll-flow-0_2_7_2",
+        "roll-flow-0_2_8": "roll-flow-0_2_8_2",
+        "roll-flow-0_2_9": "roll-flow-0_2_9_2",
+        "roll-flow-0_2_9-dev": "roll-flow-0_2_9-dev_2"
+      },
+      "locked": {
         "lastModified": 1796073921,
         "narHash": "sha256-B9AS8TJ3astDN0Hb8K3/ca54QmsI7Q61MI4YN1kqRVs=",
         "ref": "gigos-2605",
@@ -1796,99 +2229,28 @@
         "url": "https://github.com/gignsky/gigpkgs"
       }
     },
-    "nixpkgs_7": {
-      "locked": {
-        "lastModified": 1695145219,
-        "narHash": "sha256-Eoe9IHbvmo5wEDeJXKFOpKUwxYJIOxKUesounVccNYk=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "5ba549eafcf3e33405e5f66decd1a72356632b96",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nixos",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "nixpkgs_8": {
-      "locked": {
-        "lastModified": 1695145219,
-        "narHash": "sha256-Eoe9IHbvmo5wEDeJXKFOpKUwxYJIOxKUesounVccNYk=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "5ba549eafcf3e33405e5f66decd1a72356632b96",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nixos",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
     "nixpkgs_9": {
-      "inputs": {
-        "claude-desktop": "claude-desktop_3",
-        "fupdate": "fupdate_3",
-        "giglab-dev": "giglab-dev_3",
-        "gigvim": "gigvim_3",
-        "home-manager": "home-manager_3",
-        "nixos-2605": "nixos-2605_3",
-        "nixos-stable": [
-          "ready-room",
-          "nixpkgs",
-          "nixos-2605"
-        ],
-        "nixos-unstable": "nixos-unstable_3",
-        "nixpkgs": [
-          "ready-room",
-          "nixpkgs",
-          "nixpkgs-unstable"
-        ],
-        "nixpkgs-master": [
-          "ready-room",
-          "nixpkgs",
-          "nixpkgs-unstable"
-        ],
-        "nixpkgs-unstable": "nixpkgs-unstable_4",
-        "pre-commit-hooks": "pre-commit-hooks_3",
-        "roll-flow": "roll-flow_3",
-        "roll-flow-0_2_10": "roll-flow-0_2_10_3",
-        "roll-flow-0_2_11": "roll-flow-0_2_11_3",
-        "roll-flow-0_2_12-dev": "roll-flow-0_2_12-dev_3",
-        "roll-flow-0_2_13": "roll-flow-0_2_13_3",
-        "roll-flow-0_2_14": "roll-flow-0_2_14_3",
-        "roll-flow-0_2_15": "roll-flow-0_2_15_3",
-        "roll-flow-0_2_16": "roll-flow-0_2_16_3",
-        "roll-flow-0_2_5": "roll-flow-0_2_5_3",
-        "roll-flow-0_2_6-dev": "roll-flow-0_2_6-dev_3",
-        "roll-flow-0_2_7": "roll-flow-0_2_7_3",
-        "roll-flow-0_2_8": "roll-flow-0_2_8_3",
-        "roll-flow-0_2_9": "roll-flow-0_2_9_3",
-        "roll-flow-0_2_9-dev": "roll-flow-0_2_9-dev_3"
-      },
       "locked": {
-        "lastModified": 1793308785,
-        "narHash": "sha256-OAnZanRX+rtUA75qxu/BDviRl6u65GzCaU08CZey2Ug=",
-        "owner": "gignsky",
-        "repo": "gigpkgs",
-        "rev": "e0983addddc7bb19a9c4481fb6b62b615420cb8c",
+        "lastModified": 1695145219,
+        "narHash": "sha256-Eoe9IHbvmo5wEDeJXKFOpKUwxYJIOxKUesounVccNYk=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "5ba549eafcf3e33405e5f66decd1a72356632b96",
         "type": "github"
       },
       "original": {
-        "owner": "gignsky",
-        "ref": "gigpkgs-unstable",
-        "repo": "gigpkgs",
+        "owner": "nixos",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
         "type": "github"
       }
     },
     "nvf": {
       "inputs": {
-        "flake-compat": "flake-compat_4",
+        "flake-compat": "flake-compat",
         "mnw": "mnw",
         "nixpkgs": [
+          "living-world",
           "nixpkgs",
           "gigvim",
           "nixpkgs"
@@ -1913,7 +2275,7 @@
         "flake-compat": "flake-compat_6",
         "mnw": "mnw_2",
         "nixpkgs": [
-          "nixpkgs-unstable",
+          "nixpkgs",
           "gigvim",
           "nixpkgs"
         ]
@@ -1935,8 +2297,32 @@
     "nvf_3": {
       "inputs": {
         "flake-compat": "flake-compat_8",
-        "flake-parts": "flake-parts_5",
         "mnw": "mnw_3",
+        "nixpkgs": [
+          "nixpkgs-unstable",
+          "gigvim",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794049908,
+        "narHash": "sha256-K1rzAlksFZWJ0JQfB9kIEFIp9N+pzZs9881Va5LmytY=",
+        "owner": "NotAShelf",
+        "repo": "nvf",
+        "rev": "d36cd373c5636f9a97c228ffaaec857383d88cbc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NotAShelf",
+        "repo": "nvf",
+        "type": "github"
+      }
+    },
+    "nvf_4": {
+      "inputs": {
+        "flake-compat": "flake-compat_10",
+        "flake-parts": "flake-parts_5",
+        "mnw": "mnw_4",
         "ndg": "ndg",
         "nixpkgs": [
           "ready-room",
@@ -1944,7 +2330,7 @@
           "gigvim",
           "nixpkgs"
         ],
-        "systems": "systems_9"
+        "systems": "systems_11"
       },
       "locked": {
         "lastModified": 1780042000,
@@ -1987,8 +2373,9 @@
     },
     "pre-commit-hooks": {
       "inputs": {
-        "flake-compat": "flake-compat_5",
+        "flake-compat": "flake-compat_2",
         "nixpkgs": [
+          "living-world",
           "nixpkgs",
           "nixpkgs"
         ]
@@ -2011,7 +2398,7 @@
       "inputs": {
         "flake-compat": "flake-compat_7",
         "nixpkgs": [
-          "nixpkgs-unstable",
+          "nixpkgs",
           "nixpkgs"
         ]
       },
@@ -2032,6 +2419,28 @@
     "pre-commit-hooks_3": {
       "inputs": {
         "flake-compat": "flake-compat_9",
+        "nixpkgs": [
+          "nixpkgs-unstable",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1793686154,
+        "narHash": "sha256-Zb/0L3soxrkfcrywpfp0J++0WFLB3tzh0Xtx9up+VNc=",
+        "owner": "cachix",
+        "repo": "git-hooks.nix",
+        "rev": "204b6977e00caac19e2313015a598543ca7be150",
+        "type": "github"
+      },
+      "original": {
+        "owner": "cachix",
+        "repo": "git-hooks.nix",
+        "type": "github"
+      }
+    },
+    "pre-commit-hooks_4": {
+      "inputs": {
+        "flake-compat": "flake-compat_11",
         "nixpkgs": [
           "ready-room",
           "nixpkgs",
@@ -2071,7 +2480,7 @@
     "ready-room": {
       "inputs": {
         "crane": "crane_2",
-        "nixpkgs": "nixpkgs_9"
+        "nixpkgs": "nixpkgs_11"
       },
       "locked": {
         "lastModified": 1797285259,
@@ -2091,7 +2500,7 @@
     "ripae": {
       "inputs": {
         "crane": "crane_3",
-        "flake-utils": "flake-utils_9",
+        "flake-utils": "flake-utils_11",
         "nixpkgs": [
           "nixpkgs"
         ],
@@ -2115,10 +2524,12 @@
     "roll-flow": {
       "inputs": {
         "nixpkgs": [
+          "living-world",
           "nixpkgs",
           "nixpkgs-unstable"
         ],
         "pre-commit-hooks": [
+          "living-world",
           "nixpkgs",
           "pre-commit-hooks"
         ]
@@ -2141,6 +2552,34 @@
     "roll-flow-0_2_10": {
       "inputs": {
         "nixpkgs": [
+          "living-world",
+          "nixpkgs",
+          "nixpkgs-unstable"
+        ],
+        "pre-commit-hooks": [
+          "living-world",
+          "nixpkgs",
+          "pre-commit-hooks"
+        ]
+      },
+      "locked": {
+        "lastModified": 1791874048,
+        "narHash": "sha256-8mtg4aJRxj5dOnLHcDaMQs4RyAWmdTRrWbUbHBEvSf4=",
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "16b516238a9d4f041c02ce6f049665332bd341bb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "16b516238a9d4f041c02ce6f049665332bd341bb",
+        "type": "github"
+      }
+    },
+    "roll-flow-0_2_10_2": {
+      "inputs": {
+        "nixpkgs": [
           "nixpkgs",
           "nixpkgs-unstable"
         ],
@@ -2164,7 +2603,7 @@
         "type": "github"
       }
     },
-    "roll-flow-0_2_10_2": {
+    "roll-flow-0_2_10_3": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs-unstable",
@@ -2190,7 +2629,7 @@
         "type": "github"
       }
     },
-    "roll-flow-0_2_10_3": {
+    "roll-flow-0_2_10_4": {
       "inputs": {
         "nixpkgs": [
           "ready-room",
@@ -2221,6 +2660,34 @@
     "roll-flow-0_2_11": {
       "inputs": {
         "nixpkgs": [
+          "living-world",
+          "nixpkgs",
+          "nixpkgs-unstable"
+        ],
+        "pre-commit-hooks": [
+          "living-world",
+          "nixpkgs",
+          "pre-commit-hooks"
+        ]
+      },
+      "locked": {
+        "lastModified": 1791875216,
+        "narHash": "sha256-cHLXZLC5J0kx8sSWfAoqyu8ijUd3ZgnRB1awDh0uWtY=",
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "ef98701c006cf8693038485a6be227ad1d501fe8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "ef98701c006cf8693038485a6be227ad1d501fe8",
+        "type": "github"
+      }
+    },
+    "roll-flow-0_2_11_2": {
+      "inputs": {
+        "nixpkgs": [
           "nixpkgs",
           "nixpkgs-unstable"
         ],
@@ -2244,7 +2711,7 @@
         "type": "github"
       }
     },
-    "roll-flow-0_2_11_2": {
+    "roll-flow-0_2_11_3": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs-unstable",
@@ -2270,7 +2737,7 @@
         "type": "github"
       }
     },
-    "roll-flow-0_2_11_3": {
+    "roll-flow-0_2_11_4": {
       "inputs": {
         "nixpkgs": [
           "ready-room",
@@ -2301,6 +2768,34 @@
     "roll-flow-0_2_12-dev": {
       "inputs": {
         "nixpkgs": [
+          "living-world",
+          "nixpkgs",
+          "nixpkgs-unstable"
+        ],
+        "pre-commit-hooks": [
+          "living-world",
+          "nixpkgs",
+          "pre-commit-hooks"
+        ]
+      },
+      "locked": {
+        "lastModified": 1792517448,
+        "narHash": "sha256-pRctMVv8oJp40V9x7ysW4kof6eFAI0MrlWvPpzLbyq8=",
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "8fb70226565442e2326ede9d7c0c658764c34045",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "8fb70226565442e2326ede9d7c0c658764c34045",
+        "type": "github"
+      }
+    },
+    "roll-flow-0_2_12-dev_2": {
+      "inputs": {
+        "nixpkgs": [
           "nixpkgs",
           "nixpkgs-unstable"
         ],
@@ -2324,7 +2819,7 @@
         "type": "github"
       }
     },
-    "roll-flow-0_2_12-dev_2": {
+    "roll-flow-0_2_12-dev_3": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs-unstable",
@@ -2350,7 +2845,7 @@
         "type": "github"
       }
     },
-    "roll-flow-0_2_12-dev_3": {
+    "roll-flow-0_2_12-dev_4": {
       "inputs": {
         "nixpkgs": [
           "ready-room",
@@ -2381,6 +2876,34 @@
     "roll-flow-0_2_13": {
       "inputs": {
         "nixpkgs": [
+          "living-world",
+          "nixpkgs",
+          "nixpkgs-unstable"
+        ],
+        "pre-commit-hooks": [
+          "living-world",
+          "nixpkgs",
+          "pre-commit-hooks"
+        ]
+      },
+      "locked": {
+        "lastModified": 1792706401,
+        "narHash": "sha256-iteqmqruI/3Vtms9wDKOp7mpvhcXzjwwCqrmXzwi/Y0=",
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "9985941dfb459ddfb8f5987e1310650c6878423a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "9985941dfb459ddfb8f5987e1310650c6878423a",
+        "type": "github"
+      }
+    },
+    "roll-flow-0_2_13_2": {
+      "inputs": {
+        "nixpkgs": [
           "nixpkgs",
           "nixpkgs-unstable"
         ],
@@ -2404,7 +2927,7 @@
         "type": "github"
       }
     },
-    "roll-flow-0_2_13_2": {
+    "roll-flow-0_2_13_3": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs-unstable",
@@ -2430,7 +2953,7 @@
         "type": "github"
       }
     },
-    "roll-flow-0_2_13_3": {
+    "roll-flow-0_2_13_4": {
       "inputs": {
         "nixpkgs": [
           "ready-room",
@@ -2461,6 +2984,34 @@
     "roll-flow-0_2_14": {
       "inputs": {
         "nixpkgs": [
+          "living-world",
+          "nixpkgs",
+          "nixpkgs-unstable"
+        ],
+        "pre-commit-hooks": [
+          "living-world",
+          "nixpkgs",
+          "pre-commit-hooks"
+        ]
+      },
+      "locked": {
+        "lastModified": 1793303458,
+        "narHash": "sha256-4cnzYPtMBEkvbSqkKKktFB/A+Jz00hUCt/3WF5VYZGM=",
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "c41971dca4693053a71881a30f84a00615194e79",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "c41971dca4693053a71881a30f84a00615194e79",
+        "type": "github"
+      }
+    },
+    "roll-flow-0_2_14_2": {
+      "inputs": {
+        "nixpkgs": [
           "nixpkgs",
           "nixpkgs-unstable"
         ],
@@ -2484,7 +3035,7 @@
         "type": "github"
       }
     },
-    "roll-flow-0_2_14_2": {
+    "roll-flow-0_2_14_3": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs-unstable",
@@ -2510,7 +3061,7 @@
         "type": "github"
       }
     },
-    "roll-flow-0_2_14_3": {
+    "roll-flow-0_2_14_4": {
       "inputs": {
         "nixpkgs": [
           "ready-room",
@@ -2541,6 +3092,34 @@
     "roll-flow-0_2_15": {
       "inputs": {
         "nixpkgs": [
+          "living-world",
+          "nixpkgs",
+          "nixpkgs-unstable"
+        ],
+        "pre-commit-hooks": [
+          "living-world",
+          "nixpkgs",
+          "pre-commit-hooks"
+        ]
+      },
+      "locked": {
+        "lastModified": 1793306904,
+        "narHash": "sha256-rD22BY4SwNbh8ypzjf43A037RCZx5Qh8K0q9DQU/UfI=",
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "21c28318eaba43b36d26064a98eade8cb0797548",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "21c28318eaba43b36d26064a98eade8cb0797548",
+        "type": "github"
+      }
+    },
+    "roll-flow-0_2_15_2": {
+      "inputs": {
+        "nixpkgs": [
           "nixpkgs",
           "nixpkgs-unstable"
         ],
@@ -2564,7 +3143,7 @@
         "type": "github"
       }
     },
-    "roll-flow-0_2_15_2": {
+    "roll-flow-0_2_15_3": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs-unstable",
@@ -2590,7 +3169,7 @@
         "type": "github"
       }
     },
-    "roll-flow-0_2_15_3": {
+    "roll-flow-0_2_15_4": {
       "inputs": {
         "nixpkgs": [
           "ready-room",
@@ -2621,6 +3200,34 @@
     "roll-flow-0_2_16": {
       "inputs": {
         "nixpkgs": [
+          "living-world",
+          "nixpkgs",
+          "nixpkgs-unstable"
+        ],
+        "pre-commit-hooks": [
+          "living-world",
+          "nixpkgs",
+          "pre-commit-hooks"
+        ]
+      },
+      "locked": {
+        "lastModified": 1793308497,
+        "narHash": "sha256-r5IGiWUNeWBb3QnzM88ndzGN11D0fU7xQC7hCSMnzwI=",
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "d11d0e0563be8e6c556eb40b21f9598b12f266ad",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "d11d0e0563be8e6c556eb40b21f9598b12f266ad",
+        "type": "github"
+      }
+    },
+    "roll-flow-0_2_16_2": {
+      "inputs": {
+        "nixpkgs": [
           "nixpkgs",
           "nixpkgs-unstable"
         ],
@@ -2644,7 +3251,7 @@
         "type": "github"
       }
     },
-    "roll-flow-0_2_16_2": {
+    "roll-flow-0_2_16_3": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs-unstable",
@@ -2670,7 +3277,7 @@
         "type": "github"
       }
     },
-    "roll-flow-0_2_16_3": {
+    "roll-flow-0_2_16_4": {
       "inputs": {
         "nixpkgs": [
           "ready-room",
@@ -2701,6 +3308,34 @@
     "roll-flow-0_2_17": {
       "inputs": {
         "nixpkgs": [
+          "living-world",
+          "nixpkgs",
+          "nixpkgs-unstable"
+        ],
+        "pre-commit-hooks": [
+          "living-world",
+          "nixpkgs",
+          "pre-commit-hooks"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794190933,
+        "narHash": "sha256-UuGYRXZw3vTs//pw/8Q3MeSRorE2vhlOQFk1PSjW9s8=",
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "6372c5544f387b4a00af9f735a7ec9d10de117d1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "6372c5544f387b4a00af9f735a7ec9d10de117d1",
+        "type": "github"
+      }
+    },
+    "roll-flow-0_2_17_2": {
+      "inputs": {
+        "nixpkgs": [
           "nixpkgs",
           "nixpkgs-unstable"
         ],
@@ -2724,7 +3359,7 @@
         "type": "github"
       }
     },
-    "roll-flow-0_2_17_2": {
+    "roll-flow-0_2_17_3": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs-unstable",
@@ -2753,6 +3388,34 @@
     "roll-flow-0_2_18": {
       "inputs": {
         "nixpkgs": [
+          "living-world",
+          "nixpkgs",
+          "nixpkgs-unstable"
+        ],
+        "pre-commit-hooks": [
+          "living-world",
+          "nixpkgs",
+          "pre-commit-hooks"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794355857,
+        "narHash": "sha256-QlWpUEQivFQ7Gpc5qSqLxBaci72n1BUzXrH65aaZYWs=",
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "4da93ca3728e129f1af2a9f71f0d8dec5f5ce878",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "4da93ca3728e129f1af2a9f71f0d8dec5f5ce878",
+        "type": "github"
+      }
+    },
+    "roll-flow-0_2_18_2": {
+      "inputs": {
+        "nixpkgs": [
           "nixpkgs",
           "nixpkgs-unstable"
         ],
@@ -2776,7 +3439,7 @@
         "type": "github"
       }
     },
-    "roll-flow-0_2_18_2": {
+    "roll-flow-0_2_18_3": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs-unstable",
@@ -2805,6 +3468,34 @@
     "roll-flow-0_2_19": {
       "inputs": {
         "nixpkgs": [
+          "living-world",
+          "nixpkgs",
+          "nixpkgs-unstable"
+        ],
+        "pre-commit-hooks": [
+          "living-world",
+          "nixpkgs",
+          "pre-commit-hooks"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794370376,
+        "narHash": "sha256-IqiqF53/i+77pa3XW6p7QlNVTjtXTgh0yvzcPO5AF98=",
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "e64d7471a583b2a0743e51040462c85f8a975acb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "e64d7471a583b2a0743e51040462c85f8a975acb",
+        "type": "github"
+      }
+    },
+    "roll-flow-0_2_19_2": {
+      "inputs": {
+        "nixpkgs": [
           "nixpkgs",
           "nixpkgs-unstable"
         ],
@@ -2828,7 +3519,7 @@
         "type": "github"
       }
     },
-    "roll-flow-0_2_19_2": {
+    "roll-flow-0_2_19_3": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs-unstable",
@@ -2857,6 +3548,34 @@
     "roll-flow-0_2_20": {
       "inputs": {
         "nixpkgs": [
+          "living-world",
+          "nixpkgs",
+          "nixpkgs-unstable"
+        ],
+        "pre-commit-hooks": [
+          "living-world",
+          "nixpkgs",
+          "pre-commit-hooks"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795197898,
+        "narHash": "sha256-5gWYGh9dFEmHEko67kNruIktZbcAYEzj2o5ZmGHv4sI=",
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "4584c087d9cc36d38e058dca0b5d274c9ffa79dd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "4584c087d9cc36d38e058dca0b5d274c9ffa79dd",
+        "type": "github"
+      }
+    },
+    "roll-flow-0_2_20_2": {
+      "inputs": {
+        "nixpkgs": [
           "nixpkgs",
           "nixpkgs-unstable"
         ],
@@ -2880,7 +3599,7 @@
         "type": "github"
       }
     },
-    "roll-flow-0_2_20_2": {
+    "roll-flow-0_2_20_3": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs-unstable",
@@ -2909,6 +3628,34 @@
     "roll-flow-0_2_21": {
       "inputs": {
         "nixpkgs": [
+          "living-world",
+          "nixpkgs",
+          "nixpkgs-unstable"
+        ],
+        "pre-commit-hooks": [
+          "living-world",
+          "nixpkgs",
+          "pre-commit-hooks"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795482441,
+        "narHash": "sha256-7RUYmbZS4dLgX4c0iwEwK3lNtIOp2jw/rpQsn23u5d8=",
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "3cdd833f156d8c47474ff9b6b5f195c79763cb30",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "3cdd833f156d8c47474ff9b6b5f195c79763cb30",
+        "type": "github"
+      }
+    },
+    "roll-flow-0_2_21_2": {
+      "inputs": {
+        "nixpkgs": [
           "nixpkgs",
           "nixpkgs-unstable"
         ],
@@ -2932,7 +3679,7 @@
         "type": "github"
       }
     },
-    "roll-flow-0_2_21_2": {
+    "roll-flow-0_2_21_3": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs-unstable",
@@ -2961,6 +3708,34 @@
     "roll-flow-0_2_5": {
       "inputs": {
         "nixpkgs": [
+          "living-world",
+          "nixpkgs",
+          "nixpkgs-unstable"
+        ],
+        "pre-commit-hooks": [
+          "living-world",
+          "nixpkgs",
+          "pre-commit-hooks"
+        ]
+      },
+      "locked": {
+        "lastModified": 1790884044,
+        "narHash": "sha256-FaVQevwPpzlLQVBgzBbCrGlh27vrpGW+UlGcdHr0inI=",
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "15683995d37e93f90e991303ccfa111f37fe51fb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "15683995d37e93f90e991303ccfa111f37fe51fb",
+        "type": "github"
+      }
+    },
+    "roll-flow-0_2_5_2": {
+      "inputs": {
+        "nixpkgs": [
           "nixpkgs",
           "nixpkgs-unstable"
         ],
@@ -2984,7 +3759,7 @@
         "type": "github"
       }
     },
-    "roll-flow-0_2_5_2": {
+    "roll-flow-0_2_5_3": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs-unstable",
@@ -3010,7 +3785,7 @@
         "type": "github"
       }
     },
-    "roll-flow-0_2_5_3": {
+    "roll-flow-0_2_5_4": {
       "inputs": {
         "nixpkgs": [
           "ready-room",
@@ -3041,6 +3816,34 @@
     "roll-flow-0_2_6-dev": {
       "inputs": {
         "nixpkgs": [
+          "living-world",
+          "nixpkgs",
+          "nixpkgs-unstable"
+        ],
+        "pre-commit-hooks": [
+          "living-world",
+          "nixpkgs",
+          "pre-commit-hooks"
+        ]
+      },
+      "locked": {
+        "lastModified": 1791221863,
+        "narHash": "sha256-K4FZ9IBg9J2MwDDmbgUzKumQUvnjjkJZwVtqe1cPvtg=",
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "ec731b2deb8c5f5d9f518563e548e08f4fd593aa",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "ec731b2deb8c5f5d9f518563e548e08f4fd593aa",
+        "type": "github"
+      }
+    },
+    "roll-flow-0_2_6-dev_2": {
+      "inputs": {
+        "nixpkgs": [
           "nixpkgs",
           "nixpkgs-unstable"
         ],
@@ -3064,7 +3867,7 @@
         "type": "github"
       }
     },
-    "roll-flow-0_2_6-dev_2": {
+    "roll-flow-0_2_6-dev_3": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs-unstable",
@@ -3090,7 +3893,7 @@
         "type": "github"
       }
     },
-    "roll-flow-0_2_6-dev_3": {
+    "roll-flow-0_2_6-dev_4": {
       "inputs": {
         "nixpkgs": [
           "ready-room",
@@ -3121,6 +3924,34 @@
     "roll-flow-0_2_7": {
       "inputs": {
         "nixpkgs": [
+          "living-world",
+          "nixpkgs",
+          "nixpkgs-unstable"
+        ],
+        "pre-commit-hooks": [
+          "living-world",
+          "nixpkgs",
+          "pre-commit-hooks"
+        ]
+      },
+      "locked": {
+        "lastModified": 1791243269,
+        "narHash": "sha256-QCPrr3Kilv4FXrwGPdmX1CWX20GDs6KuFtJMiR65OFY=",
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "7d42a7f97bf9404e17a2b52580fcbd3bf3f9513c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "7d42a7f97bf9404e17a2b52580fcbd3bf3f9513c",
+        "type": "github"
+      }
+    },
+    "roll-flow-0_2_7_2": {
+      "inputs": {
+        "nixpkgs": [
           "nixpkgs",
           "nixpkgs-unstable"
         ],
@@ -3144,7 +3975,7 @@
         "type": "github"
       }
     },
-    "roll-flow-0_2_7_2": {
+    "roll-flow-0_2_7_3": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs-unstable",
@@ -3170,7 +4001,7 @@
         "type": "github"
       }
     },
-    "roll-flow-0_2_7_3": {
+    "roll-flow-0_2_7_4": {
       "inputs": {
         "nixpkgs": [
           "ready-room",
@@ -3201,6 +4032,34 @@
     "roll-flow-0_2_8": {
       "inputs": {
         "nixpkgs": [
+          "living-world",
+          "nixpkgs",
+          "nixpkgs-unstable"
+        ],
+        "pre-commit-hooks": [
+          "living-world",
+          "nixpkgs",
+          "pre-commit-hooks"
+        ]
+      },
+      "locked": {
+        "lastModified": 1791322361,
+        "narHash": "sha256-yOg8MhFpUsUmM2NdnIpDIolS7RnmuWVVHE5ivRwYxlQ=",
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "f64328f0b40819617b3933f6f15f88ff12f3fa1c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "f64328f0b40819617b3933f6f15f88ff12f3fa1c",
+        "type": "github"
+      }
+    },
+    "roll-flow-0_2_8_2": {
+      "inputs": {
+        "nixpkgs": [
           "nixpkgs",
           "nixpkgs-unstable"
         ],
@@ -3224,7 +4083,7 @@
         "type": "github"
       }
     },
-    "roll-flow-0_2_8_2": {
+    "roll-flow-0_2_8_3": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs-unstable",
@@ -3250,7 +4109,7 @@
         "type": "github"
       }
     },
-    "roll-flow-0_2_8_3": {
+    "roll-flow-0_2_8_4": {
       "inputs": {
         "nixpkgs": [
           "ready-room",
@@ -3281,10 +4140,12 @@
     "roll-flow-0_2_9": {
       "inputs": {
         "nixpkgs": [
+          "living-world",
           "nixpkgs",
           "nixpkgs-unstable"
         ],
         "pre-commit-hooks": [
+          "living-world",
           "nixpkgs",
           "pre-commit-hooks"
         ]
@@ -3307,6 +4168,34 @@
     "roll-flow-0_2_9-dev": {
       "inputs": {
         "nixpkgs": [
+          "living-world",
+          "nixpkgs",
+          "nixpkgs-unstable"
+        ],
+        "pre-commit-hooks": [
+          "living-world",
+          "nixpkgs",
+          "pre-commit-hooks"
+        ]
+      },
+      "locked": {
+        "lastModified": 1791415400,
+        "narHash": "sha256-5uD2TGpNBSL1d4wK/fIevipCzasFdNMfiphpLX4h2Pw=",
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "b9475a7a4401e45be3b1649df1d63d2e3240b376",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "b9475a7a4401e45be3b1649df1d63d2e3240b376",
+        "type": "github"
+      }
+    },
+    "roll-flow-0_2_9-dev_2": {
+      "inputs": {
+        "nixpkgs": [
           "nixpkgs",
           "nixpkgs-unstable"
         ],
@@ -3330,7 +4219,7 @@
         "type": "github"
       }
     },
-    "roll-flow-0_2_9-dev_2": {
+    "roll-flow-0_2_9-dev_3": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs-unstable",
@@ -3356,7 +4245,7 @@
         "type": "github"
       }
     },
-    "roll-flow-0_2_9-dev_3": {
+    "roll-flow-0_2_9-dev_4": {
       "inputs": {
         "nixpkgs": [
           "ready-room",
@@ -3387,6 +4276,32 @@
     "roll-flow-0_2_9_2": {
       "inputs": {
         "nixpkgs": [
+          "nixpkgs",
+          "nixpkgs-unstable"
+        ],
+        "pre-commit-hooks": [
+          "nixpkgs",
+          "pre-commit-hooks"
+        ]
+      },
+      "locked": {
+        "lastModified": 1791413907,
+        "narHash": "sha256-jRNz1o4BnKeEVgvJ4VApL1ON7RzoE5qF/t+EGFdP++s=",
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "035f841edfcf2ee30e9554364ba3584226d496be",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "035f841edfcf2ee30e9554364ba3584226d496be",
+        "type": "github"
+      }
+    },
+    "roll-flow-0_2_9_3": {
+      "inputs": {
+        "nixpkgs": [
           "nixpkgs-unstable",
           "nixpkgs-unstable"
         ],
@@ -3410,7 +4325,7 @@
         "type": "github"
       }
     },
-    "roll-flow-0_2_9_3": {
+    "roll-flow-0_2_9_4": {
       "inputs": {
         "nixpkgs": [
           "ready-room",
@@ -3441,6 +4356,32 @@
     "roll-flow_2": {
       "inputs": {
         "nixpkgs": [
+          "nixpkgs",
+          "nixpkgs-unstable"
+        ],
+        "pre-commit-hooks": [
+          "nixpkgs",
+          "pre-commit-hooks"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795482441,
+        "narHash": "sha256-7RUYmbZS4dLgX4c0iwEwK3lNtIOp2jw/rpQsn23u5d8=",
+        "owner": "gignsky",
+        "repo": "roll-flow",
+        "rev": "3cdd833f156d8c47474ff9b6b5f195c79763cb30",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gignsky",
+        "ref": "main",
+        "repo": "roll-flow",
+        "type": "github"
+      }
+    },
+    "roll-flow_3": {
+      "inputs": {
+        "nixpkgs": [
           "nixpkgs-unstable",
           "nixpkgs-unstable"
         ],
@@ -3464,7 +4405,7 @@
         "type": "github"
       }
     },
-    "roll-flow_3": {
+    "roll-flow_4": {
       "inputs": {
         "nixpkgs": [
           "ready-room",
@@ -3504,14 +4445,15 @@
           "home-manager"
         ],
         "kottonmouth": "kottonmouth",
+        "living-world": "living-world",
         "nix-citizen": "nix-citizen",
         "nix-secrets": "nix-secrets",
         "nix-sweep": "nix-sweep",
         "nixos-cli": "nixos-cli",
         "nixos-hardware": "nixos-hardware",
         "nixos-wsl": "nixos-wsl",
-        "nixpkgs": "nixpkgs_6",
-        "nixpkgs-unstable": "nixpkgs-unstable_2",
+        "nixpkgs": "nixpkgs_8",
+        "nixpkgs-unstable": "nixpkgs-unstable_3",
         "pre-commit-hooks": [
           "nixpkgs",
           "pre-commit-hooks"
@@ -3661,6 +4603,22 @@
         "type": "github"
       }
     },
+    "snacks-nvim_4": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1779727538,
+        "narHash": "sha256-gU0XjCcnmZNwZ/erukA8miBiMKaSsSiInLtiv+OyEJI=",
+        "owner": "folke",
+        "repo": "snacks.nvim",
+        "rev": "882c996cf28183f4d63640de0b4c02ec886d01f2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "folke",
+        "repo": "snacks.nvim",
+        "type": "github"
+      }
+    },
     "sops-nix": {
       "inputs": {
         "nixpkgs": [
@@ -3684,8 +4642,8 @@
     },
     "spaceweed-inc": {
       "inputs": {
-        "flake-utils": "flake-utils_10",
-        "nixpkgs": "nixpkgs_11"
+        "flake-utils": "flake-utils_12",
+        "nixpkgs": "nixpkgs_13"
       },
       "locked": {
         "lastModified": 1795474370,
@@ -3748,6 +4706,36 @@
       }
     },
     "systems_12": {
+      "locked": {
+        "lastModified": 1681028828,
+        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
+        "owner": "nix-systems",
+        "repo": "default",
+        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-systems",
+        "repo": "default",
+        "type": "github"
+      }
+    },
+    "systems_13": {
+      "locked": {
+        "lastModified": 1681028828,
+        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
+        "owner": "nix-systems",
+        "repo": "default",
+        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-systems",
+        "repo": "default",
+        "type": "github"
+      }
+    },
+    "systems_14": {
       "locked": {
         "lastModified": 1681028828,
         "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
@@ -3968,10 +4956,10 @@
         "dotfiles": [],
         "flake-parts": "flake-parts_7",
         "git-hooks": "git-hooks_2",
-        "nixpkgs": "nixpkgs_12",
+        "nixpkgs": "nixpkgs_14",
         "process-compose-flake": "process-compose-flake",
         "rust-flake": "rust-flake",
-        "systems": "systems_12",
+        "systems": "systems_14",
         "treefmt-nix": "treefmt-nix_3"
       },
       "locked": {

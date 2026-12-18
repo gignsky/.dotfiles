@@ -126,6 +126,13 @@
     # Python core needs fastembed and claude-agent-sdk from gigpkgs-unstable.
     ready-room.url = "git+ssh://git@github.com/gignsky/ready-room.git?ref=master";
 
+    # living-world — the game, run as a service on spacedock
+    # (hosts/spacedock/living-world.nix). Public repo, https. Pinned by rev to
+    # the readiness roll's head (roll/10-1218-readiness); to move it, edit the
+    # rev and run `nix flake update living-world`. Its nixpkgs is its own
+    # (gigpkgs-unstable), as ready-room's.
+    living-world.url = "git+https://github.com/gignsky/living-world.git?ref=roll/10-1218-readiness&rev=bc7834cff99e194a5d1ea3f76e796d8ee5a5bee4";
+
     # Column & Coin (private repo, so ssh like christina-website). Provides
     # nixosModules.cc-signup, the signup server behind the coming soon page's
     # notify form; see hosts/spacedock/column-and-coin-signup.nix. Follows

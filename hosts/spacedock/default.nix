@@ -53,6 +53,10 @@
     # its two secrets are in nix-secrets; see the file.
     (configLib.relativeToRoot "hosts/spacedock/ready-room.nix")
 
+    # living-world — the game: page on the LAN, MCP face through the tunnel.
+    # Enabled once its secret is in nix-secrets; see the file.
+    (configLib.relativeToRoot "hosts/spacedock/living-world.nix")
+
     # https://comfy.giglab.dev, carried to ComfyUI on ganoslal.
     (configLib.relativeToRoot "hosts/spacedock/comfyui-tunnel.nix")
 
