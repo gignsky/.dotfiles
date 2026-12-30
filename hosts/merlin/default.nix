@@ -58,7 +58,7 @@
   };
 
   # Tailscale configuration
-  tailscale.enable = false;
+  tailscale.enable = true;
 
   services = {
     # power-saver / balanced / performance via amd-pstate EPP -- Framework's
