@@ -1256,10 +1256,10 @@
     "nix-secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1796426690,
-        "narHash": "sha256-y/NZFV59ydrIYc9TtZ942mBuctL5zkTAYsamriVrDBk=",
+        "lastModified": 1797557924,
+        "narHash": "sha256-SJxICIbh/CkTBLp3317vAWmzMNoewS16RSP0tXPxm6I=",
         "ref": "main",
-        "rev": "8704ed4be45ad4a1c21794c166464f2df2faa07e",
+        "rev": "2e18a28c7af34e973064c4dd11a1dff835d2d82f",
         "shallow": true,
         "type": "git",
         "url": "ssh://git@github.com/gignsky/nix-secrets.git"
