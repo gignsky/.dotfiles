@@ -25,7 +25,10 @@
     # autorandr is bspwm-only (its postswitch hook runs `bspc wm -r`); niri
     # configures outputs itself and merlin is a single-eDP-1 laptop, so it's
     # dropped rather than ported.
-    (configLib.relativeToRoot "hosts/common/optional/dns.nix") # Pin LAN DNS to the router
+    # dns.nix is deliberately NOT imported here: it pins 192.168.51.1 (home LAN
+    # router) first in resolv.conf, and merlin is a laptop. Off that LAN the dead
+    # first resolver costs 2x5s per lookup, which blows nix's 3s connect-timeout
+    # ("Resolving timed out after 3000 milliseconds") and breaks rebuilds.
     (configLib.relativeToRoot "hosts/common/optional/firefox.nix")
     (configLib.relativeToRoot "hosts/common/optional/nix-build-throttle.nix") # Keep nix builds from starving interactive use
     (configLib.relativeToRoot "hosts/common/optional/memory-tuning.nix") # zram + swap/writeback tuning so big copies don't freeze the desktop

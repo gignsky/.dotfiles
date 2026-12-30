@@ -28,6 +28,10 @@ _:
 # tries them in order, so the first — responsive — server answers immediately,
 # and no single wedged resolver can stall the fleet again.
 #
+# Only import this on hosts that never leave the 192.168.51.0/24 LAN (ganoslal,
+# spacedock). NOT for laptops: off-LAN, .51.1 is unreachable and every lookup
+# stalls ~10s (merlin, 2026-12-29: nix could not reach cache.nixos.org).
+#
 # If Pi-hole comes back up and ad-blocking is wanted again, this can be dropped;
 # leaving it costs only that .1 is preferred over .3.
 {
