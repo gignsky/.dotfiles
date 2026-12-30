@@ -59,6 +59,10 @@
 
   # Tailscale configuration
   tailscale.enable = true;
+  # merlin's saved node prefs have accept-routes on; `tailscale up` refuses to
+  # run (tailscaled-autoconnect fails, switch exits 4) unless every non-default
+  # pref is restated.
+  tailscale.extraUpFlags = [ "--accept-routes" ];
 
   services = {
     # power-saver / balanced / performance via amd-pstate EPP -- Framework's
