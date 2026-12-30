@@ -200,3 +200,18 @@ Steps to extract:
 5. Later, for a public or Tailscale cache: once spacedock is reachable from
    GitHub Actions, gigpkgs and roll-flow CI could push directly. That needs a
    pusher credential, which is the point to reconsider Attic over Harmonia.
+
+## Public endpoint (`https://cache.giglab.dev`)
+
+`hosts/spacedock/binary-cache-tunnel.nix` carries `vars/binary-cache.nix`
+`publicUrl` on spacedock's cloudflared tunnel to Harmonia on loopback (TLS ends
+at Cloudflare; no port is opened). `giglab-dns` creates the proxied CNAME on the
+next spacedock switch. Clients list it after the LAN `url`, so hosts off the LAN
+(merlin) still get cache hits. Read-only: pushes stay on SSH.
+
+Anyone who knows a store-path hash can fetch it, so don't build secrets or
+private sources into spacedock's store that you wouldn't want fetched. Public
+use: `extra-substituters = https://cache.giglab.dev` plus
+`extra-trusted-public-keys = <publicKey from vars/binary-cache.nix>`.
+Cloudflare's proxy terms discourage large non-web payloads on the free plan; if
+it throttles NAR downloads, switch the hostname to DNS-only behind a TLS proxy.

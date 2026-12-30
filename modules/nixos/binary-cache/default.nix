@@ -41,6 +41,16 @@ in
       description = "URL clients use to reach the cache.";
     };
 
+    publicUrl = lib.mkOption {
+      type = lib.types.nullOr lib.types.str;
+      default = null;
+      example = "https://cache.example.com";
+      description = ''
+        Internet-reachable URL of the same cache. Clients add it as a second
+        substituter after `url`, so hosts away from the LAN still use the cache.
+      '';
+    };
+
     publicKey = lib.mkOption {
       type = lib.types.nullOr lib.types.str;
       default = null;

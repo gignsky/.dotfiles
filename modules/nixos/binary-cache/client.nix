@@ -27,7 +27,10 @@ in
   config = lib.mkMerge [
     (lib.mkIf active {
       nix.settings = {
-        extra-substituters = [ binaryCache.url ];
+        extra-substituters = [
+          binaryCache.url
+        ]
+        ++ lib.optional (binaryCache.publicUrl != null) binaryCache.publicUrl;
         extra-trusted-public-keys = [ binaryCache.publicKey ];
         connect-timeout = cfg.connectTimeout;
         # Build locally if a substituted path turns out to be unavailable.

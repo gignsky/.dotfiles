@@ -20,7 +20,7 @@ in
   sops.secrets = lib.mkIf pushOnBuild { "binary-cache/push-key" = { }; };
 
   binaryCache = {
-    inherit (vars) url publicKey;
+    inherit (vars) url publicUrl publicKey;
     client = {
       enable = true;
       pushOnBuild = lib.mkIf pushOnBuild {
